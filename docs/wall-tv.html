@@ -208,6 +208,84 @@
     from { opacity: 0; transform: translateY(14px); }
     to   { opacity: var(--intro-op, 1); transform: translateY(0); }
   }
+
+  /* ===== 置顶高亮（NOW DISCUSSING） ===== */
+  .q-pinned {
+    position: relative;
+    margin-bottom: 30px;
+    padding: 22px 28px 24px 56px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(233,185,73,0.16) 0%, rgba(233,185,73,0.05) 100%);
+    border: 2px solid rgba(233,185,73,0.7);
+    box-shadow: 0 0 36px rgba(233,185,73,0.28), inset 0 0 24px rgba(233,185,73,0.08);
+    animation: wallEnter 0.45s ease forwards, pinnedGlow 2.4s ease-in-out infinite;
+  }
+  .q-pinned__label {
+    font-size: 18px; letter-spacing: 4px; color: var(--gold);
+    font-weight: 700; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .q-pinned__dot {
+    width: 12px; height: 12px; border-radius: 6px;
+    background: var(--gold); box-shadow: 0 0 14px var(--gold);
+    animation: wallPulse 1.6s ease-in-out infinite;
+  }
+  .q-pinned__quote {
+    position: absolute; left: 8px; top: 6px;
+    font-size: 64px; color: rgba(233,185,73,0.55); line-height: 1; font-weight: 700;
+  }
+  .q-pinned__text { font-size: 46px; color: #fff; line-height: 1.4; letter-spacing: 0.6px; font-weight: 500; }
+  @keyframes pinnedGlow {
+    0%, 100% { box-shadow: 0 0 36px rgba(233,185,73,0.28), inset 0 0 24px rgba(233,185,73,0.08); }
+    50%      { box-shadow: 0 0 52px rgba(233,185,73,0.42), inset 0 0 24px rgba(233,185,73,0.12); }
+  }
+
+  /* 浏览模式：选中游标 */
+  .q-card.is-selected {
+    background: rgba(255,255,255,0.05);
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 2px rgba(154,196,255,0.85), 0 0 24px rgba(154,196,255,0.25);
+  }
+  .q-card.is-selected .q-card__num { color: #9ac4ff; }
+  .q-card.is-pinned-in-list { opacity: 0.4; }
+  .q-card__tag {
+    display: inline-block; margin-left: 14px;
+    font-size: 15px; letter-spacing: 2px; color: var(--gold);
+    border: 1px solid rgba(233,185,73,0.5); border-radius: 10px;
+    padding: 1px 10px; vertical-align: middle;
+  }
+
+  /* 模式徽标 + 计数 */
+  .q-modebar {
+    display: flex; align-items: center; gap: 16px;
+    margin-top: 10px; min-height: 26px;
+  }
+  .q-mode-badge {
+    font-size: 16px; letter-spacing: 2px; padding: 3px 14px; border-radius: 12px;
+    font-weight: 600;
+  }
+  .q-mode-badge.is-auto   { color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.15); }
+  .q-mode-badge.is-browse { color: #bfd8ff; border: 1px solid rgba(154,196,255,0.5); background: rgba(154,196,255,0.08); }
+  .q-mode-count { font-size: 16px; color: rgba(255,255,255,0.45); letter-spacing: 1px; }
+
+  /* 键位帮助浮层 */
+  .wall-help {
+    position: absolute; right: 32px; bottom: 96px;
+    z-index: 6;
+    background: rgba(5,13,29,0.92);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 16px;
+    padding: 20px 26px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    display: none;
+  }
+  .wall-help.is-visible { display: block; }
+  .wall-help h4 { font-size: 18px; letter-spacing: 3px; color: var(--gold); margin-bottom: 14px; font-weight: 700; }
+  .wall-help dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; }
+  .wall-help dt { font-family: "SF Mono", Menlo, monospace; color: #9ac4ff; font-size: 17px; white-space: nowrap; }
+  .wall-help dd { color: rgba(255,255,255,0.8); font-size: 17px; }
+  .wall-help__hint { margin-top: 14px; font-size: 14px; color: rgba(255,255,255,0.4); letter-spacing: 1px; }
 </style>
 </head>
 <body>
@@ -247,13 +325,18 @@
       <div class="mono col__kicker col__kicker--gold">WHAT WE'RE ASKING TONIGHT</div>
       <div class="serif col__title">大家想问 皮里士多德 什么？</div>
       <div class="col__sub">今晚我们真正关心的问题</div>
+      <div class="q-modebar">
+        <span class="mono q-mode-badge is-auto" id="q-mode-badge">自动轮播</span>
+        <span class="mono q-mode-count" id="q-mode-count"></span>
+      </div>
+      <div class="q-pinned" id="q-pinned" hidden></div>
       <div class="questions" id="qs"></div>
     </div>
   </div>
 
   <!-- FOOTER -->
   <div class="footer">
-    <div class="mono footer__brand">DCT · DOG, CHEF &amp; THERAPIST · EST.2026 · CHENGDU</div>
+    <div class="mono footer__brand">DCT · DOG, CHEF &amp; THERAPIST · EST.2026 · CHENGDU　·　按 H 看主持快捷键</div>
     <div class="footer__live">
       <div class="footer__live-dot is-pending" id="live-dot"></div>
       <span id="live-text">连接中 · 等待留言上线…</span>
@@ -261,6 +344,21 @@
   </div>
 
   <div class="err-banner" id="err-banner"></div>
+
+  <!-- 键位帮助（按 H 或 ? 切换） -->
+  <div class="wall-help" id="wall-help">
+    <h4>主持控制 · 键盘</h4>
+    <dl>
+      <dt>空格</dt><dd>暂停 / 恢复自动轮播</dd>
+      <dt>↑ ↓ ← →</dt><dd>逐条翻看全部问题</dd>
+      <dt>Enter</dt><dd>把选中问题置顶高亮 / 取消</dd>
+      <dt>Esc</dt><dd>取消置顶并恢复轮播</dd>
+      <dt>R</dt><dd>立即刷新云端留言</dd>
+      <dt>F</dt><dd>全屏 / 退出全屏</dd>
+      <dt>H / ?</dt><dd>显示 / 隐藏本帮助</dd>
+    </dl>
+    <div class="wall-help__hint">提示：开场放「自动轮播」，需要挑题时按空格暂停 → 方向键选题 → Enter 置顶</div>
+  </div>
 </div>
 
 <!-- ===================================================================
@@ -319,6 +417,12 @@ let qIdx      = 0;
 let isLive    = false;
 let consecutiveErrors = 0;
 
+// ===== 主持控制状态 =====
+let paused     = false;   // 暂停自动轮播 = 进入浏览/挑题模式
+let selIdx     = 0;       // 浏览模式下的选中游标（指向 questions 全集）
+let pinnedText = null;    // 被置顶高亮的问题文本（用文本锚定，避免轮询刷新后错位）
+const VISIBLE_BROWSE = 6; // 浏览模式一屏显示的问题条数
+
 function pad2(n) { return String(n).padStart(2, '0'); }
 
 function renderClock() {
@@ -346,18 +450,66 @@ function renderIntros() {
   document.getElementById('intros').innerHTML = html.join('');
 }
 
+function renderModebar() {
+  const badge = document.getElementById('q-mode-badge');
+  const count = document.getElementById('q-mode-count');
+  if (paused) {
+    badge.className = 'mono q-mode-badge is-browse';
+    badge.textContent = '挑题模式 · 已暂停';
+    count.textContent = `第 ${selIdx + 1} / ${questions.length} 条　·　Enter 置顶`;
+  } else {
+    badge.className = 'mono q-mode-badge is-auto';
+    badge.textContent = '自动轮播';
+    count.textContent = `共 ${questions.length} 条　·　空格暂停挑题`;
+  }
+}
+
+function renderPinned() {
+  const el = document.getElementById('q-pinned');
+  if (pinnedText == null) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = `
+    <div class="q-pinned__label"><span class="q-pinned__dot"></span>NOW DISCUSSING · 正在讨论</div>
+    <div class="serif q-pinned__quote">"</div>
+    <div class="serif q-pinned__text">${escapeHtml(pinnedText)}</div>
+  `;
+}
+
 function renderQs() {
+  renderModebar();
+  renderPinned();
+
   const html = [];
-  for (let k = 0; k < VISIBLE_QS; k++) {
-    const idx = (qIdx + k) % questions.length;
-    const op = 1 - (k * 0.18);
-    html.push(`
-      <div class="q-card" style="--intro-op:${op}; opacity:${op}">
-        <div class="serif q-card__quote">"</div>
-        <div class="mono q-card__num">Q.${pad2(idx + 1)}</div>
-        <div class="serif q-card__text">${escapeHtml(questions[idx])}</div>
-      </div>
-    `);
+  if (paused) {
+    // 浏览模式：以选中项为中心显示一窗，全集真实序号
+    const len = questions.length;
+    const maxStart = Math.max(0, len - VISIBLE_BROWSE);
+    const start = Math.min(Math.max(selIdx - 2, 0), maxStart);
+    for (let idx = start; idx < Math.min(start + VISIBLE_BROWSE, len); idx++) {
+      const isSel = idx === selIdx;
+      const isPin = questions[idx] === pinnedText;
+      html.push(`
+        <div class="q-card${isSel ? ' is-selected' : ''}${isPin ? ' is-pinned-in-list' : ''}">
+          <div class="serif q-card__quote">"</div>
+          <div class="mono q-card__num">Q.${pad2(idx + 1)}${isPin ? '<span class="q-card__tag">已置顶</span>' : ''}</div>
+          <div class="serif q-card__text">${escapeHtml(questions[idx])}</div>
+        </div>
+      `);
+    }
+  } else {
+    // 自动轮播：原行为，置顶项在列表里淡化标注，避免与顶部重复抢眼
+    for (let k = 0; k < VISIBLE_QS; k++) {
+      const idx = (qIdx + k) % questions.length;
+      const op = 1 - (k * 0.18);
+      const isPin = questions[idx] === pinnedText;
+      html.push(`
+        <div class="q-card${isPin ? ' is-pinned-in-list' : ''}" style="--intro-op:${op}; opacity:${op}">
+          <div class="serif q-card__quote">"</div>
+          <div class="mono q-card__num">Q.${pad2(idx + 1)}${isPin ? '<span class="q-card__tag">已置顶</span>' : ''}</div>
+          <div class="serif q-card__text">${escapeHtml(questions[idx])}</div>
+        </div>
+      `);
+    }
   }
   document.getElementById('qs').innerHTML = html.join('');
 }
@@ -425,6 +577,7 @@ async function fetchFeed() {
     consecutiveErrors = 0;
     if (changed) {
       setLive(true);
+      clampSel();          // 新数据到达后，挑题游标别越界
       renderIntros();
       renderQs();
     } else if (!isLive) {
@@ -446,24 +599,72 @@ renderClock();
 renderIntros();
 renderQs();
 setInterval(renderClock, 1000);
-setInterval(() => { introIdx = (introIdx + 1) % intros.length; renderIntros(); }, INTRO_ROTATE_MS);
-setInterval(() => { qIdx     = (qIdx + 1) % questions.length; renderQs();     }, Q_ROTATE_MS);
+// 暂停（挑题模式）时停止自动轮播，让主持人安心翻看
+setInterval(() => { if (paused) return; introIdx = (introIdx + 1) % intros.length; renderIntros(); }, INTRO_ROTATE_MS);
+setInterval(() => { if (paused) return; qIdx     = (qIdx + 1) % questions.length; renderQs();     }, Q_ROTATE_MS);
 
 // 立即拉一次 + 每 15s 轮询
 fetchFeed();
 setInterval(fetchFeed, POLL_MS);
 
 // 大屏长时间运行：每 30 分钟主动 reload 一次，防内存堆积
-setTimeout(() => location.reload(), 30 * 60 * 1000);
+// 注意：挑题/置顶进行中不 reload，避免打断主持人
+setTimeout(function tick() {
+  if (paused || pinnedText != null) { setTimeout(tick, 60 * 1000); return; }
+  location.reload();
+}, 30 * 60 * 1000);
 
-// ESC 退出全屏 / F 进入全屏（运营快捷键）
+// ===== 主持控制：键盘 =====
+function clampSel() {
+  if (selIdx >= questions.length) selIdx = questions.length - 1;
+  if (selIdx < 0) selIdx = 0;
+}
+function setPaused(p) {
+  paused = p;
+  if (paused) { clampSel(); }
+  renderIntros();
+  renderQs();
+}
+
 document.addEventListener('keydown', (e) => {
+  switch (e.key) {
+    case ' ':            // 空格：暂停 / 恢复
+      e.preventDefault();
+      setPaused(!paused);
+      return;
+    case 'ArrowDown':
+    case 'ArrowRight':
+      e.preventDefault();
+      if (!paused) { setPaused(true); }   // 一按方向键自动进入挑题模式
+      else { selIdx = (selIdx + 1) % questions.length; renderQs(); }
+      return;
+    case 'ArrowUp':
+    case 'ArrowLeft':
+      e.preventDefault();
+      if (!paused) { setPaused(true); }
+      else { selIdx = (selIdx - 1 + questions.length) % questions.length; renderQs(); }
+      return;
+    case 'Enter': {       // 置顶 / 取消置顶 当前选中
+      e.preventDefault();
+      clampSel();
+      const cur = questions[selIdx];
+      pinnedText = (pinnedText === cur) ? null : cur;
+      renderQs();
+      return;
+    }
+    case 'Escape':        // 取消置顶并恢复轮播
+      e.preventDefault();
+      pinnedText = null;
+      setPaused(false);
+      return;
+  }
   if (e.key === 'f' || e.key === 'F') {
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen();
   }
-  if (e.key === 'r' || e.key === 'R') {
-    fetchFeed();  // 手动刷新
+  if (e.key === 'r' || e.key === 'R') fetchFeed();        // 手动刷新
+  if (e.key === 'h' || e.key === 'H' || e.key === '?') {  // 帮助浮层
+    document.getElementById('wall-help').classList.toggle('is-visible');
   }
 });
 </script>

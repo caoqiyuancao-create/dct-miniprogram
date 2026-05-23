@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>DCT · 意见反馈 · 第三期 · 医美热时代的冷思考</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Ma+Shan+Zheng&family=Caveat:wght@500;700&family=Special+Elite&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+:root {
+  --ink: #0b1f3a;
+  --ink-soft: #1d3a6b;
+  --blue: #2c5ca0;
+  --blue-deep: #1a3a78;
+  --gold: #e9b949;
+  --gold-deep: #b88a26;
+  --paper-warm: #fbf6e9;
+  --bg-outer: #ece6d8;
+  --red-pen: #b8413a;
+  --mute: #6b7a91;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg-outer);
+  color: var(--ink);
+  font-family: "Noto Sans SC", -apple-system, "PingFang SC", system-ui, sans-serif;
+  font-size: 14px; line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+.serif { font-family: "Noto Serif SC", "Songti SC", serif; }
+.mono  { font-family: "JetBrains Mono", "SF Mono", Menlo, monospace; }
+.hand  { font-family: "Caveat", "Ma Shan Zheng", "Noto Serif SC", cursive; }
+::-webkit-scrollbar { width: 0; height: 0; }
+
+#app {
+  max-width: 420px;
+  margin: 0 auto;
+  background: var(--paper-warm);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* —— 横线笔记纸 + 红钢笔垂直线 —— */
+.paper {
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgba(44, 92, 160, 0.18) 27px, rgba(44, 92, 160, 0.18) 28px),
+    linear-gradient(to right, transparent 49px, rgba(184, 65, 58, 0.5) 49px, rgba(184, 65, 58, 0.5) 50px, transparent 50px);
+  padding: 0 24px 0 60px;
+  position: relative;
+  font-family: "Noto Serif SC", serif;
+}
+
+/* —— 装订孔 —— */
+.binding { position: absolute; left: 18px; top: 70px; display: flex; flex-direction: column; gap: 90px; z-index: 0; pointer-events: none; }
+.binding > .hole { width: 12px; height: 12px; border-radius: 50%; background: var(--bg-outer); box-shadow: inset 0 1px 2px rgba(0,0,0,0.25); }
+
+/* —— 海报头 —— */
+.poster-hero { margin: 20px 0 16px; position: relative; border-top: 1.5px solid rgba(11,31,58,0.4); border-bottom: 1.5px solid rgba(11,31,58,0.4); background: var(--ink); overflow: hidden; }
+.poster-hero-img { width: 100%; aspect-ratio: 3 / 4; background-size: cover; background-position: center; position: relative; }
+.poster-hero-mask { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,31,58,0) 50%, rgba(11,31,58,0.85) 100%); }
+.poster-hero-cap { position: absolute; left: 14px; right: 14px; bottom: 12px; color: var(--paper-warm); }
+.poster-hero-cap .meta { font-size: 9px; letter-spacing: 2px; opacity: 0.85; }
+.poster-hero-cap .title { font-size: 18px; font-weight: 700; margin-top: 3px; letter-spacing: 1px; line-height: 1.25; }
+.poster-hero-cap .speaker { font-size: 11px; opacity: 0.85; margin-top: 4px; }
+
+/* —— 抬头 —— */
+.head { padding-top: 14px; padding-bottom: 12px; position: relative; }
+.head-eyebrow { font-size: 9px; color: var(--blue-deep); letter-spacing: 2px; text-transform: uppercase; }
+.head h1 { margin: 6px 0 2px; font-size: 26px; font-weight: 900; letter-spacing: 1px; }
+.head-sub { font-size: 13px; color: var(--ink-soft); }
+.head-sub .num { font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--blue-deep); }
+.head-tip { font-size: 11px; color: var(--mute); margin-top: 8px; line-height: 20px; font-style: italic; max-width: 260px; }
+.head-stamp { position: absolute; right: 0; top: 8px; transform: rotate(6deg); text-align: center; pointer-events: none; }
+.head-stamp .vol { font-size: 22px; font-weight: 700; color: var(--red-pen); line-height: 1; font-family: "Caveat", "Ma Shan Zheng", cursive; }
+.head-stamp .thanks { font-size: 14px; color: var(--red-pen); margin-top: 2px; font-family: "Caveat", "Ma Shan Zheng", cursive; }
+
+.divider-rule { border-top: 1.5px solid rgba(11,31,58,0.7); border-bottom: 1.5px solid rgba(11,31,58,0.7); height: 4px; margin-bottom: 18px; }
+
+/* —— 题目 —— */
+section.q { margin-bottom: 22px; position: relative; }
+section.q .q-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+section.q .q-num { font-size: 11px; color: var(--red-pen); font-weight: 500; letter-spacing: 1px; font-family: "JetBrains Mono", monospace; transform: translateY(-1px); }
+section.q .q-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: 0.5px; font-family: "Noto Serif SC", serif; }
+section.q .q-tag { font-size: 9px; color: var(--gold-deep); border: 1px solid var(--gold); padding: 1px 6px; letter-spacing: 1px; font-family: "JetBrains Mono", monospace; transform: translateY(-2px); }
+section.q .q-sub { font-size: 11px; color: var(--mute); margin-bottom: 8px; margin-left: 32px; font-style: italic; }
+
+/* —— 五星 —— */
+.stars { display: flex; gap: 6px; padding: 6px 0 2px; align-items: center; flex-wrap: wrap; }
+.star-btn { border: none; background: transparent; cursor: pointer; padding: 0; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; }
+.star-label { margin-left: 8px; color: var(--red-pen); font-size: 22px; font-family: "Caveat", "Ma Shan Zheng", cursive; transform: rotate(-4deg); }
+
+/* —— A+ → C —— */
+.grade-row { display: flex; gap: 4px; padding: 4px 0 6px; flex-wrap: wrap; }
+.grade-btn { width: 36px; height: 36px; padding: 0; border: none; background: transparent; cursor: pointer; position: relative; }
+.grade-btn span.g { display: inline-block; font-size: 14px; font-weight: 700; color: var(--ink-soft); font-family: "Noto Serif SC", serif; }
+.grade-btn.active span.g { color: var(--red-pen); }
+.grade-btn .ring { position: absolute; inset: 0; border: 2px solid var(--red-pen); border-radius: 50%; transform: rotate(-4deg) scale(1.05); pointer-events: none; display: none; }
+.grade-btn.active .ring { display: block; }
+
+/* —— 钢笔单行 —— */
+.pen-line-input { display: block; width: 100%; border: none; border-bottom: 1.5px solid var(--ink-soft); background: transparent; outline: none; padding: 4px 2px; font-size: 14px; font-family: "Caveat", "Ma Shan Zheng", "Noto Serif SC", serif; color: var(--blue-deep); margin-top: 4px; }
+.pen-line-input::placeholder { color: var(--mute); font-family: "Noto Serif SC", serif; font-style: italic; font-size: 12px; }
+
+/* —— 钢笔多行 —— */
+.pen-textarea { width: 100%; border: none; background: transparent; outline: none; resize: none; font-size: 14px; line-height: 28px; font-family: "Caveat", "Ma Shan Zheng", "Noto Serif SC", serif; color: var(--blue-deep); padding: 0; display: block; }
+.pen-textarea::placeholder { color: var(--mute); font-family: "Noto Serif SC", serif; font-style: italic; }
+
+/* —— 推荐三选一 —— */
+.yesno-list { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+.yesno-row { border: none; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; gap: 10px; text-align: left; }
+.yesno-row .label { font-size: 14px; color: var(--ink); font-family: "Noto Serif SC", serif; }
+.pen-checkbox { width: 22px; height: 22px; position: relative; border: 1.5px solid var(--ink-soft); border-radius: 3px; background: rgba(255,255,255,0.4); flex-shrink: 0; }
+.pen-checkbox.checked::after { content: ""; position: absolute; left: -2px; top: -3px; width: 22px; height: 22px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><path d='M3 11 L9 17 L20 4' fill='none' stroke='%23b8413a' stroke-width='2.5' stroke-linecap='round'/></svg>") no-repeat center / contain; }
+
+/* —— 提交 —— */
+.submit-wrap { padding: 24px 0 32px; }
+.submit-btn { width: 100%; padding: 14px 0; background: var(--ink); color: var(--paper-warm); border: none; border-radius: 0; font-family: "Noto Serif SC", serif; font-size: 16px; font-weight: 700; letter-spacing: 8px; cursor: pointer; box-shadow: 4px 4px 0 var(--gold); }
+.submit-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--gold); }
+.colophon { text-align: center; margin-top: 14px; font-size: 9px; color: var(--mute); letter-spacing: 1px; font-family: "JetBrains Mono", monospace; }
+
+/* —— vol03 限定：医美延伸话题 callout 卡 —— */
+.vol03-callout { margin: -4px 0 8px; padding: 10px 14px; background: rgba(184,65,58,0.06); border-left: 3px solid var(--red-pen); border-right: 1px dashed rgba(184,65,58,0.3); }
+.vol03-callout .vc-eye { font-size: 9px; letter-spacing: 2px; color: var(--red-pen); font-family: "JetBrains Mono", monospace; }
+.vol03-callout .vc-body { font-size: 12px; line-height: 20px; color: var(--ink-soft); margin-top: 4px; font-family: "Noto Serif SC", serif; font-style: italic; }
+
+/* —— 署名 —— */
+.signing-row { display: flex; align-items: baseline; gap: 8px; padding-top: 6px; }
+.signing-row .signing-prefix { font-size: 13px; color: var(--mute); font-family: "Noto Serif SC", serif; }
+.signing-row .pen-line-input { width: 180px; max-width: 60%; margin-top: 0; }
+
+/* —— 感谢页 —— */
+.screen[hidden] { display: none; }
+.thanks-paper { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 30px; }
+.thanks-eyebrow { font-size: 9px; color: var(--blue-deep); letter-spacing: 2px; font-family: "JetBrains Mono", monospace; padding-top: 50px; }
+.stamp-big { margin: 24px auto; width: 200px; height: 200px; border-radius: 50%; border: 3px solid var(--red-pen); color: var(--red-pen); display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-7deg); position: relative; box-shadow: inset 0 0 0 8px rgba(184,65,58,0.12); }
+.stamp-big .stamp-tag { font-size: 10px; letter-spacing: 2px; font-family: "JetBrains Mono", monospace; }
+.stamp-big .stamp-zh { font-size: 38px; font-weight: 900; line-height: 1; margin: 6px 0; font-family: "Noto Serif SC", serif; }
+.stamp-big .stamp-meta { font-size: 10px; letter-spacing: 1px; font-family: "JetBrains Mono", monospace; }
+.stamp-big .stamp-loc { font-size: 9px; letter-spacing: 2px; margin-top: 4px; font-family: "JetBrains Mono", monospace; }
+.thanks-logo { display: flex; justify-content: center; margin-bottom: 12px; }
+.logo-circle { width: 64px; height: 64px; border-radius: 50%; background: #fff; padding: 4px; box-shadow: 0 0 0 1.5px var(--gold), 0 4px 10px rgba(11,31,58,0.15); display: flex; align-items: center; justify-content: center; font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 22px; color: var(--ink); letter-spacing: -1px; }
+.thanks-title { margin: 0 0 10px; font-size: 28px; font-weight: 900; color: var(--ink); letter-spacing: 2px; text-align: center; font-family: "Noto Serif SC", serif; }
+.thanks-sub { font-size: 14px; color: var(--ink-soft); text-align: center; line-height: 26px; margin-bottom: 18px; font-family: "Noto Serif SC", serif; }
+.handwritten-letter { margin-top: 8px; padding: 14px 16px; background: rgba(255,255,255,0.5); border: 1px dashed rgba(11,31,58,0.35); position: relative; }
+.handwritten-letter .body { font-size: 18px; line-height: 30px; color: var(--blue-deep); font-family: "Caveat", "Ma Shan Zheng", cursive; }
+.handwritten-letter .sign { font-size: 16px; margin-top: 8px; text-align: right; color: var(--red-pen); font-family: "Caveat", "Ma Shan Zheng", cursive; }
+.handwritten-letter .seal { position: absolute; right: -8px; bottom: -10px; width: 56px; height: 56px; border-radius: 50%; background: #fff; padding: 3px; box-shadow: 0 0 0 2px var(--red-pen), 0 4px 10px rgba(11,31,58,0.15); transform: rotate(8deg); display: flex; align-items: center; justify-content: center; font-family: "Noto Serif SC", serif; font-weight: 900; color: var(--ink); }
+.thanks-actions { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+.btn-outline { display: block; padding: 10px 14px; background: transparent; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; text-align: center; font-family: "Noto Serif SC", serif; font-size: 13px; letter-spacing: 2px; cursor: pointer; }
+.btn-link { background: transparent; border: none; cursor: pointer; color: var(--mute); font-size: 11px; font-family: "JetBrains Mono", monospace; letter-spacing: 1px; padding: 4px 0; }
+/* ============================================================
+   分享面板 · 只在感谢页底部
+   ============================================================ */
+.share-panel { margin-top: 28px; padding-bottom: 6px; }
+.share-eye { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 2px; color: var(--red-pen); margin-bottom: 4px; text-align: center; }
+.share-h2 { font-family: "Noto Serif SC", serif; font-size: 20px; font-weight: 900; color: var(--ink); text-align: center; margin: 0 0 4px; letter-spacing: 1px; }
+.share-tip { font-family: "Noto Serif SC", serif; font-style: italic; font-size: 12px; color: var(--mute); text-align: center; margin: 0 0 14px; }
+
+.share-deck-wrap { position: relative; margin: 0 -24px 0 -60px; }
+.share-deck { display: flex; gap: 14px; overflow-x: auto; padding: 12px 32px 16px; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.share-deck::-webkit-scrollbar { display: none; }
+.share-card-frame { flex: none; width: 280px; height: 380px; scroll-snap-align: center; position: relative; box-shadow: 0 8px 22px rgba(11,31,58,0.18), 0 2px 6px rgba(0,0,0,0.06); border-radius: 8px; overflow: hidden; background: #fff; transform: scale(0.94); transition: transform .25s ease; }
+.share-card-frame.is-active { transform: scale(1); box-shadow: 0 14px 30px rgba(11,31,58,0.22), 0 3px 8px rgba(0,0,0,0.08); }
+.share-card { position: absolute; inset: 0; overflow: hidden; }
+
+/* Card 1 · 票根 */
+.card-ticket { background: linear-gradient(180deg, #fdf8ea 0%, #fbf4dc 100%); color: var(--ink); font-family: "Noto Serif SC", serif; padding: 18px 18px 0; display: flex; flex-direction: column; }
+.card-ticket .ct-eye { font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 2px; color: var(--red-pen); }
+.card-ticket .ct-tag { font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 2px; color: var(--ink); border: 1px solid var(--ink); padding: 1px 6px; align-self: flex-start; margin-top: 4px; }
+.card-ticket .ct-title { font-size: 22px; font-weight: 900; line-height: 1.15; margin-top: 14px; }
+.card-ticket .ct-poster { margin: 10px -18px 0; height: 124px; background-size: cover; background-position: center 22%; box-shadow: inset 0 -10px 24px rgba(0,0,0,0.18), inset 0 6px 14px rgba(0,0,0,0.1); border-top: 1px solid rgba(11,31,58,0.2); border-bottom: 1px solid rgba(11,31,58,0.2); position: relative; }
+.card-ticket .ct-poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,58,0) 60%, rgba(11,31,58,0.18) 100%); }
+.card-ticket .ct-sub { font-size: 11px; font-style: italic; color: var(--ink-soft); margin-top: 6px; line-height: 16px; }
+.card-ticket .ct-stub { margin: auto -18px 0; padding: 12px 18px 16px; border-top: 1.5px dashed rgba(11,31,58,0.5); background: rgba(252, 240, 200, 0.45); position: relative; }
+.card-ticket .ct-stub::before, .card-ticket .ct-stub::after { content: ""; position: absolute; top: -10px; width: 20px; height: 20px; background: var(--paper-warm); border-radius: 50%; }
+.card-ticket .ct-stub::before { left: -10px; }
+.card-ticket .ct-stub::after { right: -10px; }
+.card-ticket .ct-stub-row { display: flex; justify-content: space-between; gap: 10px; }
+.card-ticket .ct-stub-row + .ct-stub-row { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(11, 31, 58, 0.3); }
+.card-ticket .ct-admit { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(11, 31, 58, 0.3); text-align: center; font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 4px; color: var(--red-pen); }
+.card-ticket .ct-admit .zh { font-family: "Noto Serif SC", serif; font-weight: 700; color: var(--ink); letter-spacing: 2px; margin: 0 6px; }
+.card-ticket .stub-cell { display: flex; flex-direction: column; gap: 1px; }
+.card-ticket .stub-lbl { font-family: "JetBrains Mono", monospace; font-size: 8px; letter-spacing: 1.5px; color: var(--mute); }
+.card-ticket .stub-val { font-family: "Noto Serif SC", serif; font-size: 13px; font-weight: 700; color: var(--ink); }
+.card-ticket .stub-val.mono { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 12px; }
+.card-ticket .ct-here { position: absolute; right: 12px; top: 56px; transform: rotate(8deg); color: var(--red-pen); font-family: "Caveat", "Ma Shan Zheng", cursive; font-size: 22px; padding: 3px 10px; border: 2px solid var(--red-pen); background: rgba(252, 240, 200, 0.6); }
+.card-ticket .ct-dct { position: absolute; left: 18px; bottom: 8px; font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 11px; color: var(--ink); letter-spacing: 2px; opacity: 0.7; }
+
+/* Card 2 · 钢笔批注页 */
+.card-note { background: var(--paper-warm); padding: 16px 18px 16px 34px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 21px, rgba(44, 92, 160, 0.18) 21px, rgba(44, 92, 160, 0.18) 22px), linear-gradient(to right, transparent 24px, rgba(184, 65, 58, 0.5) 24px, rgba(184, 65, 58, 0.5) 25px, transparent 25px); font-family: "Noto Serif SC", serif; color: var(--ink); }
+.card-note .cn-holes { position: absolute; left: 8px; top: 22px; display: flex; flex-direction: column; gap: 36px; }
+.card-note .cn-holes span { width: 8px; height: 8px; border-radius: 50%; background: #ece6d8; box-shadow: inset 0 1px 2px rgba(0,0,0,0.25); }
+.card-note .cn-eye { font-family: "JetBrains Mono", monospace; font-size: 8px; letter-spacing: 2px; color: var(--blue-deep); margin-bottom: 4px; }
+.card-note .cn-title { font-size: 18px; font-weight: 900; letter-spacing: 0.5px; }
+.card-note .cn-sub { font-style: italic; font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+.card-note .cn-divider { margin: 10px 0; border-top: 1px solid rgba(11,31,58,0.4); border-bottom: 1px solid rgba(11,31,58,0.4); height: 3px; }
+.card-note .cn-row { display: flex; gap: 14px; margin-top: 6px; align-items: flex-start; }
+.card-note .cn-poster { width: 124px; height: 165px; background-size: cover; background-position: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.28); }
+.card-note .cn-body { flex: 1; font-size: 13px; line-height: 22px; color: var(--ink-soft); padding-top: 4px; }
+.card-note .cn-body .pen { color: var(--red-pen); font-family: "Caveat", "Ma Shan Zheng", cursive; font-size: 17px; font-style: italic; }
+.card-note .cn-checkin { font-family: "Caveat", "Ma Shan Zheng", cursive; color: var(--red-pen); font-size: 22px; margin-top: 8px; transform: rotate(-2deg); text-align: center; }
+.card-note .cn-stamp { position: absolute; right: 14px; top: 14px; width: 52px; height: 52px; border: 2px solid var(--red-pen); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--red-pen); transform: rotate(-8deg); background: rgba(255,255,255,0.4); }
+.card-note .cn-stamp .s-zh { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 11px; line-height: 1.05; letter-spacing: 1px; }
+.card-note .cn-stamp .s-en { font-family: "JetBrains Mono", monospace; font-size: 6px; letter-spacing: 1px; margin-top: 1px; }
+.card-note .cn-sign { position: absolute; bottom: 12px; right: 18px; font-family: "Caveat", "Ma Shan Zheng", cursive; color: var(--blue-deep); font-size: 17px; }
+
+/* Card 3 · 海报名信片 */
+.card-postcard { background: var(--ink); color: var(--paper-warm); }
+.card-postcard .cp-img { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.card-postcard .cp-mask { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,58,0.05) 0%, rgba(11,31,58,0) 25%, rgba(11,31,58,0.94) 100%); }
+.card-postcard .cp-vol { position: absolute; top: 14px; right: 14px; font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 2px; color: var(--paper-warm); border: 1px solid var(--paper-warm); padding: 2px 8px; background: rgba(11,31,58,0.3); }
+.card-postcard .cp-corner { position: absolute; top: 14px; left: 14px; width: 52px; height: 52px; border: 2px solid var(--gold); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--gold); transform: rotate(-6deg); background: rgba(11,31,58,0.3); }
+.card-postcard .cp-corner .c-en { font-family: "JetBrains Mono", monospace; font-size: 7px; letter-spacing: 1px; }
+.card-postcard .cp-corner .c-num { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 18px; line-height: 1; margin: 2px 0; }
+.card-postcard .cp-foot { position: absolute; left: 18px; right: 18px; bottom: 18px; font-family: "Noto Serif SC", serif; }
+.card-postcard .cp-eye { font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 2px; opacity: 0.85; color: var(--gold); }
+.card-postcard .cp-title { font-size: 24px; font-weight: 900; line-height: 1.15; margin: 6px 0; letter-spacing: 0.5px; }
+.card-postcard .cp-meta { font-size: 11px; font-style: italic; opacity: 0.88; line-height: 17px; }
+.card-postcard .cp-brand { margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.3); font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 1.8px; display: flex; justify-content: space-between; align-items: center; }
+.card-postcard .cp-brand .nick { font-family: "Caveat", "Ma Shan Zheng", cursive; font-size: 15px; color: var(--gold); letter-spacing: 0; transform: rotate(-2deg); }
+
+/* Card 4 · 金句卡 （海报满铺背景 + 深蒙版） */
+.card-quote { background: #0b1f3a; color: var(--paper-warm); font-family: "Noto Serif SC", serif; overflow: hidden; }
+.card-quote .cq-bg-poster { position: absolute; inset: 0; background-size: cover; background-position: center 18%; }
+.card-quote .cq-bg-mask { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,58,0.32) 0%, rgba(11,31,58,0.62) 35%, rgba(11,31,58,0.92) 80%, rgba(11,31,58,0.96) 100%); }
+.card-quote .cq-content { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; padding: 22px 20px 18px; }
+.card-quote .cq-eye { font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 2px; color: var(--gold); }
+.card-quote .cq-mark { font-family: "Noto Serif SC", serif; font-size: 80px; color: var(--gold); line-height: 0.55; margin-top: 14px; opacity: 0.95; }
+.card-quote .cq-body { font-size: 17px; font-weight: 700; line-height: 1.65; margin-top: 14px; letter-spacing: 0.5px; }
+.card-quote .cq-body em { color: var(--gold); font-style: italic; font-weight: 900; }
+.card-quote .cq-sub { margin-top: 10px; font-size: 10px; font-style: italic; opacity: 0.78; }
+.card-quote .cq-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.18); font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 2px; opacity: 0.85; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.card-quote .cq-foot .brand { letter-spacing: 3px; color: var(--gold); }
+
+/* dots */
+.share-dots { display: flex; justify-content: center; gap: 8px; margin-top: 2px; }
+.share-dots .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(11,31,58,0.2); transition: width .25s, background .25s; cursor: pointer; }
+.share-dots .dot.is-active { width: 22px; background: var(--red-pen); border-radius: 3px; }
+
+/* save button */
+.save-btn-wrap { padding: 18px 0 4px; }
+.save-btn { width: 100%; padding: 14px 0; background: var(--ink); color: var(--paper-warm); border: none; font-family: "Noto Serif SC", serif; font-size: 14px; font-weight: 700; letter-spacing: 4px; cursor: pointer; box-shadow: 4px 4px 0 var(--gold); display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.save-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--gold); }
+.save-hint { text-align: center; margin-top: 10px; font-size: 11px; color: var(--mute); line-height: 19px; font-family: "Noto Serif SC", serif; font-style: italic; }
+.save-hint strong { color: var(--ink-soft); font-style: normal; font-weight: 700; }
+
+/* save modal */
+.save-modal { position: fixed; inset: 0; background: rgba(11, 31, 58, 0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; padding: 24px; gap: 16px; }
+.save-modal[hidden] { display: none; }
+.save-modal .sm-close { position: absolute; top: 18px; right: 18px; background: transparent; border: none; color: #fff; font-size: 30px; cursor: pointer; line-height: 1; padding: 4px 12px; font-family: "JetBrains Mono", monospace; }
+.save-modal .sm-img { max-width: 80%; max-height: 70vh; box-shadow: 0 24px 50px rgba(0,0,0,0.5); border-radius: 8px; }
+.save-modal .sm-tip { color: #fff; font-family: "Noto Serif SC", serif; font-size: 13px; text-align: center; opacity: 0.94; line-height: 22px; max-width: 84%; }
+.save-modal .sm-tip strong { color: var(--gold); font-weight: 700; }
+.save-modal .sm-loading { color: #fff; font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: 2px; opacity: 0.85; padding: 40px 0; }
+
+/* —— toast（提交反馈）—— */
+.toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); max-width: 80%; background: rgba(11,31,58,0.94); color: var(--paper-warm); font-family: "Noto Serif SC", serif; font-size: 13px; line-height: 1.5; padding: 12px 20px; border-radius: 6px; box-shadow: 0 8px 24px rgba(11,31,58,0.4); z-index: 99999; text-align: center; }
+.toast[hidden] { display: none; }
+.submit-btn:disabled { opacity: 0.6; cursor: default; }
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ============ 填写页 ============ -->
+<section class="screen" data-screen="form">
+<div class="paper">
+  <div class="binding">
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+  </div>
+
+  <!-- 海报头 -->
+  <div class="poster-hero">
+    <div class="poster-hero-img" style="background-image: url('../assets/poster-vol03.jpg');">
+      <div class="poster-hero-mask"></div>
+      <div class="poster-hero-cap">
+        <div class="meta mono">DCT · VOL.03 · 2026 · 05 · 23</div>
+        <div class="title serif">医美热时代的冷思考</div>
+        <div class="speaker serif">皮里士多德 博士 · 武侯区棕南正街「陌生的朋友」</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 抬头 -->
+  <header class="head">
+    <div class="head-eyebrow mono">DCT · DOCTORS&apos; CRAZY THINKING · FEEDBACK</div>
+    <h1 class="serif">意见反馈</h1>
+    <div class="head-sub serif">第 <span class="num">03</span> 期 · 医美热时代的冷思考</div>
+    <div class="head-tip serif">你的真实想法是 DCT 长大的方式。匿名也无妨，留个昵称我们会更想念你。</div>
+    <div class="head-stamp">
+      <div class="vol">vol.03</div>
+      <div class="thanks">感谢你的诚实</div>
+    </div>
+  </header>
+
+  <div class="divider-rule"></div>
+
+  <form id="feedback-form" autocomplete="off" novalidate>
+
+    <!-- Q.00 五星 -->
+    <section class="q">
+      <div class="q-head">
+        <span class="q-num mono">Q.00</span>
+        <h3 class="q-title serif">整体感受</h3>
+      </div>
+      <div class="q-sub">一笔一画，圈出你的星星</div>
+      <div class="q-body">
+        <div class="stars" data-stars="5">
+          <button type="button" class="star-btn" data-star="1" aria-label="1 星"></button>
+          <button type="button" class="star-btn" data-star="2" aria-label="2 星"></button>
+          <button type="button" class="star-btn" data-star="3" aria-label="3 星"></button>
+          <button type="button" class="star-btn" data-star="4" aria-label="4 星"></button>
+          <button type="button" class="star-btn" data-star="5" aria-label="5 星"></button>
+          <span class="star-label">满分！</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Q.01 分享内容 -->
+    <section class="q" data-grade="content">
+      <div class="q-head"><span class="q-num mono">Q.01</span><h3 class="q-title serif">分享内容</h3></div>
+      <div class="q-sub">主题深度、嘉宾表达、是否被「冷思考」一下</div>
+      <div class="q-body">
+        <div class="grade-row"></div>
+        <input type="text" class="pen-line-input" placeholder="哪个观点让你停下来想了想？" />
+      </div>
+    </section>
+
+    <!-- Q.02 场地（vol03 限定） -->
+    <section class="q" data-grade="venue">
+      <div class="q-head">
+        <span class="q-num mono">Q.02</span>
+        <h3 class="q-title serif">「陌生的朋友」</h3>
+        <span class="q-tag">VOL.03 · 首次搬出客厅</span>
+      </div>
+      <div class="q-sub">把客厅搬进咖啡厅，空间感、人与人的距离、像不像「客厅」？</div>
+      <div class="q-body">
+        <div class="grade-row"></div>
+        <input type="text" class="pen-line-input" placeholder="新场地最戳到 / 不太对劲的地方是……" />
+      </div>
+    </section>
+
+    <!-- Q.03 甜品饮品 -->
+    <section class="q" data-grade="food">
+      <div class="q-head"><span class="q-num mono">Q.03</span><h3 class="q-title serif">甜品与饮品</h3></div>
+      <div class="q-sub">巴斯克 · 联名特调 · 与「冷思考」有没有什么呼应</div>
+      <div class="q-body">
+        <div class="grade-row"></div>
+        <input type="text" class="pen-line-input" placeholder="哪一款让你想再点一杯？" />
+      </div>
+    </section>
+
+    <!-- Q.04 时长节奏 -->
+    <section class="q" data-grade="pace">
+      <div class="q-head"><span class="q-num mono">Q.04</span><h3 class="q-title serif">时长与节奏</h3></div>
+      <div class="q-sub">太赶？太松？刚好？</div>
+      <div class="q-body">
+        <div class="grade-row"></div>
+        <input type="text" class="pen-line-input" placeholder="哪个环节希望更长 / 更短一些？" />
+      </div>
+    </section>
+
+    <!-- Q.05 印象最深的瞬间 -->
+    <section class="q">
+      <div class="q-head"><span class="q-num mono">Q.05</span><h3 class="q-title serif">印象最深的一句话或瞬间</h3></div>
+      <div class="q-sub">哪怕只是一个眼神、一段安静</div>
+      <div class="q-body"><textarea class="pen-textarea" rows="3" data-long="moment" placeholder="我记得那时候……"></textarea></div>
+    </section>
+
+    <!-- Q.06 皮里士多德的观点（NEW） -->
+    <section class="q">
+      <div class="q-head">
+        <span class="q-num mono">Q.06</span>
+        <h3 class="q-title serif">皮里士多德最让你印象深的一个观点</h3>
+        <span class="q-tag">VOL.03</span>
+      </div>
+      <div class="q-sub">一句话也行，把它原原本本写下来，他会高兴的</div>
+      <div class="q-body"><textarea class="pen-textarea" rows="3" data-long="piView" placeholder="他说 ___，我当时想……"></textarea></div>
+    </section>
+
+    <!-- Q.07 延伸话题（引出下期） -->
+    <section class="q">
+      <div class="q-head">
+        <span class="q-num mono">Q.07</span>
+        <h3 class="q-title serif">这场聊完，你最想继续展开的话题</h3>
+        <span class="q-tag">→ 也许下一期</span>
+      </div>
+      <div class="vol03-callout">
+        <div class="vc-eye">FROM VOL.03 · TO VOL.04</div>
+        <div class="vc-body">「医美热」聊完了，但话题尚冷。<br />你想接着聊点什么？我们会从这里挑下一期的方向。</div>
+      </div>
+      <div class="q-body"><textarea class="pen-textarea" rows="3" data-long="nextTopic" placeholder="比如：身体焦虑 / 滤镜与自我 / 健康产业化 / 医患沟通……"></textarea></div>
+    </section>
+
+    <!-- Q.08 兴趣方向 + 推荐主讲人 -->
+    <section class="q">
+      <div class="q-head"><span class="q-num mono">Q.08</span><h3 class="q-title serif">你最近在好奇什么</h3></div>
+      <div class="q-sub">最近脑子里在转的题、想听到谁来 DCT 客厅讲讲</div>
+      <div class="q-body"><textarea class="pen-textarea" rows="3" data-long="curious" placeholder="我想推荐 ___ 来聊 ___，因为……"></textarea></div>
+    </section>
+
+    <!-- Q.09 改进建议 -->
+    <section class="q">
+      <div class="q-head"><span class="q-num mono">Q.09</span><h3 class="q-title serif">改进建议</h3></div>
+      <div class="q-sub">挑剔一点没关系，DCT 想越长越好</div>
+      <div class="q-body"><textarea class="pen-textarea" rows="3" data-long="suggest" placeholder="如果可以重来一次，我希望……"></textarea></div>
+    </section>
+
+    <!-- Q.10 推荐朋友 -->
+    <section class="q">
+      <div class="q-head"><span class="q-num mono">Q.10</span><h3 class="q-title serif">是否愿意推荐朋友来</h3></div>
+      <div class="q-body">
+        <div class="yesno-list">
+          <button type="button" class="yesno-row" data-rec="yes">
+            <span class="pen-checkbox checked"></span>
+            <span class="label serif">愿意，已经在脑里点名了</span>
+          </button>
+          <button type="button" class="yesno-row" data-rec="maybe">
+            <span class="pen-checkbox"></span>
+            <span class="label serif">看主题，下次说</span>
+          </button>
+          <button type="button" class="yesno-row" data-rec="no">
+            <span class="pen-checkbox"></span>
+            <span class="label serif">暂时不会</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 署名 -->
+    <section class="q">
+      <div class="q-head"><span class="q-num mono">Q.&mdash;</span><h3 class="q-title serif">署名</h3></div>
+      <div class="q-sub">不填即匿名</div>
+      <div class="q-body signing-row">
+        <span class="signing-prefix serif">——</span>
+        <input type="text" class="pen-line-input" placeholder="留个昵称？" />
+      </div>
+    </section>
+
+    <div class="submit-wrap">
+      <button type="submit" class="submit-btn" id="submit-btn">交&nbsp;&nbsp;卷</button>
+      <div class="colophon">DCT · 客厅家庭学术沙龙 · 2026 · VOL.03</div>
+    </div>
+
+  </form>
+</div>
+</section>
+
+<!-- ============ 感谢页 ============ -->
+<section class="screen" data-screen="thanks" hidden>
+<div class="paper thanks-paper">
+  <div class="binding">
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div>
+    <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+  </div>
+
+  <div class="thanks-eyebrow">DCT · FEEDBACK · RECEIVED</div>
+
+  <div class="stamp-big">
+    <div class="stamp-tag">RECEIVED</div>
+    <div class="stamp-zh">已收到</div>
+    <div class="stamp-meta">2026 · 05 · 23</div>
+    <div class="stamp-loc">DCT · 陌生的朋友</div>
+  </div>
+
+  <div class="thanks-logo"><div class="logo-circle">DCT</div></div>
+
+  <h1 class="thanks-title">感谢您真诚的反馈</h1>
+  <div class="thanks-sub">帮助我们建设<br />心中的 <strong>DCT</strong></div>
+
+  <div class="handwritten-letter">
+    <div class="body">
+      DCT 客厅是大家一起搭的，<br />
+      你的每一句话，我们都会读。<br />
+      下一次，我们留一杯酒等你。
+    </div>
+    <div class="sign">—— DCT 主创 · 2026 年 5 月 23 日</div>
+    <div class="seal">DCT</div>
+  </div>
+
+  <div class="share-panel">
+    <div class="share-eye">FROM VOL.03 · TO YOU</div>
+    <h2 class="share-h2">为这一晚，带一张图回家</h2>
+    <p class="share-tip">左右滑动 · 选一张你喜欢的卡面</p>
+
+    <div class="share-deck-wrap">
+      <div class="share-deck" id="share-deck">
+
+        <!-- Card 1 · 票根 -->
+        <div class="share-card-frame is-active" data-card-id="ticket">
+          <div class="share-card card-ticket">
+            <div class="ct-eye">DCT · ADMISSION · 入 场 券</div>
+            <span class="ct-tag">VOL.03</span>
+            <div class="ct-here">我去了</div>
+            <div class="ct-title">医美热<br />时代的冷思考</div>
+            <div class="ct-sub">皮里士多德 博士 · 华西医院 皮肤科</div>
+            <div class="ct-poster" style="background-image: url('../assets/poster-vol03-formal.jpg');"></div>
+            <div class="ct-stub">
+              <div class="ct-stub-row">
+                <div class="stub-cell"><span class="stub-lbl">DATE</span><span class="stub-val mono">2026 · 05 · 23</span></div>
+                <div class="stub-cell"><span class="stub-lbl">VENUE</span><span class="stub-val">陌生的朋友</span></div>
+                <div class="stub-cell"><span class="stub-lbl">NO.</span><span class="stub-val mono">V03</span></div>
+              </div>
+              <div class="ct-admit">ADMIT ONE <span class="zh">凭票入场</span> · NO REFUND</div>
+            </div>
+            <div class="ct-dct">DCT</div>
+          </div>
+        </div>
+
+        <!-- Card 2 · 钢笔批注 -->
+        <div class="share-card-frame" data-card-id="note">
+          <div class="share-card card-note">
+            <div class="cn-holes"><span></span><span></span><span></span><span></span></div>
+            <div class="cn-stamp">
+              <div class="s-zh">已到<br />场</div>
+              <div class="s-en">VOL.03</div>
+            </div>
+            <div class="cn-eye">DCT · DOCTORS&apos; CRAZY THINKING · 03</div>
+            <div class="cn-title">医美热时代的冷思考</div>
+            <div class="cn-sub">皮里士多德 · 2026.05.23 · 陌生的朋友</div>
+            <div class="cn-divider"></div>
+            <div class="cn-row">
+              <div class="cn-poster" style="background-image: url('../assets/poster-vol03.jpg');"></div>
+              <div class="cn-body">
+                在「变得更美」<br />这件热事上，<br />我们想保留一点<br /><span class="pen">冷思考</span>。
+              </div>
+            </div>
+            <div class="cn-checkin">—— 我去了 第 03 期 ——</div>
+            <div class="cn-sign" data-nick="note">—— 匿名</div>
+          </div>
+        </div>
+
+        <!-- Card 3 · 海报名信片 -->
+        <div class="share-card-frame" data-card-id="postcard">
+          <div class="share-card card-postcard">
+            <div class="cp-img" style="background-image: url('../assets/poster-vol03.jpg');"></div>
+            <div class="cp-mask"></div>
+            <div class="cp-corner">
+              <div class="c-en">VOL.</div>
+              <div class="c-num">03</div>
+              <div class="c-en">DCT</div>
+            </div>
+            <div class="cp-vol">2026 · 05 · 23</div>
+            <div class="cp-foot">
+              <div class="cp-eye">I WAS AT · DCT</div>
+              <div class="cp-title">医美热<br />时代的冷思考</div>
+              <div class="cp-meta">皮里士多德 博士 · 华西医院 皮肤科<br />陌生的朋友 · 武侯区棕南正街</div>
+              <div class="cp-brand">
+                <span>DCT · 客厅家庭学术沙龙</span>
+                <span class="nick" data-nick="postcard">—— 匿名 ——</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 · 金句卡 -->
+        <div class="share-card-frame" data-card-id="quote">
+          <div class="share-card card-quote">
+            <div class="cq-bg-poster" style="background-image: url('../assets/poster-vol03-formal.jpg');"></div>
+            <div class="cq-bg-mask"></div>
+            <div class="cq-content">
+              <div class="cq-eye">DCT · VOL.03 · OPENING QUOTE</div>
+              <div class="cq-mark">&ldquo;</div>
+              <div class="cq-body">在<em>『变得更好』</em>这件热事上，<br />我们想保留一点<em>冷思考</em>。</div>
+              <div class="cq-sub">—— 医美热时代的冷思考 · 开场</div>
+              <div class="cq-foot">
+                <span class="brand">DCT · 客厅家庭学术沙龙</span>
+                <span>VOL.03 · 2026.05.23 · 陌生的朋友 · 成都</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="share-dots" id="share-dots"></div>
+
+    <div class="save-btn-wrap">
+      <button class="save-btn" id="save-btn" type="button">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 11 V13 H13 V11" stroke="currentColor" stroke-width="1.5"/><path d="M8 2 V10 M5 7 L8 10 L11 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        生 成 · 保 存 到 相 册
+      </button>
+      <div class="save-hint">微信里：保存后去<strong> 右上角 ··· </strong>转发 / 朋友圈<br /><strong>小红书 · 抖音</strong>：保存后打开 App 发布</div>
+    </div>
+  </div>
+
+  <div class="thanks-actions">
+    <a class="btn-outline" href="#">关 注 DCT 客 厅 · 看 下 一 期</a>
+    <button class="btn-link" id="reset-link" type="button">← 再填一次</button>
+  </div>
+</div>
+</section>
+
+<!-- ============ 保存弹窗 ============ -->
+<div class="save-modal" id="save-modal" hidden>
+  <button class="sm-close" id="save-close" type="button" aria-label="关闭">×</button>
+  <div class="sm-loading" id="save-loading">生 成 中 ···</div>
+  <img class="sm-img" id="save-img" alt="DCT vol.03 纪念卡" hidden />
+  <div class="sm-tip" id="save-tip" hidden><strong>长按图片</strong> · 保存到相册<br />或 <strong>微信里右上角 ···</strong> · 转发好友 / 朋友圈</div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+</div>
+
+<!-- CloudBase Web SDK（CDN 三连 fallback，与 candidate/docs 一致） -->
+<script>
+(function loadCloudbase() {
+  var urls = [
+    'https://static.cloudbase.net/cloudbase-js-sdk/2.19.3/cloudbase.full.js',
+    'https://cdn.jsdelivr.net/npm/@cloudbase/js-sdk@2.19.3/dist/cloudbase.full.js',
+    'https://unpkg.com/@cloudbase/js-sdk@2.19.3/dist/cloudbase.full.js'
+  ];
+  var i = 0;
+  function tryNext() {
+    if (i >= urls.length) { console.error('[dct-feedback-vol03] all cloudbase CDNs failed'); return; }
+    var s = document.createElement('script');
+    s.src = urls[i++]; s.async = false;
+    s.onerror = function () { console.warn('[dct-feedback-vol03] cdn failed:', s.src); tryNext(); };
+    document.head.appendChild(s);
+  }
+  tryNext();
+})();
+</script>
+<script src="config.js"></script>
+
+<script>
+// —— 五星 SVG ——
+function starSvg(filled) {
+  return '<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 L19.5 12 L28 13 L21.5 19 L23 28 L16 23.5 L9 28 L10.5 19 L4 13 L12.5 12 Z" fill="' + (filled ? '#e9b949' : 'none') + '" stroke="#b8413a" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+}
+const STAR_LABELS = { 5: '满分！', 4: '很好', 3: '尚可', 2: '一般', 1: '抱歉' };
+function renderStars(host) {
+  const cur = Number(host.dataset.stars || 5);
+  host.querySelectorAll('.star-btn').forEach(b => {
+    b.innerHTML = starSvg(Number(b.dataset.star) <= cur);
+  });
+  host.querySelector('.star-label').textContent = STAR_LABELS[cur] || '';
+}
+document.querySelectorAll('.stars').forEach(s => {
+  renderStars(s);
+  s.addEventListener('click', e => {
+    const b = e.target.closest('.star-btn');
+    if (!b) return;
+    s.dataset.stars = b.dataset.star;
+    renderStars(s);
+  });
+});
+
+// —— A+ → C 评级 —— 
+const GRADES = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C'];
+document.querySelectorAll('.q[data-grade]').forEach(q => {
+  const row = q.querySelector('.grade-row');
+  row.innerHTML = GRADES.map((g, i) => `
+    <button type="button" class="grade-btn ${i === 0 ? 'active' : ''}" data-grade="${g}">
+      <span class="ring"></span>
+      <span class="g">${g}</span>
+    </button>
+  `).join('');
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.grade-btn');
+    if (!b) return;
+    row.querySelectorAll('.grade-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+  });
+});
+
+// —— 推荐 —— 
+document.querySelectorAll('.yesno-list').forEach(list => {
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.yesno-row');
+    if (!b) return;
+    list.querySelectorAll('.pen-checkbox').forEach(x => x.classList.remove('checked'));
+    b.querySelector('.pen-checkbox').classList.add('checked');
+  });
+});
+
+// —— toast ——
+let toastTimer = null;
+function showToast(msg, ms = 2600) {
+  const el = document.getElementById('toast');
+  if (!el) { alert(msg); return; }
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, ms);
+}
+
+// —— CloudBase 集成（沿用 candidate/docs/feedback/h5 模式）——
+let cloudApp = null;
+let authReady = null;
+async function ensureAuth() {
+  if (authReady) return authReady;
+  authReady = (async () => {
+    const start = Date.now();
+    while (typeof cloudbase === 'undefined') {
+      if (Date.now() - start > 8000) throw new Error('云端 SDK 加载失败，请检查网络后刷新重试');
+      await new Promise(r => setTimeout(r, 150));
+    }
+    const env = (window.__DCT_CONFIG__ && window.__DCT_CONFIG__.env) || '';
+    if (!env) throw new Error('CloudBase env 未配置');
+    cloudApp = cloudbase.init({ env });
+    const auth = cloudApp.auth({ persistence: 'local' });
+    const st = await auth.getLoginState();
+    if (!st) {
+      try { await auth.signInAnonymously(); }
+      catch (e) { throw new Error('匿名登录未开启：请在云开发控制台开启匿名登录'); }
+    }
+    return cloudApp;
+  })();
+  return authReady;
+}
+
+// —— 采集表单 ——
+function collectPayload() {
+  const starsEl = document.querySelector('.stars');
+  const stars = Number(starsEl && starsEl.dataset.stars) || 5;
+  const grades = {}, gradeNotes = {};
+  document.querySelectorAll('section.q[data-grade]').forEach(sec => {
+    const key = sec.dataset.grade;
+    const active = sec.querySelector('.grade-btn.active');
+    grades[key] = active ? active.dataset.grade : 'A+';
+    const note = sec.querySelector('.pen-line-input');
+    if (note && note.value.trim()) gradeNotes[key] = note.value.trim();
+  });
+  const longTexts = {};
+  document.querySelectorAll('textarea[data-long]').forEach(t => {
+    if (t.value.trim()) longTexts[t.dataset.long] = t.value.trim();
+  });
+  const recRow = Array.from(document.querySelectorAll('.yesno-row'))
+    .find(r => r.querySelector('.pen-checkbox.checked'));
+  const recommend = recRow ? recRow.dataset.rec : 'yes';
+  const nickInput = document.querySelector('section[data-screen="form"] .signing-row input.pen-line-input');
+  const nickname = nickInput ? nickInput.value.trim() : '';
+  return { issueId: 'vol03', issueNumber: 3, stars, grades, gradeNotes, longTexts, recommend, nickname };
+}
+
+async function submitFeedback() {
+  const app = await ensureAuth();
+  const fn = (window.__DCT_CONFIG__ && window.__DCT_CONFIG__.fn) || 'submitFeedback';
+  const res = await app.callFunction({ name: fn, data: collectPayload() });
+  return (res && res.result) || {};
+}
+
+// —— 提交 / 重填 ——
+const form = document.getElementById('feedback-form');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  const original = btn.innerHTML;
+  btn.disabled = true;
+  btn.textContent = '提交中…';
+  try {
+    const result = await submitFeedback();
+    if (result && result.ok) {
+      updateShareNickname();
+      document.querySelector('[data-screen="form"]').hidden = true;
+      document.querySelector('[data-screen="thanks"]').hidden = false;
+      window.scrollTo(0, 0);
+    } else {
+      showToast((result && result.msg) || '提交失败，请稍后再试');
+      btn.disabled = false;
+      btn.innerHTML = original;
+    }
+  } catch (err) {
+    console.error('[dct-feedback-vol03] submit failed', err);
+    showToast(err.message || '网络异常，请重试');
+    btn.disabled = false;
+    btn.innerHTML = original;
+  }
+});
+document.getElementById('reset-link').addEventListener('click', () => {
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = false;
+  btn.innerHTML = '交&nbsp;&nbsp;卷';
+  document.querySelector('[data-screen="thanks"]').hidden = true;
+  document.querySelector('[data-screen="form"]').hidden = false;
+  window.scrollTo(0, 0);
+});
+
+// 后台预热匿名登录，让首次提交更快
+ensureAuth().catch(() => {});
+
+// —— 分享卡 · 昵称回填 —— 
+function updateShareNickname() {
+  const nickInput = document.querySelector('section[data-screen="form"] .signing-row input.pen-line-input');
+  const nick = nickInput ? (nickInput.value || '').trim() : '';
+  const ticket = document.querySelector('[data-nick="ticket"]');
+  if (ticket) ticket.textContent = nick ? ('—— ' + nick) : '—— 匿名 · 第 03 期';
+  const note = document.querySelector('[data-nick="note"]');
+  if (note) note.textContent = nick ? ('—— ' + nick + ' ——') : '—— 匿名 ——';
+  const postcard = document.querySelector('[data-nick="postcard"]');
+  if (postcard) postcard.textContent = nick ? ('—— ' + nick + ' ——') : '—— 匿名 ——';
+  const quote = document.querySelector('[data-nick="quote"]');
+  if (quote) quote.textContent = nick ? ('—— ' + nick) : '—— 匿名';
+}
+
+// —— 分享卡 · carousel + dots —— 
+let activeCardFrame = null;
+const deck = document.getElementById('share-deck');
+const dots = document.getElementById('share-dots');
+if (deck && dots) {
+  const frames = Array.from(deck.querySelectorAll('.share-card-frame'));
+  dots.innerHTML = frames.map((_, i) => `<span class="dot ${i === 0 ? 'is-active' : ''}" data-i="${i}"></span>`).join('');
+  const dotEls = Array.from(dots.querySelectorAll('.dot'));
+  activeCardFrame = frames[0];
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && entry.intersectionRatio > 0.6) {
+        frames.forEach(f => f.classList.remove('is-active'));
+        entry.target.classList.add('is-active');
+        const idx = frames.indexOf(entry.target);
+        dotEls.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+        activeCardFrame = entry.target;
+      }
+    });
+  }, { root: deck, threshold: [0.6, 0.9] });
+  frames.forEach(f => io.observe(f));
+
+  dotEls.forEach((d, i) => {
+    d.addEventListener('click', () => {
+      frames[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+  });
+}
+
+// —— 保存 → html2canvas → 弹窗 —— 
+const saveBtn = document.getElementById('save-btn');
+const saveModal = document.getElementById('save-modal');
+const saveImg = document.getElementById('save-img');
+const saveTip = document.getElementById('save-tip');
+const saveLoading = document.getElementById('save-loading');
+const saveClose = document.getElementById('save-close');
+
+if (saveBtn && saveModal) {
+  saveBtn.addEventListener('click', async () => {
+    if (!activeCardFrame) return;
+    const card = activeCardFrame.querySelector('.share-card');
+    if (!card) return;
+    saveModal.hidden = false;
+    saveImg.hidden = true;
+    saveTip.hidden = true;
+    saveLoading.hidden = false;
+    saveLoading.textContent = '生 成 中 ···';
+
+    if (typeof html2canvas === 'undefined') {
+      saveLoading.textContent = '生成工具未就绪，请刷新重试';
+      return;
+    }
+
+    try {
+      const canvas = await html2canvas(card, {
+        backgroundColor: null,
+        scale: 2.5,
+        useCORS: true,
+        allowTaint: true,
+        logging: false,
+        width: card.offsetWidth,
+        height: card.offsetHeight
+      });
+      saveImg.src = canvas.toDataURL('image/png');
+      saveImg.hidden = false;
+      saveTip.hidden = false;
+      saveLoading.hidden = true;
+    } catch (err) {
+      console.error('[save] failed', err);
+      saveLoading.textContent = '生成失败，请重试';
+    }
+  });
+}
+if (saveClose && saveModal) {
+  saveClose.addEventListener('click', () => { saveModal.hidden = true; });
+  saveModal.addEventListener('click', (e) => { if (e.target === saveModal) saveModal.hidden = true; });
+}
+</script>
+</body>
+</html>

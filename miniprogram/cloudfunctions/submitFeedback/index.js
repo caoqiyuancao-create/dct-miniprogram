@@ -32,9 +32,13 @@ const GRADE_DIMS = [
   { id: 'pace',    label: '时长与节奏' }
 ];
 const LONG_DIMS = [
-  { id: 'moment',  label: '印象最深的一句话或瞬间' },
-  { id: 'next',    label: '下期主题 / 嘉宾推荐' },
-  { id: 'suggest', label: '改进建议' }
+  { id: 'moment',    label: '印象最深的一句话或瞬间' },
+  // vol03 新增题：与 docs/feedback/vol03/index.html 的 data-long 对齐
+  { id: 'piView',    label: '皮里士多德最让你印象深的观点' },
+  { id: 'nextTopic', label: '最想继续展开的话题（→ 下一期）' },
+  { id: 'curious',   label: '最近在好奇什么 / 推荐主讲人' },
+  { id: 'next',      label: '下期主题 / 嘉宾推荐' },   // vol02 兼容保留
+  { id: 'suggest',   label: '改进建议' }
 ];
 const ALL_GRADES = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C'];
 

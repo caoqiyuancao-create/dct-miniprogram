@@ -68,22 +68,22 @@ function PhoneFrame({ children, label, sub, accent, width = 392, height = 800 })
 
 function App() {
   return (
-    <div data-screen-label="Canvas · DCT 第四期 ·「毕业」拍卖会 · 报名页两版对比" style={{
+    <div data-screen-label="Canvas · DCT 第四期 ·「毕业」拍卖会 · 入口页 + 着陆页 + 报名页" style={{
       minHeight: '100vh', background: '#e7e3d6', padding: '46px 36px 70px',
       backgroundImage: 'repeating-linear-gradient(0deg, rgba(120,95,40,0.03) 0 1px, transparent 1px 5px)',
     }}>
       <div style={{ maxWidth: 1180, margin: '0 auto 30px', textAlign: 'center' }}>
         <div className="mono" style={{ fontSize: 12, color: '#8a7c4e', letterSpacing: 4, marginBottom: 10 }}>
-          DCT · 暑期特辑 · VOL.04 · 着陆页 + 报名页
+          DCT · 暑期特辑 · VOL.04 · 入口页 + 着陆页 + 报名页
         </div>
         <div className="serif" style={{ fontSize: 38, fontWeight: 900, color: '#2c451c', letterSpacing: 1, lineHeight: 1.15 }}>
           「<span style={{ color: '#c79e1c' }}>毕业</span>」拍卖会
         </div>
         <div style={{ fontSize: 14, color: '#5c6a3e', marginTop: 8 }}>
-          绿·暑期特辑版 · 已根据 QY 反馈修订
+          绿·暑期特辑版 · 入口页已更新到本期
         </div>
-        <div style={{ fontSize: 13, color: '#7a8a5a', marginTop: 12, lineHeight: 1.8, maxWidth: 680, marginLeft: 'auto', marginRight: 'auto' }}>
-          核心是「带故事来」——重要的不是那件东西，是它装着的故事。新 slogan「人各奔前路，物各有归途」，加入「刻舟求剑」典故。右边是报名页：新增「想拍卖的东西 + 简介」、「可空着 / 后期登录网页修改」提示。
+        <div style={{ fontSize: 13, color: '#7a8a5a', marginTop: 12, lineHeight: 1.8, maxWidth: 700, marginLeft: 'auto', marginRight: 'auto' }}>
+          入口页（小程序首页）已从第三期切到本期：DCT 品牌壳保留墨蓝，「本期报名」卡切成绿·暑期特辑 + 海报缩略；第三期自动进入「往期回顾」。三屏依次为：入口页 → 着陆页 → 报名页。
         </div>
         <div style={{ display: 'flex', gap: 8, marginTop: 16, flexWrap: 'wrap', justifyContent: 'center' }}>
           {[
@@ -99,14 +99,19 @@ function App() {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 56, justifyContent: 'center', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+      <div style={{ display: 'flex', gap: 48, justifyContent: 'center', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+        <div data-screen-label="第四期·入口页（小程序首页）">
+          <PhoneFrame label="入口页 · 小程序首页" sub="DCT 品牌壳 + 本期暑期特辑卡" accent="#1a3a78" width={392} height={836}>
+            <ScreenHomeV04 />
+          </PhoneFrame>
+        </div>
         <div data-screen-label="第四期·着陆页（绿暑期特辑）">
-          <PhoneFrame label="着陆页 · 绿暑期特辑" sub="主题介绍 · 报名前的主题页" accent="#4f7d33" width={418} height={862}>
+          <PhoneFrame label="着陆页 · 绿暑期特辑" sub="主题介绍 · 报名前的主题页" accent="#4f7d33" width={392} height={836}>
             <ScreenLandingV04 theme="green" />
           </PhoneFrame>
         </div>
         <div data-screen-label="第四期·报名页（表单）">
-          <PhoneFrame label="报名页 · 表单" sub="含「想拍卖的东西 + 简介」选填字段" accent="#c79e1c" width={418} height={862}>
+          <PhoneFrame label="报名页 · 表单" sub="含结伴报名 + 「想拍卖的东西」字段" accent="#c79e1c" width={392} height={836}>
             <ScreenSignupV04 />
           </PhoneFrame>
         </div>

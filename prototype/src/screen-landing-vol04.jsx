@@ -720,4 +720,150 @@ function V04Info({ t, label, value, sub }) {
 }
 function V04Sep({ t }) { return <div style={{ height: 0.5, background: t.divider, margin: '10px 0' }} />; }
 
-Object.assign(window, { ScreenLandingV04, V04_THEMES });
+// ───────── 入口页 / 首页（DCT 品牌壳 + 本期暑期特辑卡） ─────────
+// 品牌壳沿用 DCT 墨蓝（跨期恒定）；「本期报名」卡切到绿·暑期特辑，呼应 vol04。
+function ScreenHomeV04({ go = () => {} }) {
+  const D = window.DCT_DATA;
+  const cur = D.getById('vol04');
+  const g = V04_THEMES.green;
+  const NAVY = '#0f2855', NAVY2 = '#1a3a78', GOLD = '#c9a24a';
+
+  const [slogIdx, setSlog] = React.useState(0);
+  const [annIdx, setAnn] = React.useState(0);
+  React.useEffect(() => {
+    const a = setInterval(() => setSlog(i => (i + 1) % D.brand.slogans.length), 3600);
+    const b = setInterval(() => setAnn(i => (i + 1) % D.brand.announcements.length), 4800);
+    return () => { clearInterval(a); clearInterval(b); };
+  }, []);
+  const ann = D.brand.announcements[annIdx];
+  const pastN = D.getPastIssues().length;
+
+  return (
+    <div style={{ background: '#f6f8fc', height: '100%', overflowY: 'auto', position: 'relative' }}>
+      {/* 品牌 hero（浅墨蓝天） */}
+      <div style={{
+        position: 'relative', overflow: 'hidden',
+        background: 'radial-gradient(120% 70% at 50% -8%, #e6eefb 0%, #eef3fb 45%, #f6f8fc 100%)',
+        paddingBottom: 24,
+      }}>
+        {/* 透明微信头 */}
+        <div style={{ paddingTop: 54 }}>
+          <div style={{ minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ fontSize: 15, fontWeight: 600, color: NAVY, letterSpacing: 0.5 }}>DCT 家庭学术沙龙</div>
+          </div>
+        </div>
+        {/* 大 logo + 品牌 */}
+        <div style={{ padding: '22px 22px 0', textAlign: 'center' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 18 }}>
+            <div style={{
+              width: 116, height: 116, borderRadius: 58, overflow: 'hidden', background: '#fff', padding: 7,
+              boxShadow: '0 20px 40px rgba(15,40,85,0.2), 0 0 0 4px rgba(255,255,255,0.9)',
+            }}>
+              <img src="assets/logo.png" alt="DCT" style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '50%' }} />
+            </div>
+          </div>
+          <div className="mono" style={{ fontSize: 11, letterSpacing: 6, color: NAVY2, opacity: 0.72, marginBottom: 9 }}>DOCTORS' CRAZY THINKING</div>
+          <div className="serif" style={{ fontSize: 32, fontWeight: 900, color: NAVY, letterSpacing: 4, lineHeight: 1.15 }}>认真地胡思乱想</div>
+          {/* slogan 轮播 */}
+          <div style={{ marginTop: 14, height: 26, position: 'relative', overflow: 'hidden' }}>
+            {D.brand.slogans.map((s, i) => (
+              <div key={i} style={{
+                position: 'absolute', inset: 0, fontSize: 12.5, color: '#3d5f94', letterSpacing: 1,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                opacity: i === slogIdx ? 1 : 0, transform: i === slogIdx ? 'translateY(0)' : 'translateY(8px)',
+                transition: 'all .6s ease',
+              }}>
+                <V04Bullet size={8} color={GOLD} />
+                <span style={{ margin: '0 10px' }}>{s}</span>
+                <V04Bullet size={8} color={GOLD} />
+              </div>
+            ))}
+          </div>
+        </div>
+        {/* 公告条 */}
+        <div style={{ padding: '24px 18px 0' }}>
+          <div style={{
+            background: 'rgba(255,255,255,0.82)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)',
+            border: '0.5px solid rgba(15,40,85,0.1)', borderRadius: 14, padding: '10px 14px',
+            display: 'flex', alignItems: 'center', gap: 10, overflow: 'hidden', height: 40,
+          }}>
+            <div className="mono" style={{
+              fontSize: 9.5, color: '#fff', background: ann.type === 'signup' ? g.primary : NAVY2,
+              padding: '3px 7px', borderRadius: 4, letterSpacing: 1.5, flexShrink: 0, fontWeight: 600,
+            }}>{ann.type === 'signup' ? 'OPEN' : 'NEWS'}</div>
+            <div style={{ flex: 1, minWidth: 0, position: 'relative', height: 18 }}>
+              {D.brand.announcements.map((a, i) => (
+                <div key={i} style={{
+                  position: 'absolute', inset: 0, fontSize: 12.5, color: NAVY,
+                  whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+                  opacity: i === annIdx ? 1 : 0, transform: i === annIdx ? 'translateY(0)' : 'translateY(6px)',
+                  transition: 'all .5s ease',
+                }}>
+                  {a.text}{a.date && <span style={{ color: '#6b7a91', marginLeft: 8, fontSize: 11 }}>{a.date}</span>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 本期报名 · 绿暑期特辑 */}
+      <div style={{ padding: '24px 18px 0' }}>
+        <div onClick={() => go('landing')} style={{
+          position: 'relative', overflow: 'hidden', borderRadius: 20, cursor: 'pointer',
+          background: `linear-gradient(135deg, ${g.heroFrom} 0%, ${g.heroVia} 55%, ${g.heroTo} 100%)`,
+          boxShadow: '0 14px 30px rgba(58,91,32,0.3)', padding: '18px 18px',
+          display: 'flex', gap: 14, alignItems: 'stretch',
+        }}>
+          <V04Paper t={g} />
+          <V04Spark x="74%" y={14} s={13} color={g.accentHi} o={0.9} />
+          <div style={{ position: 'relative', flex: 1, minWidth: 0 }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+              <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1, color: '#3a5b20', background: g.accentHi, padding: '3px 9px', borderRadius: 20 }}>暑期特辑</span>
+              <span className="mono" style={{ fontSize: 10, letterSpacing: 1.5, color: 'rgba(255,253,244,0.82)' }}>VOL.04 · 报名开放中</span>
+            </div>
+            <div className="serif" style={{ fontSize: 24, fontWeight: 900, color: g.heroInk, lineHeight: 1.15, letterSpacing: 0.5 }}>
+              「<span style={{ color: '#2c451c', background: g.accentHi, padding: '0 5px', borderRadius: 5 }}>毕业</span>」拍卖会
+            </div>
+            <div style={{ fontSize: 12, color: 'rgba(255,253,244,0.85)', marginTop: 9, lineHeight: 1.55, textWrap: 'pretty' }}>{cur.subtitle}</div>
+            <div className="mono" style={{ marginTop: 11, fontSize: 11, letterSpacing: 1, color: 'rgba(255,253,244,0.7)' }}>{cur.dateText.replace('2026 年 ', '').replace(' 日', '日')}</div>
+          </div>
+          {/* 海报缩略 */}
+          <div style={{ position: 'relative', width: 78, flexShrink: 0, borderRadius: 12, overflow: 'hidden', alignSelf: 'center', boxShadow: '0 6px 16px rgba(0,0,0,0.25)', border: '2px solid rgba(255,253,244,0.5)' }}>
+            <img src={cur.poster} alt="第四期海报" style={{ width: '100%', display: 'block' }} />
+          </div>
+          <div style={{
+            position: 'absolute', right: 14, bottom: 14, width: 26, height: 26, borderRadius: 13,
+            background: 'rgba(255,255,255,0.18)', border: '0.5px solid rgba(255,255,255,0.35)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}>
+            <svg width="7" height="12" viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round"/></svg>
+          </div>
+        </div>
+
+        {/* 两个次级入口 */}
+        <div style={{ display: 'flex', gap: 12, marginTop: 12 }}>
+          {[
+            { k: 'ABOUT', t: '关于 DCT', b: '创办的故事', go: 'about' },
+            { k: 'ARCHIVE', t: '往期回顾', b: `已有 ${pastN} 期`, go: 'review' },
+          ].map(e => (
+            <div key={e.k} onClick={() => go(e.go)} style={{
+              flex: 1, background: '#fff', borderRadius: 18, padding: '15px 16px', minHeight: 92,
+              border: '0.5px solid #e3e9f3', boxShadow: '0 2px 8px rgba(15,40,85,0.04)', cursor: 'pointer',
+            }}>
+              <div className="mono" style={{ fontSize: 10, letterSpacing: 2.5, color: '#55709a', opacity: 0.7, marginBottom: 6 }}>{e.k}</div>
+              <div className="serif" style={{ fontSize: 18, fontWeight: 700, color: NAVY, letterSpacing: 0.5 }}>{e.t}</div>
+              <div style={{ fontSize: 12, marginTop: 6, color: '#55709a' }}>{e.b}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ padding: '38px 22px 48px', textAlign: 'center' }}>
+        <div className="mono" style={{ fontSize: 10, letterSpacing: 3, color: '#8496b3' }}>EST.2026 · CHENGDU · IN A LIVING ROOM</div>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { ScreenLandingV04, ScreenHomeV04, V04_THEMES });

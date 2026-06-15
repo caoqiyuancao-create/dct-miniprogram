@@ -39,7 +39,84 @@ const PAST_ISSUES = [
     summary: '第三期我们走出客厅，去到「陌生的朋友」咖啡厅，邀请华西皮肤科的皮里士多德博士，一起在“变得更好”的热潮里，保留一点“冷思考”——医美的边界在哪里、谁在定义“更美”，以及在改变之前，我们究竟想要什么。',
     highlights: [
       { quote: '想变美并不浅薄。但在改变之前，也许可以先问：我想实现的，是谁的想象？', author: 'DCT 第三期 · 现场金句' }
-    ]
+    ],
+    // 第三期往期回顾 · 影院黑（cinematic dark）长图文
+    recap: {
+      variant: 'vol03-cinema',
+      heroImg: 'assets/vol03-poster-kraft.png',
+      heroBadge: '第三期 · 当日留痕',
+      heroTitle: ['当我们谈论', '“变美”时，'],
+      heroTitleHl: '我们在谈论什么？',
+      heroSub: '一场关于医学、审美、凝视与自我的真诚讨论。',
+      venue: {
+        kicker: '§ 00 · 搬出客厅',
+        title: ['这一期，', '我们搬出了客厅。'],
+        body: '从家里的客厅，搬到武侯区棕南正街的「陌生的朋友」咖啡厅——一个属于更多人的公共场。',
+        thanks: '特别感谢侯哥（店长）和丹姐（主理店员）的大力支持，提供了完美的场地。',
+        img: 'assets/vol03-group.jpg',
+        caption: 'DCT 第三期 · 陌生的朋友咖啡厅 · 2026.05.23'
+      },
+      spk: {
+        kicker: 'SPEAKER · 本场主讲',
+        name: '皮里士多德',
+        role: '华西 · 皮肤科博士',
+        img: 'assets/vol03-speaker.jpg',
+        lead: '我们几乎从未听到，一位皮肤科医生如此坦诚地，谈论自己是如何理解医美的。',
+        body: '相比消费者经验、平台种草，或各种理论视角下的批判，他把我们带回了具体的临床与行业现场。'
+      },
+      s1: {
+        kicker: '§ 01 · 回到现场',
+        title: ['医美既是一门', '医学技术，'],
+        titleHl: '也是一种现实处境',
+        body: '——它与身体、欲望、审美，和我们与自我的关系，紧紧相连。'
+      },
+      quote1: '医美不是简单地把"不美"当成病。\n真正的难点，是判断：\n哪些痛苦来自疾病，\n哪些来自审美\n哪些来自时代',
+      slideImg: 'assets/vol03-slides.jpg',
+      s2: {
+        kicker: '§ 02 · 凝视是双向的',
+        body1: '谈论审美时，我们很容易把自己放在"受害者"的位置——追问审美阴谋、标准美，追问资本与算法如何塑造欲望。',
+        body2: '但今晚他也提醒我们：事情并不只是"我们被审美绑架了"这么单向。',
+        hl: '我们承受凝视，也参与凝视；我们被观看，也借由外部的目光，重新观看自己。',
+        aside: '雪崩的时候，每一片雪花其实都爽的批爆～🐂🍺'
+      },
+      s3: {
+        kicker: '§ 03 · 第三者的目光',
+        body: '于是我们不得不讨论：在"我"与"我"的关系之间，第三者的目光如何进入？我又如何允许它，拥有定义我的权力？',
+        hl: '我们追求的并不只是美，而是"美"所被定义的那层隐喻。'
+      },
+      poem: {
+        title: '《这不是你的职责》',
+        orig: 'Non è il tuo lavoro',
+        lines: ['如果你不愿意漂亮，', '就不必漂亮。'],
+        tail: '这不是你的职责。'
+      },
+      s4: {
+        kicker: '§ 04 · 渐行渐远',
+        body: '当缺失、焦虑和渴望，被包装成可以由科学、医学和金钱解决的问题时，我们也可能，与最初的那个自己渐行渐远。',
+        note: '这不是只属于医美的问题，而是人一生都要面对的课题。我们不想、也无法给出标准答案——因为那样，又会落入另一种阴谋。'
+      },
+      quote2: '或许，最好的医美，不是把\n所有人变成同一种脸。\n而是帮助一个人，\n在安全、清醒、有边界的前提下，\n更自在地成为自己。',
+      people: {
+        kicker: '§ 05 · 现场的人',
+        title: '最珍贵的，是大家愿意把感受说出来。',
+        body: '有人分享自己的矛盾，有人分享自己的不安，有人分享在"变美"和"接受自己"之间的摇摆，也有人分享，自己如何在他人的目光里，重新理解身体、面孔和自我。',
+        hl: '真实的经验、真实的困惑、真实的表达，构成了这场讨论最有价值的部分。',
+        imgs: ['assets/vol03-faces1.jpg', 'assets/vol03-faces2.jpg', 'assets/vol03-faces3.jpg']
+      },
+      gallery: {
+        kicker: '现场留痕',
+        items: [
+          { img: 'assets/vol03-dessert.jpg', cap: 'Gia 主厨手作甜品 · 抹茶 / 黑松露巴斯克' },
+          { img: 'assets/vol03-gift.jpg', cap: '一只手绘瓷盘，送给主讲 · 皮里士多德' }
+        ]
+      },
+      closing: {
+        lead: ['我们相信，大家会带着今晚', '被语言化的经验、矛盾与疑惑，', '回到各自的生活与身体里，', '慢慢长出自己的答案。'],
+        mission: ['DCT 想做的，正是', '让问题被看见，', '让感受被听见，', '也让我们一起，认真地胡思乱想。'],
+        invite: '欢迎来 DCT 坐坐～',
+        signature: 'DCT · 第三期 · 医美热时代的冷思考'
+      }
+    }
   },
   {
     id: 'vol02',
@@ -602,6 +679,10 @@ function renderReviewDetail() {
 
   // 按 recap.variant 派发自定义版式
   const r = issue.recap || {};
+  if (r.variant === 'vol03-cinema') {
+    root.innerHTML = renderVol03Cinema(issue);
+    return;
+  }
   if (r.variant === 'night-talk') {
     root.innerHTML = renderNightTalk(issue);
     return;
@@ -1053,6 +1134,186 @@ function renderNightTalk(issue) {
       </div>
     </div>
   `;
+}
+
+// 第三期往期回顾 · 影院黑（cinematic dark）— 近黑底 + 金光 + 大引号长卷
+function renderVol03Cinema(issue) {
+  const r = issue.recap || {};
+  const h = escapeHtml;
+  const C = {
+    void: '#080b15', panel: '#121a30', line: 'rgba(255,255,255,0.10)',
+    ink: '#eef2fb', sub: '#aebbd6', faint: '#7e8db0',
+    gold: '#d3a25e', goldHi: '#e8b97a', ember: '#cf7048', emberHi: '#e69a6e',
+    serif: "'Noto Serif SC','Songti SC','STSong',serif",
+    mono: "'JetBrains Mono','SF Mono',Menlo,Consolas,monospace"
+  };
+  const headS = `font-family:${C.serif};color:${C.ink};`;
+  const bodyS = `font-size:13.5px;color:${C.sub};line-height:2;`;
+  const label = (txt, color) => `<div style="font-family:${C.mono};font-size:10px;color:${color || C.gold};letter-spacing:4px;margin-bottom:16px;">${h(txt)}</div>`;
+  const plate = (src, caption, pad) => `<div style="padding:${pad || '22px 22px 0'};">
+      <div style="position:relative;border-radius:5px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,0.5);">
+        <img src="${src}" alt="" style="width:100%;height:auto;display:block;" />
+        <div style="position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(5,8,16,0.6);"></div>
+      </div>
+      ${caption ? `<div style="font-family:${C.serif};font-style:italic;font-size:11px;color:${C.faint};margin-top:10px;text-align:center;letter-spacing:0.5px;">${h(caption)}</div>` : ''}
+    </div>`;
+  const bigQuote = (text, accent) => `<div style="padding:46px 26px 8px;text-align:center;position:relative;">
+      <div style="font-family:${C.serif};font-size:120px;color:${accent};opacity:0.16;line-height:0.4;height:46px;user-select:none;">“</div>
+      <div style="font-family:${C.serif};font-style:italic;font-size:20.5px;font-weight:600;color:${C.ink};line-height:2;letter-spacing:0.6px;white-space:pre-line;text-shadow:0 0 34px ${accent}33;">${h(text)}</div>
+      <div style="margin:24px auto 0;width:58px;height:2px;background:linear-gradient(90deg, transparent, ${accent}, transparent);"></div>
+      <div style="font-family:${C.mono};font-size:9.5px;color:${C.faint};letter-spacing:3px;margin-top:12px;">VOL.0${issue.number} · 现场金句</div>
+    </div>`;
+  const missionHtml = (r.closing.mission || []).map(l =>
+    (l.indexOf('认真地胡思乱想') >= 0
+      ? l.split('认真地胡思乱想').map(h).join(`<span style="color:${C.goldHi};">认真地胡思乱想</span>`)
+      : h(l)) + '<br/>'
+  ).join('');
+
+  return `<div style="background:${C.void};min-height:100%;position:relative;color:${C.ink};background-image:radial-gradient(120% 60% at 50% -5%, #16203c 0%, #0c1124 45%, #080b15 100%);">
+
+    <!-- HERO 暗场题图 -->
+    <div style="position:relative;overflow:hidden;background:#060912;">
+      <img src="${r.heroImg}" alt="${h(issue.title)}" style="width:100%;display:block;opacity:0.96;" />
+      <div style="position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px rgba(4,6,14,0.85);"></div>
+      <div style="position:absolute;top:0;left:0;right:0;height:130px;background:linear-gradient(180deg, rgba(4,6,14,0.85) 0%, transparent 100%);pointer-events:none;"></div>
+      <div style="position:absolute;top:56px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;font-family:${C.mono};font-size:10px;color:${C.goldHi};letter-spacing:3px;">
+        <span>DCT · VOL.0${issue.number} · 回顾</span><span style="opacity:0.85;">${h(issue.date)}</span>
+      </div>
+      <div style="position:absolute;top:92px;left:22px;display:inline-flex;align-items:center;gap:7px;padding:5px 12px;background:${C.gold};color:#1a1206;font-family:${C.mono};font-size:9.5px;letter-spacing:2px;border-radius:2px;">${h(r.heroBadge)}</div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(180deg, transparent, ${C.void});pointer-events:none;"></div>
+    </div>
+
+    <!-- 引子 -->
+    <div style="padding:20px 26px 0;text-align:center;">
+      <div style="${headS}font-size:22px;font-weight:800;line-height:1.5;letter-spacing:0.5px;">${h(r.heroTitle[0])}${h(r.heroTitle[1])}<span style="color:${C.goldHi};">${h(r.heroTitleHl)}</span></div>
+      <div style="font-family:${C.serif};font-style:italic;font-size:12.5px;color:${C.faint};margin-top:12px;line-height:1.7;">${h(r.heroSub)}</div>
+      <div style="margin:22px auto 0;width:40px;height:1px;background:${C.line};"></div>
+    </div>
+
+    <!-- § 00 搬出客厅 -->
+    <div style="padding:34px 26px 0;">
+      ${label(r.venue.kicker)}
+      <div style="${headS}font-size:24px;font-weight:800;line-height:1.42;letter-spacing:0.5px;">${h(r.venue.title[0])}<br/>${h(r.venue.title[1])}</div>
+      <div style="${bodyS}margin-top:16px;">${h(r.venue.body)}</div>
+      <div style="margin-top:16px;padding:13px 16px;background:${C.panel};border-radius:5px;border-left:2px solid ${C.gold};font-size:13px;color:${C.ink};font-weight:500;line-height:1.8;">${h(r.venue.thanks)}</div>
+    </div>
+    ${plate(r.venue.img, r.venue.caption)}
+
+    <!-- SPEAKER -->
+    <div style="padding:34px 22px 0;">
+      <div style="background:${C.panel};border-radius:6px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,0.5);border:1px solid ${C.line};">
+        <div style="position:relative;"><img src="${r.spk.img}" alt="" style="width:100%;height:auto;display:block;" /><div style="position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px rgba(8,11,21,0.7);"></div></div>
+        <div style="padding:18px 20px 22px;">
+          <div style="font-family:${C.mono};font-size:9.5px;letter-spacing:3px;color:${C.goldHi};">${h(r.spk.kicker)}</div>
+          <div style="${headS}font-size:22px;font-weight:800;margin-top:5px;letter-spacing:1px;">${h(r.spk.name)}<span style="font-size:12px;font-weight:400;color:${C.faint};margin-left:10px;">${h(r.spk.role)}</span></div>
+          <div style="${headS}font-size:16.5px;font-weight:700;line-height:1.7;margin-top:14px;">${h(r.spk.lead)}</div>
+          <div style="${bodyS}font-size:12.5px;margin-top:12px;">${h(r.spk.body)}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- § 01 回到现场 -->
+    <div style="padding:38px 26px 0;">
+      ${label(r.s1.kicker)}
+      <div style="${headS}font-size:23px;font-weight:800;line-height:1.45;letter-spacing:0.5px;">${h(r.s1.title[0])}<br/>${h(r.s1.title[1])}<span style="color:${C.goldHi};border-bottom:2px solid ${C.gold}66;">${h(r.s1.titleHl)}</span></div>
+      <div style="${bodyS}margin-top:14px;">${h(r.s1.body)}</div>
+    </div>
+
+    ${bigQuote(r.quote1, C.gold)}
+    ${plate(r.slideImg, '当晚现场 · 三块屏，三段追问', '20px 22px 0')}
+
+    <!-- § 02 凝视是双向的 -->
+    <div style="padding:40px 26px 0;">
+      ${label(r.s2.kicker, C.emberHi)}
+      <div style="${bodyS}">${h(r.s2.body1)}</div>
+      <div style="${bodyS}margin-top:12px;">${h(r.s2.body2)}</div>
+      <div style="${headS}font-size:18px;font-weight:700;line-height:1.8;margin-top:18px;letter-spacing:0.4px;">${h(r.s2.hl)}</div>
+      <div style="margin-top:22px;margin-left:auto;max-width:268px;padding:13px 16px;position:relative;transform:rotate(-1.2deg);background:rgba(207,112,72,0.12);border:1px dashed ${C.ember};border-radius:4px;box-shadow:0 0 24px rgba(207,112,72,0.18);">
+        <div style="font-family:${C.serif};font-size:13.5px;color:${C.emberHi};font-weight:600;line-height:1.7;font-style:italic;">${h(r.s2.aside)}</div>
+      </div>
+    </div>
+
+    <!-- § 03 第三者的目光 -->
+    <div style="padding:40px 26px 0;">
+      ${label(r.s3.kicker)}
+      <div style="${bodyS}">${h(r.s3.body)}</div>
+      <div style="margin-top:16px;padding-left:16px;border-left:2px solid ${C.gold};${headS}font-size:16px;font-weight:700;line-height:1.8;letter-spacing:0.4px;">${h(r.s3.hl)}</div>
+    </div>
+
+    <!-- 诗卡 -->
+    <div style="padding:30px 22px 0;">
+      <div style="background:${C.panel};border:1px solid ${C.gold}44;border-radius:6px;padding:30px 24px 26px;text-align:center;box-shadow:0 16px 36px rgba(0,0,0,0.5);position:relative;overflow:hidden;">
+        <div style="position:absolute;right:-26px;top:-26px;width:130px;height:130px;border-radius:65px;background:radial-gradient(circle, ${C.gold}22, transparent 70%);"></div>
+        <div style="font-family:${C.mono};font-size:9.5px;color:${C.goldHi};letter-spacing:3px;margin-bottom:10px;position:relative;">A POEM ON THE SCREEN</div>
+        <div style="font-family:${C.serif};font-size:58px;color:${C.gold}44;line-height:0.4;height:22px;position:relative;">“</div>
+        <div style="font-family:${C.serif};font-size:22px;font-weight:700;color:${C.ink};line-height:1.85;letter-spacing:0.5px;position:relative;">${h(r.poem.lines[0])}<br/>${h(r.poem.lines[1])}</div>
+        <div style="font-family:${C.serif};font-size:16px;font-weight:700;margin-top:14px;color:${C.emberHi};letter-spacing:1px;position:relative;">——${h(r.poem.tail)}</div>
+        <div style="margin-top:20px;padding-top:14px;border-top:0.5px solid ${C.line};position:relative;">
+          <span style="font-family:${C.serif};font-size:12.5px;font-weight:700;color:${C.sub};">${h(r.poem.title)}</span>
+          <span style="font-family:${C.mono};font-size:10px;font-weight:400;color:${C.faint};margin-left:8px;font-style:italic;">${h(r.poem.orig)}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- § 04 渐行渐远 -->
+    <div style="padding:40px 26px 0;">
+      ${label(r.s4.kicker, C.emberHi)}
+      <div style="${headS}font-size:18px;font-weight:700;line-height:1.8;letter-spacing:0.4px;">${h(r.s4.body)}</div>
+      <div style="${bodyS}font-size:12.5px;margin-top:16px;">${h(r.s4.note)}</div>
+    </div>
+
+    ${bigQuote(r.quote2, C.emberHi)}
+
+    <!-- § 05 现场的人 -->
+    <div style="padding:40px 26px 0;">
+      ${label(r.people.kicker)}
+      <div style="${headS}font-size:20px;font-weight:800;line-height:1.5;letter-spacing:0.4px;">${h(r.people.title)}</div>
+      <div style="${bodyS}font-size:13px;margin-top:14px;">${h(r.people.body)}</div>
+    </div>
+    <div style="padding:18px 22px 0;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        ${(r.people.imgs || []).map(src => `<div style="position:relative;border-radius:5px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,0.45);"><img src="${src}" alt="" style="width:100%;height:auto;display:block;" /><div style="position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 50px rgba(8,11,21,0.55);"></div></div>`).join('')}
+      </div>
+      <div style="margin-top:16px;padding-left:16px;border-left:2px solid ${C.gold};${headS}font-size:15.5px;font-weight:700;line-height:1.8;letter-spacing:0.3px;">${h(r.people.hl)}</div>
+    </div>
+
+    <!-- 现场留痕 -->
+    <div style="padding:36px 22px 0;">
+      <div style="font-family:${C.mono};font-size:10px;color:${C.gold};letter-spacing:4px;margin-bottom:14px;text-align:center;">${h(r.gallery.kicker)}</div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        ${(r.gallery.items || []).map(it => `<div>
+          <div style="position:relative;border-radius:5px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,0.45);"><img src="${it.img}" alt="" style="width:100%;height:auto;display:block;" /><div style="position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 50px rgba(8,11,21,0.5);"></div></div>
+          <div style="font-family:${C.serif};font-style:italic;font-size:11px;color:${C.faint};margin-top:8px;text-align:center;">${h(it.cap)}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <!-- 收尾 -->
+    <div style="padding:46px 26px 26px;text-align:center;">
+      <div style="display:flex;justify-content:center;gap:10px;margin-bottom:22px;">
+        ${[0, 1, 2].map(() => `<svg width="11" height="11" viewBox="0 0 24 24" style="opacity:0.8;"><path d="M12 1 L14 9 L22 9.5 L15.5 14 L18 22 L12 17.3 L6 22 L8.5 14 L2 9.5 L10 9 Z" fill="${C.gold}"/></svg>`).join('')}
+      </div>
+      <div style="${headS}font-size:16px;font-weight:700;line-height:2;letter-spacing:0.3px;">${(r.closing.lead || []).map(l => h(l) + '<br/>').join('')}</div>
+      <div style="margin:30px auto 0;max-width:300px;padding:24px 22px;background:${C.panel};border:1px solid ${C.gold}33;border-radius:6px;box-shadow:0 16px 34px rgba(0,0,0,0.5);">
+        <div style="${headS}font-size:16.5px;font-weight:700;line-height:2;letter-spacing:0.5px;">${missionHtml}</div>
+      </div>
+      <div style="font-family:${C.serif};font-size:19px;font-weight:800;color:${C.goldHi};margin-top:26px;letter-spacing:1px;">${h(r.closing.invite)}</div>
+      <div style="font-family:${C.serif};font-style:italic;font-size:10.5px;color:${C.faint};margin-top:18px;letter-spacing:1px;">${h(r.closing.signature)}</div>
+    </div>
+
+    <!-- 报名本期 CTA（指向 vol04 着陆页） -->
+    <div style="padding:0 22px 34px;">
+      <a href="#/landing" style="text-decoration:none;background:linear-gradient(135deg, #16203c 0%, #0c1326 100%);padding:16px 18px;border-radius:6px;border:1px solid ${C.gold}44;color:${C.ink};display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 26px rgba(0,0,0,0.5);position:relative;overflow:hidden;">
+        <div style="position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:65px;background:radial-gradient(circle, ${C.gold}33, transparent 70%);"></div>
+        <div style="position:relative;">
+          <div style="font-family:${C.mono};font-size:9.5px;color:${C.goldHi};letter-spacing:2px;">报名本期 · JOIN US</div>
+          <div style="${headS}font-size:16.5px;font-weight:800;margin-top:4px;">报名 DCT 第四期 ·「毕业」拍卖会</div>
+          <div style="font-family:${C.serif};font-style:italic;font-size:10.5px;color:${C.sub};margin-top:3px;">名额有限 · 点此进入本期报名</div>
+        </div>
+        <div style="width:38px;height:38px;border-radius:19px;background:${C.gold};color:#1a1206;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex-shrink:0;position:relative;">→</div>
+      </a>
+    </div>
+  </div>`;
 }
 
 // ===== Router (hash) =====

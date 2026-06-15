@@ -1,10 +1,11 @@
-// CHG-20260517-01 · H5 端第三期上线
-// 与小程序共用 cloudfunctions/submitSignup（issueId='vol03'）+ signups 集合
-// 八屏（home / about / review / review-detail / landing / detail / form / success / wall），靠 hash 路由切换
+// 第四期「毕业」拍卖会（DCT 暑期特辑）· H5 端上线
+// 与小程序共用 cloudfunctions/submitSignup（issueId='vol04'）+ signups 集合
+// 屏（home / about / review / review-detail / landing / detail / form / success），靠 hash 路由切换
+// landing / form 由 renderV04Landing() / renderV04Form() 内联渲染（1:1 还原绿暑期特辑原型）
 
 // ===== 期号常量 =====
-const ISSUE_ID = 'vol03';
-const ISSUE_NUMBER_CN = '三';
+const ISSUE_ID = 'vol04';
+const ISSUE_NUMBER_CN = '四';
 
 // ===== 全局 BRAND（home/about 共用） =====
 const BRAND = {
@@ -19,13 +20,27 @@ const BRAND = {
     '用科学的态度，聊天马行空的奇思妙想'
   ],
   announcements: [
-    { type: 'signup', text: '第三期 · 医美热时代的冷思考 · 报名开放中', date: '至 2026.05.20' },
-    { type: 'info',   text: '本期搬到武侯区棕南正街「陌生的朋友」咖啡厅', date: '' }
+    { type: 'signup', text: '第四期 · 暑期特辑「毕业」拍卖会 · 报名开放中', date: '至 2026.06.20' },
+    { type: 'info',   text: '本期在武侯区棕南正街「陌生的朋友」咖啡厅', date: '' }
   ]
 };
 
 // ===== 历史期次（往期回顾用） =====
 const PAST_ISSUES = [
+  {
+    id: 'vol03',
+    number: 3,
+    status: 'finished',
+    title: '医美热时代的冷思考',
+    subtitle: '当“变得更美”成为一种时代命题，它究竟意味着什么？',
+    date: '2026.05.23',
+    speaker: { name: '皮里士多德', title: '博士', org: '华西医院 · 皮肤科' },
+    poster: 'assets/poster-vol03.jpg',
+    summary: '第三期我们走出客厅，去到「陌生的朋友」咖啡厅，邀请华西皮肤科的皮里士多德博士，一起在“变得更好”的热潮里，保留一点“冷思考”——医美的边界在哪里、谁在定义“更美”，以及在改变之前，我们究竟想要什么。',
+    highlights: [
+      { quote: '想变美并不浅薄。但在改变之前，也许可以先问：我想实现的，是谁的想象？', author: 'DCT 第三期 · 现场金句' }
+    ]
+  },
   {
     id: 'vol02',
     number: 2,
@@ -212,23 +227,60 @@ const ABOUT_MEANINGS = [
   { num: '03', en: '认真地胡思乱想',              zh: '用科学的态度，聊天马行空的奇思妙想', highlight: true }
 ];
 
-// ===== Data =====
-const SPEAKER = {
-  name: '皮里士多德',
-  title: '博士',
-  org: '华西医院 · 皮肤科',
-  bio: '45° 的华西皮肤科博士',
-  photo: 'assets/speaker-vol03-halfbody.jpg'
+// ===== Data · 第四期「毕业」拍卖会（绿暑期特辑） =====
+// 绿暑期特辑主题色板（与原型 V04_THEMES.green 一致）
+const V04 = {
+  bg: '#f4ecd6', card: '#fffdf4',
+  ink: '#2c451c', primary: '#4f7d33', primarySoft: '#5f9140',
+  text: '#48542f', textSoft: '#5c6a3e', muted: '#8a8460', mutedSoft: '#9a936e',
+  accent: '#c79e1c', accentHi: '#edc233',
+  divider: '#e6dab9',
+  heroFrom: '#3a5b20', heroVia: '#4f7d33', heroTo: '#62924a', heroInk: '#fffdf4',
+  heroSub: 'rgba(255,253,244,0.78)',
+  tagBg: 'rgba(237,194,51,0.26)', tagInk: '#6f5410', tagBorder: 'rgba(124,90,18,0.28)',
+  warmFrom: '#efe1bf', warmTo: '#e6d2a4', warmInk: '#6b4a1e', warmText: '#876a30', warmLine: '#dcc79a',
+  posterFrame: '#3a5b20',
+  ctaFrom: '#5f9140', ctaTo: '#3f6b25', ctaShadow: 'rgba(63,107,37,0.34)'
 };
 
-const POSTER_SRC = 'assets/poster-vol03.jpg';
+const V04_DATA = {
+  date: '2026.06.21', dateText: '2026 年 6 月 21 日（周日）', timeDetail: '19:00 开始 · 21:30 结束',
+  location: '武侯区棕南正街「陌生的朋友」咖啡厅', locationNote: '与「陌生的朋友」共办的公共场',
+  price: '88 元 / 位', priceNote: '含一份甜品 + 一杯饮品 · 可打包带走',
+  poster: 'assets/poster-vol04.png',
+  auctioneer: { name: '曹叔', role: '本场拍卖官', sub: '心理治疗师 · DCT 主创' },
+  bringLead: '它不一定是你不想要的东西，',
+  bringLead2: '也可以只是一段有意义的故事——你想把它讲出来，传给下一个人。',
+  bringExamples: [
+    { k: '考研遗物',       d: '一整箱笔记、错题，和那年没睡够的觉' },
+    { k: '宿舍好物',       d: '陪你熬过四年的杯子、台灯、小家电' },
+    { k: '前任周边',       d: '那些还没来得及处理掉的「我们」' },
+    { k: '副本掉落的装备', d: '某段人生里，掉落在你背包里的东西' }
+  ],
+  cert: {
+    kicker: '拍下之后', title: '你会拿到一张「成交证明」',
+    lines: ['此物已完成转交。', '此故事已被听见。', '此阶段，准许毕业。'],
+    keepInTouch: '留个联系方式——往后这件旧物有了新故事，还能说给彼此听。',
+    img: 'assets/cert-vol04.png'
+  },
+  parable: {
+    from: '《吕氏春秋》· 刻舟求剑', title: '船在走，他却刻舟求剑。',
+    body: '楚人渡江，剑坠于水。他在船舷刻下记号：「剑是从这儿掉下去的。」船靠了岸，他循着刻痕下水去找——可船早已驶远，剑还在原地。',
+    punch: '我们也常守着旧物上那道刻痕。这一次，把剑留在它落下的地方，让船，载你继续向前。'
+  },
+  steps: [
+    { n: '01', k: '讲述',     d: '上台，讲讲它和你之间那段故事' },
+    { n: '02', k: '拍卖',     d: '愿意接手的人出价，把它接走' },
+    { n: '03', k: '落槌',     d: '一锤定音，正式告别' },
+    { n: '04', k: '成交证明', d: '签下名字，准许这一阶段毕业' }
+  ]
+};
 
-// CHG-20260518-04/05：四问改写 + 注脚 a 清空（核心点已下沉至 OPENING PITCH 正文）
-const TEASER_QUESTIONS = [
-  { q: '医美的本质，是"医"，还是"美"？', a: '' },
-  { q: '人人都适合医美吗？',             a: '' },
-  { q: '医美一定会让人变美吗？',         a: '' },
-  { q: '当我们谈论"变美"时，究竟是在追求什么？', a: '' }
+// 参与方式（报名表 · 分段选择器）
+const V04_MODES = [
+  { id: 'item',  k: '带物来拍', d: '带一件旧物，讲故事 + 拍卖' },
+  { id: 'story', k: '只讲故事', d: '不拍卖，只讲一段故事' },
+  { id: 'watch', k: '只来围观', d: '坐下来，听别人的故事' }
 ];
 
 const MENU = [
@@ -242,32 +294,31 @@ const MENU = [
 const MENU_FOOTNOTE = '更多饮品可访问大众点评搜索「陌生的朋友」';
 
 const FLOW = [
-  { t: '19:00', l: '入场 · 自由落座 · 留言墙开屏' },
-  { t: '19:20', l: '开场 & DCT 介绍' },
-  { t: '19:30', l: '主题沙龙 · 皮里士多德博士' },
-  { t: '20:40', l: '中场 · 留言墙互动' },
-  { t: '20:55', l: '自由交流 / 提问' },
-  { t: '21:25', l: '总结及下一期预告' }
+  { t: '19:00', l: '入场 · 自由落座 · 登记带来的旧物' },
+  { t: '19:20', l: '开场 & DCT 暑期特辑介绍' },
+  { t: '19:30', l: '拍卖会 · 一件一件，讲述 + 落槌' },
+  { t: '20:40', l: '中场 · 甜品与饮品' },
+  { t: '20:55', l: '自由交流 · 故事会' },
+  { t: '21:25', l: '成交证明 · 合影 · 下一期预告' }
 ];
 
 const RULES = [
-  { k: '尊重规则',   v: '所有规则都是为了一个目的——让认真表达发生。读完它们，再开始我们的对话。', highlight: 'head' },
-  { k: '保密',       v: '不传播他人经历与现场内容（除非对方明确同意）' },
-  { k: '尊重',       v: '对观点可以尖锐，对人不可以刻薄' },
-  { k: '不贴标签',   v: '少用「你就是…」，多用「我感觉 / 我理解…」' },
-  { k: '非治疗场合', v: '非治疗性团体，只讨论，不提供医疗建议与诊断' },
-  { k: '自由发言',   v: '友好氛围，允许沉默，允许争论' },
-  { k: '友好纠错',   v: '欢迎随时友好提问' },
-  { k: '留言墙匿名', v: '现场 TV 上滚动展示的身份与问题，已做匿名/化名处理；请勿对号入座、勿拍摄他人原文。', highlight: 'wall', tag: 'VOL.03' }
+  { k: '尊重规则', v: '所有规则都是为了一个目的——让认真的告别发生。读完它们，再开始今晚。', highlight: 'head' },
+  { k: '保密',     v: '不传播他人的故事与现场内容（除非对方明确同意）' },
+  { k: '尊重',     v: '对故事可以好奇，对人不可以评判' },
+  { k: '不贴标签', v: '少用「你就是…」，多用「我感觉 / 我理解…」' },
+  { k: '自愿参与', v: '带物、带故事、只来围观都可以，不勉强上台' },
+  { k: '好好告别', v: '拍卖只是形式，重点是把故事讲完、把过去放下' },
+  { k: '友善出价', v: '出价是接住一段故事，不是抬杠或攀比', tag: 'VOL.04' }
 ];
 
-const CHIPS = ['对主题感兴趣', '多学科背景优先', '愿意留下一句话身份 + 一个问题', '欢迎为讲者打赏'];
+const CHIPS = ['带一件装着故事的旧物', '只带故事 / 只来围观也行', '愿意好好告别', '友善出价 · 接住故事'];
 
 const STEPS = [
-  { state: 'done',   label: '报名已提交',                       sub: '刚刚' },
-  { state: 'active', label: 'DCT 主创在审核',                   sub: '通常 24 小时内完成' },
-  { state: '',       label: '微信通知结果',                     sub: '通过后将发送入群二维码 & 具体地址' },
-  { state: '',       label: '2026 年 5 月 23 日 · 周六见',      sub: '19:00 入场 · 第三期 · 医美热时代的冷思考', last: true }
+  { state: 'done',   label: '报名已提交',                  sub: '刚刚' },
+  { state: 'active', label: 'DCT 主创在确认名额',          sub: '通常 24 小时内回复' },
+  { state: '',       label: '微信通知结果',                sub: '通过后将发送具体地址与当晚提示' },
+  { state: '',       label: '2026 年 6 月 21 日 · 周日见',  sub: '19:00 开始 ·「毕业」拍卖会', last: true }
 ];
 
 const RAYS = [
@@ -287,53 +338,6 @@ const CONSTELLATION = [
   { x: 78, y: 30, s: 12, o: 0.7 },  { x: 18, y: 72, s: 10, o: 0.55 },
   { x: 82, y: 70, s: 16, o: 0.85 }
 ];
-
-// ===== 留言墙 seed 数据（fallback；getWallFeed 拿到 ≥3 条时被替换） =====
-const WALL_INTROS_SEED = [
-  { who: '华西皮肤科·研二',   line: '对医美又心动又警惕' },
-  { who: '麻醉科·主治',       line: '看够了手术室里的"美丽代价"' },
-  { who: '社会学·田野中',     line: '在研究"被看见的脸"' },
-  { who: '设计师·成都',       line: '每天画女孩的脸，最近开始画皱纹' },
-  { who: '心理咨询师',         line: '陪了很多女孩走进医院又走出来' },
-  { who: '医学生·临八',       line: '正在被科研和临床双重塑形' },
-  { who: '咖啡因依赖者',       line: '想知道抗衰是不是智商税' },
-  { who: '皮肤敏感患者',       line: '光是修复屏障就够我学一辈子' },
-  { who: '前媒体人·转行中',   line: '写过太多医美稿，现在不敢写了' },
-  { who: '产科医生',           line: '产后修复≠医美，但常被混为一谈' },
-  { who: '神经科·博后',       line: '想聊聊"皮肤是另一个大脑"' },
-  { who: '哲学系·硕一',       line: '在研究"什么算是变美"' },
-  { who: '化妆品研发',         line: '配方里加得越多，敬畏越多' },
-  { who: '产品经理·25',       line: '每天被算法推美貌焦虑' },
-  { who: '正畸医生',           line: '我的同行们也常被问"做了吗"' },
-  { who: '严肃讨论爱好者',     line: '想听一次不带广告的医美课' },
-  { who: '皮肤科·进修',       line: '从基层来听一些不一样的声音' },
-  { who: '甜品师·陌生的朋友', line: '今晚也是后厨的我' }
-];
-const WALL_QUESTIONS_SEED = [
-  '医美的边界在哪里？什么时候是"医"，什么时候只是"美"？',
-  '普通人怎么判断自己是不是真的需要医美？',
-  '医美到底在解决问题，还是在制造焦虑？',
-  '皮肤科医生自己怎么看抗衰？',
-  '心理上的"不接纳自己"，能靠医美解决吗？',
-  '当伴侣 / 父母不支持，要不要继续？',
-  '审美标准被算法压成一张脸，我们还能选择吗？',
-  '医美前最重要的一个问题，应该是什么？',
-  '所谓"早 C 晚 A"到底是科学还是营销？',
-  '修复屏障和医美抗老，应该先做哪个？',
-  '一个皮肤科医生最常劝退别人做的项目是什么？',
-  '"轻医美"真的轻吗？',
-  '当我们说"自然感"——到底是谁定义的自然？',
-  '如果只能给一个建议，你会对 25 岁的人说什么？',
-  '如果只能给一个建议，你会对 45 岁的人说什么？'
-];
-const SELF_INTRO_MAX = 40;
-const EXPECTATION_MAX = 250;
-
-// 留言墙实时数据缓存（getWallFeed 拉到 ≥3 条时替换 SEED）
-let WALL_INTROS = WALL_INTROS_SEED;
-let WALL_QUESTIONS = WALL_QUESTIONS_SEED;
-let WALL_IS_LIVE = false;
-const WALL_FEED_POLL_MS = 15000;
 
 // ===== Render helpers =====
 function el(id) { return document.getElementById(id); }
@@ -355,33 +359,6 @@ function renderStars(container, arr) {
       <div class="core"></div>
     </div>`;
   }).join('');
-}
-
-// CHG-20260517-01 D2 · 合并版"四问 + 冷思考"卡
-function renderFourQ() {
-  const elx = el('four-q-list');
-  if (!elx) return;
-  elx.innerHTML = TEASER_QUESTIONS.map((item, i) => `
-    <div class="four-q__row">
-      <div class="four-q__row-top">
-        <div class="mono four-q__no">Q.0${i + 1}</div>
-        <div class="serif four-q__q">${item.q}</div>
-      </div>
-      ${item.a ? `<div class="four-q__a">${item.a}</div>` : ''}
-    </div>
-  `).join('');
-}
-
-function renderMenu() {
-  const elx = el('menu');
-  if (!elx) return;
-  elx.innerHTML = MENU.map(m => `
-    <div class="menu-row">
-      <span class="star-bullet star-brown"></span>
-      <div class="serif menu-name">${m.name}</div>
-      <div class="mono menu-tag">${m.tag}</div>
-    </div>
-  `).join('');
 }
 
 function renderFlow() {
@@ -458,116 +435,6 @@ function populateBackgrounds() {
   document.querySelectorAll('.sky-stars').forEach(elx => renderStars(elx, STARS_BG));
 }
 
-// ===== Wall（留言墙 · 横屏 TV 预览） =====
-const VISIBLE_INTROS = 5;
-const VISIBLE_QS = 4;
-let wallIntroIdx = 0;
-let wallQIdx = 0;
-let wallClockTimer = null;
-let wallIntroTimer = null;
-let wallQTimer = null;
-
-function pad2(n) { return String(n).padStart(2, '0'); }
-
-function renderWallClock() {
-  const now = new Date();
-  const hh = pad2(now.getHours());
-  const mm = pad2(now.getMinutes());
-  const ss = pad2(now.getSeconds());
-  const c = el('wall-clock');
-  if (c) c.innerHTML = `<span>${hh}</span>:<span>${mm}</span><span class="wall-clock-gold">:${ss}</span>`;
-}
-
-function renderWallIntros() {
-  const elx = el('wall-intros');
-  if (!elx) return;
-  const arr = [];
-  for (let k = 0; k < VISIBLE_INTROS; k++) {
-    const item = WALL_INTROS[(wallIntroIdx + k) % WALL_INTROS.length];
-    const opacity = 1 - (k * 0.16);
-    arr.push(`
-      <div class="intro-card" style="opacity:${opacity}">
-        <div class="intro-card__avatar">${item.who.charAt(0)}</div>
-        <div class="intro-card__body">
-          <div class="mono intro-card__who">${item.who}</div>
-          <div class="intro-card__line">"${item.line}"</div>
-        </div>
-      </div>
-    `);
-  }
-  elx.innerHTML = arr.join('');
-}
-
-function renderWallQs() {
-  const elx = el('wall-qs');
-  if (!elx) return;
-  const arr = [];
-  for (let k = 0; k < VISIBLE_QS; k++) {
-    const idx = (wallQIdx + k) % WALL_QUESTIONS.length;
-    const opacity = 1 - (k * 0.18);
-    arr.push(`
-      <div class="q-card" style="opacity:${opacity}">
-        <div class="serif q-card__quote">"</div>
-        <div class="mono q-card__num">Q.${pad2(idx + 1)}</div>
-        <div class="serif q-card__text">${WALL_QUESTIONS[idx]}</div>
-      </div>
-    `);
-  }
-  elx.innerHTML = arr.join('');
-}
-
-let wallFeedTimer = null;
-
-async function fetchWallFeed() {
-  try {
-    const app = await ensureAuth();
-    const res = await app.callFunction({ name: 'getWallFeed', data: { limit: 200 } });
-    const r = (res && res.result) || {};
-    if (!r.ok) return;
-    const intros = Array.isArray(r.intros) ? r.intros : [];
-    const qs = Array.isArray(r.questions) ? r.questions : [];
-    let changed = false;
-    if (intros.length >= 3) { WALL_INTROS = intros; changed = true; }
-    if (qs.length >= 3)     { WALL_QUESTIONS = qs; changed = true; }
-    if (changed) {
-      WALL_IS_LIVE = true;
-      // 同步更新 footer 提示
-      const liveEl = document.getElementById('wall-live-text');
-      if (liveEl) liveEl.textContent = '实时同步中 · 来自报名留言';
-      renderWallIntros();
-      renderWallQs();
-    }
-  } catch (err) {
-    console.warn('[getWallFeed] failed:', err && err.message);
-  }
-}
-
-function startWallTimers() {
-  stopWallTimers();
-  renderWallClock();
-  renderWallIntros();
-  renderWallQs();
-  wallClockTimer = setInterval(renderWallClock, 1000);
-  wallIntroTimer = setInterval(() => {
-    wallIntroIdx = (wallIntroIdx + 1) % WALL_INTROS.length;
-    renderWallIntros();
-  }, 3000);
-  wallQTimer = setInterval(() => {
-    wallQIdx = (wallQIdx + 1) % WALL_QUESTIONS.length;
-    renderWallQs();
-  }, 4200);
-  // 立刻拉一次 + 之后每 15s 轮询
-  fetchWallFeed();
-  wallFeedTimer = setInterval(fetchWallFeed, WALL_FEED_POLL_MS);
-}
-
-function stopWallTimers() {
-  if (wallClockTimer) { clearInterval(wallClockTimer); wallClockTimer = null; }
-  if (wallIntroTimer) { clearInterval(wallIntroTimer); wallIntroTimer = null; }
-  if (wallQTimer)     { clearInterval(wallQTimer);     wallQTimer = null; }
-  if (wallFeedTimer)  { clearInterval(wallFeedTimer);  wallFeedTimer = null; }
-}
-
 // ===== Home（首页）渲染 + 轮播 =====
 let homeSloganIdx = 0;
 let homeAnnIdx = 0;
@@ -604,7 +471,7 @@ function renderHome() {
   }
   // entry primary 卡片填本期号
   const entryKicker = el('home-entry-kicker');
-  if (entryKicker) entryKicker.textContent = `VOL.0${3} · 报名开放中`;
+  if (entryKicker) entryKicker.textContent = `VOL.04 · 暑期特辑报名中`;
 }
 
 function startHomeRotators() {
@@ -1018,9 +885,9 @@ function renderCandleTrack(issue) {
         <a class="ct-cta" href="#/landing">
           <div class="ct-cta__glow"></div>
           <div class="ct-cta__left">
-            <div class="mono ct-cta__kicker">报名本期 · VOL.03</div>
-            <div class="serif ct-cta__title">医美热时代的冷思考</div>
-            <div class="serif ct-cta__meta">2026.05.23 · 陌生的朋友 · 88 元 / 位</div>
+            <div class="mono ct-cta__kicker">报名本期 · VOL.04</div>
+            <div class="serif ct-cta__title">「毕业」拍卖会 · 暑期特辑</div>
+            <div class="serif ct-cta__meta">2026.06.21 · 陌生的朋友 · 88 元 / 位</div>
           </div>
           <div class="ct-cta__arrow">→</div>
         </a>
@@ -1189,7 +1056,7 @@ function renderNightTalk(issue) {
 }
 
 // ===== Router (hash) =====
-const ROUTES = ['home', 'landing', 'detail', 'form', 'success', 'wall', 'about', 'review', 'review-detail'];
+const ROUTES = ['home', 'landing', 'detail', 'form', 'success', 'about', 'review', 'review-detail'];
 
 function showScreen(name) {
   if (!ROUTES.includes(name)) name = 'home';
@@ -1197,13 +1064,15 @@ function showScreen(name) {
     s.hidden = s.dataset.screen !== name;
   });
   // 路由专属副作用
-  if (name === 'wall') startWallTimers(); else stopWallTimers();
   if (name === 'home') { renderHome(); startHomeRotators(); } else stopHomeRotators();
   if (name === 'about') {
     renderAbout(); startAboutVideo();
   } else { stopAboutVideo(); }
   if (name === 'review') renderReview();
   if (name === 'review-detail') renderReviewDetail();
+  // 第四期着陆页 / 报名表（内联渲染）
+  if (name === 'landing') { renderV04Landing(); v04WireLandingScroll(); } else v04UnwireLandingScroll();
+  if (name === 'form') renderV04Form();
   window.scrollTo(0, 0);
 }
 
@@ -1225,56 +1094,469 @@ function showToast(msg, ms = 2200) {
   toastTimer = setTimeout(() => { elx.hidden = true; }, ms);
 }
 
-// ===== Form =====
-function validate(form, consents) {
-  if (!form.name)   return '请填写姓名';
-  if (!form.wechat) return '请填写微信号';
-  if (!form.phone)  return '请填写手机号';
-  if (!/^\+?\d{8,15}$/.test(form.phone)) return '手机号格式不正确';
-  // v3 必填
-  if (!form.wallNickname) return '请填写留言墙昵称';
-  if (!form.selfIntro)    return '请填写一句话身份介绍';
-  if (form.selfIntro.length > SELF_INTRO_MAX)  return `自我介绍不超过 ${SELF_INTRO_MAX} 字`;
-  if (!form.expectation)  return '请填写你想问的问题';
-  if (form.expectation.length > EXPECTATION_MAX) return `想问的问题不超过 ${EXPECTATION_MAX} 字`;
-  if (!consents.consentRules) return '请阅读并同意 DCT · 吧规';
-  return null;
+// ===== 第四期着陆页 · 内联渲染助手（1:1 还原绿暑期特辑原型） =====
+function v04Bullet(size, color) {
+  return `<svg width="${size}" height="${size}" viewBox="-10 -10 20 20" style="flex-shrink:0;vertical-align:middle;"><path d="M0,-9 L1.5,-1.5 L9,0 L1.5,1.5 L0,9 L-1.5,1.5 L-9,0 L-1.5,-1.5 Z" fill="${color}"/></svg>`;
+}
+function v04Spark(x, y, s, color, o, rot) {
+  return `<svg width="${s}" height="${s}" viewBox="-10 -10 20 20" style="position:absolute;left:${x};top:${y}px;opacity:${o};transform:rotate(${rot || 0}deg);"><path d="M0,-9 L1.6,-1.6 L9,0 L1.6,1.6 L0,9 L-1.6,1.6 L-9,0 L-1.6,-1.6 Z" fill="${color}"/></svg>`;
+}
+function v04Mark(text) {
+  return `<span style="background:rgba(237,194,51,0.6);color:#2c451c;font-weight:700;padding:0 3px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;">${text}</span>`;
+}
+function v04Washi(x, y, w, h, rot, color) {
+  return `<div style="position:absolute;left:${x};top:${y};width:${w}px;height:${h}px;transform:rotate(${rot}deg);opacity:0.9;background:${color};background-image:repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0 5px, transparent 5px 11px);box-shadow:0 1px 4px rgba(60,50,20,0.12);pointer-events:none;"></div>`;
+}
+function v04Paper() {
+  return `<div style="position:absolute;inset:0;pointer-events:none;opacity:0.5;mix-blend-mode:multiply;background-image:repeating-linear-gradient(0deg, rgba(120,95,40,0.05) 0 1px, transparent 1px 4px),repeating-linear-gradient(90deg, rgba(120,95,40,0.035) 0 1px, transparent 1px 3px);"></div>`;
+}
+function v04Stamp() {
+  return `<div style="position:relative;width:96px;height:96px;transform:rotate(-7deg);flex-shrink:0;">
+    <svg width="96" height="96" viewBox="0 0 94 94" style="position:absolute;inset:0;">
+      <defs><path id="v04arc" d="M 14 47 A 33 33 0 0 1 80 47" /></defs>
+      <circle cx="47" cy="47" r="44" fill="#fffdf4" stroke="#4f7d33" stroke-width="1.5" />
+      <circle cx="47" cy="47" r="39" fill="none" stroke="#4f7d33" stroke-width="1" stroke-dasharray="2 3" opacity="0.6" />
+      <text font-size="8.5" letter-spacing="2" fill="#3a5b20" font-family="'JetBrains Mono', monospace"><textPath href="#v04arc" startOffset="50%" text-anchor="middle">DCT · SUMMER SPECIAL</textPath></text>
+      <text x="47" y="75" font-size="8" letter-spacing="2.5" fill="#3a5b20" text-anchor="middle" font-family="'JetBrains Mono', monospace">VOL.04</text>
+    </svg>
+    <img src="assets/logo.png" alt="DCT" style="position:absolute;top:45%;left:50%;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:17px;" />
+  </div>`;
+}
+function v04Header() {
+  return `<div style="position:absolute;top:0;left:0;right:0;z-index:30;padding-top:calc(env(safe-area-inset-top) + 14px);padding-bottom:8px;">
+    <div style="min-height:44px;display:flex;align-items:center;justify-content:center;position:relative;padding:0 16px;gap:10px;">
+      <img src="assets/logo.png" alt="DCT" style="width:36px;height:36px;border-radius:18px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.22), 0 0 0 1.5px rgba(255,255,255,0.92);" />
+      <div style="font-size:16px;font-weight:600;color:${V04.ink};letter-spacing:0.5px;font-family:'Noto Sans SC','PingFang SC',system-ui;">DCT 学术沙龙</div>
+    </div>
+  </div>`;
+}
+function v04SecHead(kicker, title) {
+  return `<div style="margin-bottom:12px;">
+    <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:3px;color:${V04.muted};margin-bottom:7px;">${kicker}</div>
+    <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:19px;font-weight:700;color:${V04.ink};line-height:1.35;letter-spacing:0.4px;">${title}</div>
+  </div>`;
+}
+function v04Info(label, value, sub) {
+  return `<div style="display:flex;align-items:flex-start;gap:14px;padding:4px 0;">
+    <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:11px;color:${V04.muted};letter-spacing:2px;width:34px;padding-top:3px;">${label}</div>
+    <div style="flex:1;"><div style="font-size:14.5px;color:${V04.ink};font-weight:500;line-height:1.4;">${value}</div>${sub ? `<div style="font-size:11.5px;color:${V04.mutedSoft};margin-top:2px;line-height:1.5;">${sub}</div>` : ''}</div>
+  </div>`;
+}
+function v04Sep() { return `<div style="height:0.5px;background:${V04.divider};margin:10px 0;"></div>`; }
+
+function v04HeroGreen() {
+  const cur = V04_DATA;
+  return `<div style="position:relative;overflow:hidden;background:linear-gradient(168deg, #f3e7c6 0%, #efe1bc 50%, #ead8ac 100%);padding-bottom:30px;">
+    ${v04Paper()}
+    <div style="position:absolute;top:0;left:0;right:0;height:150px;background:linear-gradient(180deg, #4f7d33 0%, #57863a 100%);clip-path:polygon(0 0, 100% 0, 100% 72%, 92% 80%, 80% 73%, 66% 82%, 52% 74%, 38% 83%, 24% 75%, 12% 84%, 0 76%);box-shadow:0 6px 14px rgba(58,91,32,0.22);"></div>
+    <div style="position:absolute;top:0;left:0;right:0;height:150px;opacity:0.18;pointer-events:none;clip-path:polygon(0 0, 100% 0, 100% 72%, 92% 80%, 80% 73%, 66% 82%, 52% 74%, 38% 83%, 24% 75%, 12% 84%, 0 76%);background-image:repeating-linear-gradient(115deg, rgba(255,255,255,0.4) 0 1px, transparent 1px 7px);"></div>
+    ${v04Header()}
+    ${v04Washi('-14px', '166px', 74, 22, -34, 'rgba(237,194,51,0.78)')}
+    ${v04Washi('calc(100% - 58px)', '150px', 78, 22, 28, 'rgba(79,125,51,0.34)')}
+    ${v04Spark('14%', 172, 14, '#edc233', 0.95, 0)}
+    ${v04Spark('84%', 228, 16, '#4f7d33', 0.85, 14)}
+    ${v04Spark('73%', 300, 10, '#edc233', 0.7, -12)}
+    <div style="position:relative;padding:118px 24px 0;">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:18px;flex-wrap:wrap;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#fffdf4;background:#3a5b20;padding:5px 13px;border-radius:6px;transform:rotate(-1.5deg);box-shadow:0 3px 8px rgba(58,91,32,0.28);font-family:'Noto Sans SC','PingFang SC',system-ui;">DCT 暑期特辑</div>
+        <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:#8a7338;">VOL.04 · ${cur.date}</div>
+      </div>
+      <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;line-height:1.02;letter-spacing:1px;">
+        <div style="font-size:54px;font-weight:900;"><span style="color:#4f7d33;opacity:0.5;font-weight:700;">「</span><span style="display:inline-block;color:#2c451c;background:#edc233;padding:0 8px;border-radius:7px;transform:rotate(-1deg);box-shadow:0 4px 12px rgba(199,158,28,0.35);">毕业</span><span style="color:#4f7d33;opacity:0.5;font-weight:700;">」</span></div>
+        <div style="font-size:66px;font-weight:900;color:#43712a;margin-top:6px;text-shadow:2px 2px 0 rgba(58,91,32,0.12);">拍卖会</div>
+      </div>
+      <div style="margin-top:22px;display:flex;align-items:flex-start;gap:10px;">
+        <div style="padding-top:5px;">${v04Bullet(11, '#4f7d33')}</div>
+        <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:17px;color:#2c451c;font-weight:600;line-height:1.62;">人各奔前路，<br/>物各有归途。</div>
+      </div>
+      <div style="margin-top:22px;">${v04Stamp()}</div>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:22px;background:${V04.bg};clip-path:polygon(0 100%, 100% 100%, 100% 38%, 88% 52%, 74% 36%, 60% 54%, 46% 38%, 32% 56%, 18% 40%, 6% 54%, 0 40%);"></div>
+  </div>`;
 }
 
-function readForm() {
-  const f = el('signup-form');
-  const data = new FormData(f);
-  return {
-    name:         (data.get('name')         || '').trim(),
-    wechat:       (data.get('wechat')       || '').trim(),
-    phone:        (data.get('phone')        || '').trim(),
-    org:          (data.get('org')          || '').trim(),
-    field:        (data.get('field')        || '').trim(),
-    wallNickname: (data.get('wallNickname') || '').trim(),
-    selfIntro:    (data.get('selfIntro')    || '').trim(),
-    expectation:  (data.get('expectation')  || '').trim()
-  };
+function renderV04Landing() {
+  const root = el('v04-landing');
+  if (!root) return;
+  const t = V04, cur = V04_DATA;
+  root.innerHTML = `<div style="background:${t.bg};position:relative;color:${t.ink};overflow:hidden;">
+    <div id="v04-progress" style="position:sticky;top:0;height:1.5px;z-index:100;pointer-events:none;"><div id="v04-progress-bar" style="width:0%;height:100%;background:linear-gradient(90deg, ${t.accent}, ${t.accentHi});box-shadow:0 0 6px ${t.accentHi};transition:width .05s linear;"></div></div>
+
+    ${v04HeroGreen()}
+
+    <div style="padding:24px 22px 0;">
+      <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:11px;color:${t.muted};letter-spacing:3px;margin-bottom:10px;">POSTER · 长按保存转发</div>
+      <div style="border-radius:16px;overflow:hidden;padding:7px;background:${t.posterFrame};box-shadow:0 14px 30px rgba(58,91,32,0.22);">
+        <img src="${cur.poster}" alt="第四期海报" style="width:100%;display:block;border-radius:10px;" />
+      </div>
+    </div>
+
+    <div style="padding:30px 22px 0;">
+      <div style="position:relative;overflow:hidden;border-radius:18px;padding:24px 22px 22px;background:linear-gradient(150deg, #efe4c4 0%, #e7d7ad 100%);border:0.5px solid ${t.warmLine};box-shadow:0 12px 28px rgba(120,95,40,0.12);">
+        <div style="position:absolute;right:-14px;bottom:-26px;font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:168px;font-weight:900;line-height:1;color:rgba(79,125,51,0.10);pointer-events:none;user-select:none;">舟</div>
+        <div style="position:relative;">
+          <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10px;letter-spacing:2.5px;color:${t.muted};margin-bottom:11px;">${cur.parable.from}</div>
+          <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:23px;font-weight:800;color:${t.ink};line-height:1.4;letter-spacing:0.5px;">${cur.parable.title}</div>
+          <div style="margin-top:14px;font-size:13px;color:${t.textSoft};line-height:1.95;">${cur.parable.body}</div>
+          <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;margin-top:18px;padding-top:16px;border-top:0.5px solid ${t.warmLine};font-size:15px;font-weight:700;color:#3a5b20;line-height:1.65;letter-spacing:0.4px;">${cur.parable.punch}</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:26px 22px 0;">
+      <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:21px;font-weight:700;color:${t.ink};line-height:1.5;letter-spacing:0.4px;">毕业不一定<br/>只发生在学校。</div>
+      <div style="font-size:13.5px;color:${t.textSoft};margin-top:14px;line-height:1.9;">离开一段关系，放下一个爱好，退坑一个执念，结束一段自我消耗的时期——${v04Mark('也都算某种「毕业」')}。</div>
+    </div>
+
+    <div style="padding:28px 22px 0;">
+      ${v04SecHead('BRING A STORY · 带一个故事来', `带一件，装着${v04Mark('故事')}的旧物`)}
+      <div style="font-size:13.5px;color:${t.textSoft};line-height:1.85;margin-bottom:14px;">${cur.bringLead}${cur.bringLead2}</div>
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:16px;padding:12px 14px;border-radius:12px;background:rgba(237,194,51,0.14);border-left:2.5px solid ${t.accentHi};">
+        <div style="padding-top:3px;">${v04Bullet(10, t.accent)}</div>
+        <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:14.5px;color:${t.ink};font-weight:700;line-height:1.6;">重要的从来不是那件东西——<br/>是它${v04Mark('装着的那段故事')}。</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        ${cur.bringExamples.map(ex => `<div style="background:${t.card};border-radius:14px;padding:13px 14px;border:0.5px solid ${t.divider};box-shadow:0 3px 10px rgba(120,95,40,0.06);">
+          <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px;">${v04Bullet(9, t.accent)}<div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:14.5px;font-weight:700;color:${t.ink};">${ex.k}</div></div>
+          <div style="font-size:11.5px;color:${t.mutedSoft};line-height:1.6;">${ex.d}</div>
+        </div>`).join('')}
+      </div>
+      <div style="font-size:12px;color:${t.muted};margin-top:12px;line-height:1.7;font-style:italic;">——也可以是某段人生副本里，掉落在你背包里的装备。</div>
+    </div>
+
+    <div style="padding:26px 22px 0;">
+      <div style="position:relative;overflow:hidden;border-radius:18px;padding:22px 20px 20px;background:linear-gradient(160deg, ${t.heroFrom} 0%, ${t.heroVia} 60%, ${t.heroTo} 100%);box-shadow:0 16px 34px rgba(58,91,32,0.28);">
+        ${v04Paper()}
+        ${v04Spark('86%', 16, 14, t.accentHi, 0.9, 0)}
+        ${v04Spark('78%', 44, 9, t.accentHi, 0.6, 20)}
+        <div style="position:relative;">
+          <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10px;letter-spacing:3px;color:${t.accentHi};margin-bottom:9px;">OR · JUST A STORY</div>
+          <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:22px;font-weight:800;color:${t.heroInk};line-height:1.35;letter-spacing:0.6px;">也可以，<br/>只带一个故事来。</div>
+          <div style="margin-top:14px;font-size:13px;color:${t.heroSub};line-height:1.95;">不一定要真的拍卖。可以只是来聊聊天，听听别人的故事，<span style="color:${t.heroInk};font-weight:600;">围观一场别人的精神断舍离</span>。</div>
+          <div style="margin-top:16px;padding:13px 15px;border-radius:12px;background:rgba(255,255,255,0.1);border:0.5px solid rgba(255,255,255,0.2);">
+            <div style="font-size:12.5px;color:rgba(255,255,255,0.92);line-height:1.85;">想拍什么、想讲什么，<span style="color:${t.accentHi};font-weight:600;">报名时再说也不迟</span>——空着来，也完全可以。</div>
+          </div>
+          <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;margin-top:16px;font-size:13.5px;color:${t.heroInk};font-weight:600;line-height:1.6;opacity:0.95;">本场拍卖不保证回血，<br/>但也许能帮你完成一次精神断舍离。</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:28px 22px 0;">
+      ${v04SecHead('HOW IT GOES · 当晚流程', '从一段讲述，到一记落槌')}
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        ${cur.steps.map(s => `<div style="display:flex;align-items:center;gap:13px;background:${t.card};border-radius:14px;padding:12px 15px;border:0.5px solid ${t.divider};">
+          <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;width:34px;height:34px;border-radius:17px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:${t.tagBg};color:${t.tagInk};font-size:14px;font-weight:800;border:0.5px solid ${t.tagBorder};">${s.n}</div>
+          <div style="flex:1;min-width:0;"><div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:15px;font-weight:700;color:${t.ink};">${s.k}</div><div style="font-size:11.5px;color:${t.mutedSoft};margin-top:2px;line-height:1.55;">${s.d}</div></div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div style="padding:26px 22px 0;">
+      <div style="background:${t.card};border-radius:18px;padding:18px 18px 20px;border:0.5px solid ${t.divider};box-shadow:0 8px 22px rgba(120,95,40,0.08);">
+        <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10px;letter-spacing:3px;color:${t.accent};margin-bottom:12px;">SPECIAL GUEST · 本场特邀</div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:60px;height:60px;border-radius:30px;flex-shrink:0;background:linear-gradient(135deg, ${t.heroFrom}, ${t.heroTo});display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(58,91,32,0.3);">
+            <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:26px;font-weight:800;color:${t.heroInk};">曹</div>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:21px;font-weight:800;color:${t.ink};letter-spacing:1px;">${cur.auctioneer.name}<span style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10px;font-weight:500;color:${t.tagInk};margin-left:8px;letter-spacing:1px;background:${t.tagBg};padding:2px 8px;border-radius:10px;vertical-align:middle;">${cur.auctioneer.role}</span></div>
+            <div style="font-size:11.5px;color:${t.mutedSoft};margin-top:5px;letter-spacing:0.3px;">${cur.auctioneer.sub}</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding:12px 14px;border-left:2px solid ${t.accentHi};background:rgba(237,194,51,0.1);border-radius:0 8px 8px 0;">
+          <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:13.5px;color:${t.text};line-height:1.7;">在旧物、旧爱、旧梦，和旧版本的你之间——他不急着安慰，只让故事被好好讲完。${v04Mark('温柔，但不一定温和。')}</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:26px 22px 0;">
+      ${v04SecHead(cur.cert.kicker + ' · CERTIFICATE', cur.cert.title)}
+      <div style="border-radius:18px;overflow:hidden;border:0.5px solid ${t.divider};background:${t.card};box-shadow:0 10px 26px rgba(120,95,40,0.1);">
+        <div style="position:relative;background:#efe7d0;"><img src="${cur.cert.img}" alt="成交证明" style="width:100%;display:block;" /></div>
+        <div style="padding:15px 16px 16px;background:${t.card};">
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            ${cur.cert.lines.map(l => `<div style="display:flex;align-items:center;gap:9px;">${v04Bullet(8, t.accent)}<div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:14px;color:${t.ink};font-weight:600;letter-spacing:0.5px;">${l}</div></div>`).join('')}
+          </div>
+          <div style="margin-top:14px;padding-top:13px;border-top:0.5px dashed ${t.divider};font-size:12.5px;color:${t.mutedSoft};line-height:1.75;">${cur.cert.keepInTouch}</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:28px 22px 0;">
+      <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:11px;color:${t.muted};letter-spacing:3px;margin-bottom:10px;">WHEN · WHERE · HOW</div>
+      <div style="background:${t.card};border-radius:16px;padding:16px 18px;border:0.5px solid ${t.divider};">
+        ${v04Info('时间', cur.dateText, cur.timeDetail)}
+        ${v04Sep()}
+        ${v04Info('地点', cur.location, cur.locationNote)}
+        ${v04Sep()}
+        ${v04Info('入场', cur.price, cur.priceNote)}
+      </div>
+    </div>
+
+    <div style="padding:26px 22px 0;">
+      <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:11px;color:${t.muted};letter-spacing:3px;margin-bottom:10px;">DCT MENU · FOR SALON #4</div>
+      <div style="background:linear-gradient(135deg, ${t.warmFrom} 0%, ${t.warmTo} 100%);border-radius:16px;padding:16px 18px;border:0.5px solid ${t.warmLine};">
+        <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:17px;font-weight:700;color:${t.warmInk};line-height:1.35;">陌生的朋友 · 联名菜单</div>
+        <div style="font-size:12px;color:${t.warmText};margin-top:4px;font-style:italic;">Curated for salon #4, by Strangers</div>
+        <div style="margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:100px;background:rgba(107,76,30,0.08);border:0.5px solid rgba(107,76,30,0.18);font-size:11.5px;color:${t.warmInk};">${v04Bullet(9, t.warmInk)} 本期不含正餐 · 建议先吃晚饭再来</div>
+        <div style="height:0.5px;background:${t.warmLine};margin:14px 0 12px;"></div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          ${MENU.map(m => `<div style="display:flex;align-items:center;gap:10px;">${v04Bullet(9, t.warmText)}<div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:14px;color:#5a3f14;font-weight:600;flex:1;">${m.name}</div><div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10.5px;color:${t.warmText};letter-spacing:1px;">${m.tag}</div></div>`).join('')}
+        </div>
+        <div style="font-size:11.5px;color:${t.warmText};margin-top:12px;line-height:1.55;font-style:italic;">${MENU_FOOTNOTE}</div>
+      </div>
+    </div>
+
+    <div style="padding:28px 22px 0;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+        <img src="assets/logo.png" alt="DCT" style="width:46px;height:46px;border-radius:23px;flex-shrink:0;" />
+        <div><div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10.5px;color:${t.muted};letter-spacing:3px;">WHAT IS DCT ?</div><div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:19px;font-weight:700;color:${t.ink};line-height:1.25;margin-top:2px;">认真地胡思乱想</div></div>
+      </div>
+      <div style="font-size:12.5px;color:${t.textSoft};font-style:italic;line-height:1.65;">——用科学的态度，聊天马行空的奇思妙想</div>
+      <div style="font-size:11.5px;color:${t.mutedSoft};margin-top:6px;letter-spacing:0.3px;">Doctors' Crazy Thinking · Dog, Chef &amp; Therapist</div>
+      <div style="font-size:13px;color:${t.text};margin-top:14px;line-height:1.8;">一个家庭学术沙龙。这次暑期特辑，我们不请讲者、不设主题，只把客厅借给「告别」这件事——${v04Mark('人各奔前路，物各有归途')}。</div>
+      <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:14px;color:${t.primary};margin-top:14px;font-weight:600;letter-spacing:0.5px;">期待和你一起，把过去好好地讲完、轻轻地放下。</div>
+    </div>
+
+    <div style="padding:26px 22px 0;">
+      <a href="#/detail" style="display:flex;align-items:center;justify-content:space-between;background:${t.card};border:0.5px solid ${t.divider};border-radius:14px;padding:14px 16px;text-decoration:none;">
+        <div><div style="font-size:14px;font-weight:700;color:${t.ink};">活动须知与 DCT · 吧规</div><div style="font-size:11.5px;color:${t.mutedSoft};margin-top:3px;">报名前建议先读一下</div></div>
+        <span style="color:${t.muted};font-size:18px;">›</span>
+      </a>
+    </div>
+
+    <div style="padding:26px 18px 92px;">
+      <a href="#/form" style="text-decoration:none;width:100%;height:54px;border-radius:27px;background:linear-gradient(180deg, ${t.ctaFrom} 0%, ${t.ctaTo} 100%);color:#fff;font-size:16px;font-weight:700;letter-spacing:3px;font-family:'Noto Sans SC','PingFang SC',system-ui;box-shadow:0 8px 22px ${t.ctaShadow};display:flex;align-items:center;justify-content:center;gap:10px;">${v04Bullet(12, t.accentHi)}报名参加第四期${v04Bullet(12, t.accentHi)}</a>
+      <div style="margin-top:10px;text-align:center;font-size:11.5px;color:${t.mutedSoft};line-height:1.6;">带物 / 带故事 / 只来围观都可以 ·<span style="color:${t.primarySoft};"> 报名后可随时补充物品</span></div>
+    </div>
+
+    <div id="v04-sticky" style="position:sticky;bottom:0;margin-top:-80px;z-index:80;opacity:0;transform:translateY(20px);transition:all .28s cubic-bezier(.22,1,.36,1);pointer-events:none;padding:10px 16px calc(18px + env(safe-area-inset-bottom));">
+      <div style="max-width:480px;margin:0 auto;background:rgba(255,253,244,0.92);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:0.5px solid ${t.divider};border-radius:30px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(58,91,32,0.2);">
+        <div style="flex:1;min-width:0;"><div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:11px;color:${t.muted};letter-spacing:1px;line-height:1.2;">VOL.04 · 06.21</div><div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:15px;color:${t.ink};font-weight:700;line-height:1.2;margin-top:2px;">¥88<span style="font-size:11px;font-weight:400;color:${t.muted};margin-left:6px;">含甜品+饮品</span></div></div>
+        <a href="#/form" style="text-decoration:none;height:44px;padding:0 22px;border-radius:22px;background:linear-gradient(180deg, ${t.ctaFrom} 0%, ${t.ctaTo} 100%);color:#fff;font-size:14px;font-weight:700;letter-spacing:2px;font-family:'Noto Sans SC','PingFang SC',system-ui;box-shadow:0 4px 12px ${t.ctaShadow};display:flex;align-items:center;gap:6px;">${v04Bullet(10, t.accentHi)} 立即报名</a>
+      </div>
+    </div>
+  </div>`;
 }
 
-function readConsents() {
-  return {
-    consentRules: !!el('agree-rules').checked,
-    consentWall:  !!el('agree-wall').checked
+// 着陆页滚动联动：顶部进度条 + 吸底 CTA 显隐
+let v04ScrollBound = null;
+function v04WireLandingScroll() {
+  v04UnwireLandingScroll();
+  const onScroll = () => {
+    const doc = document.documentElement;
+    const top = window.scrollY || doc.scrollTop || 0;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const p = max > 0 ? Math.max(0, Math.min(1, top / max)) : 0;
+    const bar = el('v04-progress-bar');
+    if (bar) bar.style.width = (p * 100) + '%';
+    const sticky = el('v04-sticky');
+    if (sticky) {
+      const show = top > 340;
+      sticky.style.opacity = show ? '1' : '0';
+      sticky.style.transform = show ? 'translateY(0)' : 'translateY(20px)';
+      sticky.style.pointerEvents = show ? 'auto' : 'none';
+    }
   };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  v04ScrollBound = onScroll;
+  onScroll();
+}
+function v04UnwireLandingScroll() {
+  if (v04ScrollBound) { window.removeEventListener('scroll', v04ScrollBound); v04ScrollBound = null; }
 }
 
-// 字数计数
-function wireCharCount(inputId, counterId, max) {
-  const input = el(inputId);
-  const counter = el(counterId);
-  if (!input || !counter) return;
-  const update = () => {
-    const len = input.value.length;
-    counter.textContent = `${len} / ${max}`;
-    counter.classList.toggle('char-count--over', len > max);
-  };
-  input.addEventListener('input', update);
-  update();
+// ===== 第四期报名表 · 结伴报名（主报名人 + 同行的朋友） =====
+function v04Blank() { return { name: '', contact: '', mode: 'item', itemName: '', itemDesc: '' }; }
+let v04Me = v04Blank();
+let v04Friends = [];
+
+function v04InputStyle(extra) {
+  return `width:100%;height:44px;border-radius:12px;border:1px solid ${V04.divider};background:${V04.card};padding:0 14px;font-size:14px;color:${V04.ink};font-family:'Noto Sans SC','PingFang SC',system-ui;outline:none;box-sizing:border-box;${extra || ''}`;
+}
+function v04FieldHtml(label, optional, hint, control) {
+  return `<div style="margin-bottom:14px;">
+    <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:7px;">
+      <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:13.5px;font-weight:700;color:${V04.ink};">${label}</div>
+      ${optional ? `<div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10px;letter-spacing:1px;color:${V04.mutedSoft};">选填</div>` : ''}
+    </div>
+    ${control}
+    ${hint ? `<div style="font-size:11px;color:${V04.mutedSoft};margin-top:6px;line-height:1.6;">${hint}</div>` : ''}
+  </div>`;
+}
+function v04ModePicker(p, who) {
+  return `<div style="display:flex;gap:7px;">` + V04_MODES.map(m => {
+    const on = p.mode === m.id;
+    return `<button type="button" data-v04mode="${m.id}" data-v04who="${who}" style="flex:1;padding:9px 4px;border-radius:10px;cursor:pointer;border:1.5px solid ${on ? V04.primary : V04.divider};background:${on ? 'rgba(237,194,51,0.18)' : V04.card};font-family:'Noto Sans SC','PingFang SC',system-ui;"><div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:13px;font-weight:700;color:${on ? V04.primary : V04.ink};pointer-events:none;">${m.k}</div></button>`;
+  }).join('') + `</div>`;
+}
+function v04ItemBlock(p, who) {
+  if (p.mode === 'watch') return '';
+  const story = p.mode === 'story';
+  const nameLabel = story ? '故事的主角' : '物品名称';
+  const namePh = story ? '一封信 / 一张票根 / 一个人……' : '考研笔记 / 旧吉他 / 前任送的杯子……';
+  const nameCtrl = `<input data-v04field="itemName" data-v04who="${who}" value="${escapeHtml(p.itemName)}" placeholder="${namePh}" style="${v04InputStyle()}" />`;
+  const descCtrl = `<textarea data-v04field="itemDesc" data-v04who="${who}" placeholder="陪我熬过整个考研那年，现在它该去陪下一个人了。" style="${v04InputStyle('height:80px;padding:11px 14px;line-height:1.6;resize:none;')}">${escapeHtml(p.itemDesc)}</textarea>`;
+  return `<div style="margin-top:4px;">
+    ${v04FieldHtml(nameLabel, true, '', nameCtrl)}
+    ${v04FieldHtml('简单介绍', true, '它是什么？和你之间有过什么故事？三两句就好。', descCtrl)}
+  </div>`;
+}
+
+function renderV04Form() {
+  const root = el('v04-form');
+  if (!root) return;
+  const t = V04;
+  const people = [v04Me, ...v04Friends];
+  const total = people.length;
+  const fee = total * 88;
+  const wantsCount = people.filter(p => p.mode !== 'watch').length;
+
+  const meFields = `
+    ${v04FieldHtml('怎么称呼你', false, '', `<input data-v04field="name" data-v04who="me" value="${escapeHtml(v04Me.name)}" placeholder="昵称 / 名字" style="${v04InputStyle()}" />`)}
+    ${v04FieldHtml('联系方式', false, '用于报名确认与当晚通知', `<input data-v04field="contact" data-v04who="me" value="${escapeHtml(v04Me.contact)}" placeholder="微信号 / 手机号" style="${v04InputStyle()}" />`)}
+    ${v04FieldHtml('你的参与方式', false, '', v04ModePicker(v04Me, 'me'))}
+    ${v04ItemBlock(v04Me, 'me')}
+  `;
+
+  const friendCards = v04Friends.map((f, i) => `
+    <div style="position:relative;border-radius:16px;padding:16px 16px 6px;background:${t.card};border:1px solid ${t.divider};box-shadow:0 4px 14px rgba(120,95,40,0.07);margin-bottom:12px;animation:v04slidein .26s cubic-bezier(.22,1,.36,1);">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;width:26px;height:26px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:${t.tagBg};color:${t.tagInk};font-size:13px;font-weight:800;border:0.5px solid ${t.tagBorder};">${i + 2}</div>
+        <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:14.5px;font-weight:800;color:${t.ink};flex:1;">同行的朋友 · 第 ${i + 2} 位</div>
+        <button type="button" data-v04remove="${i}" aria-label="移除" style="width:28px;height:28px;border-radius:14px;border:1px solid ${t.divider};background:${t.bg};color:${t.mutedSoft};font-size:16px;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;">×</button>
+      </div>
+      ${v04FieldHtml('TA 怎么称呼', false, '', `<input data-v04field="name" data-v04who="${i}" value="${escapeHtml(f.name)}" placeholder="朋友的昵称 / 名字" style="${v04InputStyle()}" />`)}
+      ${v04FieldHtml('TA 的联系方式', false, '', `<input data-v04field="contact" data-v04who="${i}" value="${escapeHtml(f.contact)}" placeholder="微信号 / 手机号" style="${v04InputStyle()}" />`)}
+      ${v04FieldHtml('TA 的参与方式', false, '', v04ModePicker(f, String(i)))}
+      ${v04ItemBlock(f, String(i))}
+    </div>
+  `).join('');
+
+  root.innerHTML = `<div style="background:${t.bg};min-height:100%;position:relative;color:${t.ink};">
+    <div style="position:relative;overflow:hidden;background:linear-gradient(180deg, #4f7d33 0%, #5f9140 100%);padding-top:calc(env(safe-area-inset-top) + 14px);padding-bottom:24px;">
+      ${v04Paper()}
+      <a href="#/landing" style="position:absolute;left:14px;top:calc(env(safe-area-inset-top) + 14px);z-index:5;color:rgba(255,253,244,0.92);text-decoration:none;font-size:14px;">‹ 返回</a>
+      <div style="position:relative;min-height:32px;display:flex;align-items:center;justify-content:center;padding:0 16px;gap:10px;">
+        <img src="assets/logo.png" alt="DCT" style="width:32px;height:32px;border-radius:16px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.2);" />
+        <div style="font-size:15px;font-weight:600;color:#fffdf4;letter-spacing:0.5px;">第四期 · 报名</div>
+      </div>
+      <div style="position:relative;padding:12px 24px 0;">
+        <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:rgba(255,253,244,0.78);margin-bottom:6px;">SIGN UP · VOL.04 · ${V04_DATA.date}</div>
+        <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:25px;font-weight:900;color:#fffdf4;letter-spacing:1px;line-height:1.25;">报名「毕业」拍卖会</div>
+        <div style="font-size:13px;color:rgba(255,253,244,0.85);margin-top:8px;line-height:1.7;">带物、带故事、只来围观都可以。结伴来也行。</div>
+      </div>
+    </div>
+
+    <div style="padding:22px 22px 0;">
+      <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:3px;color:${t.muted};margin-bottom:14px;">YOUR INFO · 你的信息</div>
+      ${meFields}
+    </div>
+
+    <div style="padding:14px 22px 0;">
+      <div style="height:0.5px;background:${t.divider};margin:4px 0 16px;"></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:3px;color:${t.muted};">WITH FRIENDS · 同行的朋友</div>
+        ${v04Friends.length > 0 ? `<span style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10px;color:${t.primary};background:${t.tagBg};padding:2px 7px;border-radius:8px;">${v04Friends.length} 位</span>` : ''}
+      </div>
+      <div style="font-size:11.5px;color:${t.mutedSoft};line-height:1.65;margin-bottom:14px;">结伴来的朋友，每位单独登记称呼和联系方式——TA 也可以自己带东西来拍、来讲。</div>
+      <div>${friendCards}</div>
+      <button type="button" id="v04-add" ${v04Friends.length >= 5 ? 'disabled' : ''} style="margin-top:12px;width:100%;height:48px;border-radius:14px;cursor:${v04Friends.length >= 5 ? 'default' : 'pointer'};border:1.5px dashed ${v04Friends.length >= 5 ? t.divider : t.primary};background:transparent;color:${v04Friends.length >= 5 ? t.mutedSoft : t.primary};font-size:14px;font-weight:700;font-family:'Noto Sans SC','PingFang SC',system-ui;display:flex;align-items:center;justify-content:center;gap:8px;">${v04Friends.length >= 5 ? '最多 6 人一组' : '<span style="font-size:19px;line-height:1;">＋</span> 添加一位同行的朋友'}</button>
+      <div style="margin-top:14px;display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(79,125,51,0.08);border:0.5px solid ${t.divider};">
+        <div style="padding-top:2px;">${v04Bullet(10, t.primary)}</div>
+        <div style="font-size:12px;color:${t.textSoft};line-height:1.75;"><b style="color:${t.ink};">想带什么，现在可以先空着。</b>报名后，每位都能<span style="color:${t.primary};font-weight:600;">登录网页补充或修改</span>自己的物品和介绍——临时改主意也来得及。</div>
+      </div>
+    </div>
+
+    <div style="padding:20px 18px calc(40px + env(safe-area-inset-bottom));">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:14px;margin-bottom:14px;background:${t.card};border:1px solid ${t.divider};">
+        <div>
+          <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10px;letter-spacing:1.5px;color:${t.muted};">共 ${total} 位报名 · ${wantsCount} 位想带东西</div>
+          <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:18px;font-weight:800;color:${t.ink};margin-top:2px;">合计 ¥${fee}<span style="font-size:11px;font-weight:400;color:${t.muted};margin-left:6px;">含甜品 + 饮品</span></div>
+        </div>
+        <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:13px;color:${t.primary};font-weight:700;">88 / 位</div>
+      </div>
+      <button type="button" id="v04-submit" style="width:100%;height:54px;border-radius:27px;border:none;background:linear-gradient(180deg, ${t.ctaFrom} 0%, ${t.ctaTo} 100%);color:#fff;font-size:16px;font-weight:700;letter-spacing:3px;font-family:'Noto Sans SC','PingFang SC',system-ui;box-shadow:0 8px 22px ${t.ctaShadow};display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;">${v04Bullet(12, t.accentHi)} 提交报名（${total} 位）${v04Bullet(12, t.accentHi)}</button>
+      <div style="margin-top:10px;text-align:center;font-size:11.5px;color:${t.mutedSoft};line-height:1.6;">提交后将收到报名确认 · 名额有限，先到先得</div>
+    </div>
+  </div>`;
+}
+
+let v04FormWired = false;
+function v04WireForm() {
+  const root = el('v04-form');
+  if (!root || v04FormWired) return;
+  v04FormWired = true;
+  root.addEventListener('input', (e) => {
+    const tgt = e.target;
+    const field = tgt && tgt.getAttribute && tgt.getAttribute('data-v04field');
+    if (!field) return;
+    const who = tgt.getAttribute('data-v04who');
+    const obj = who === 'me' ? v04Me : v04Friends[Number(who)];
+    if (obj) obj[field] = tgt.value;
+  });
+  root.addEventListener('click', (e) => {
+    const tgt = e.target;
+    if (!tgt || !tgt.closest) return;
+    const modeBtn = tgt.closest('[data-v04mode]');
+    if (modeBtn) {
+      const who = modeBtn.getAttribute('data-v04who');
+      const obj = who === 'me' ? v04Me : v04Friends[Number(who)];
+      if (obj) { obj.mode = modeBtn.getAttribute('data-v04mode'); renderV04Form(); }
+      return;
+    }
+    if (tgt.closest('#v04-add')) {
+      if (v04Friends.length < 5) v04Friends.push(v04Blank());
+      renderV04Form();
+      return;
+    }
+    const rm = tgt.closest('[data-v04remove]');
+    if (rm) { v04Friends.splice(Number(rm.getAttribute('data-v04remove')), 1); renderV04Form(); return; }
+    if (tgt.closest('#v04-submit')) { e.preventDefault(); v04Submit(); return; }
+  });
+}
+
+async function v04Submit() {
+  const people = [v04Me, ...v04Friends];
+  for (let i = 0; i < people.length; i++) {
+    const p = people[i];
+    const who = i === 0 ? '你' : `同行的朋友 · 第 ${i + 1} 位`;
+    if (!p.name.trim())    { showToast(`请填写「${who}」的称呼`); return; }
+    if (!p.contact.trim()) { showToast(`请填写「${who}」的联系方式`); return; }
+  }
+  const btn = el('v04-submit');
+  if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; btn.textContent = '提交中…'; }
+  try {
+    const payload = {
+      issueId: 'vol04',
+      name:    v04Me.name.trim(),
+      contact: v04Me.contact.trim(),
+      wechat:  v04Me.contact.trim(),
+      mode:    v04Me.mode,
+      itemName: v04Me.mode === 'watch' ? '' : v04Me.itemName.trim(),
+      itemDesc: v04Me.mode === 'watch' ? '' : v04Me.itemDesc.trim(),
+      companions: v04Friends.map(f => ({
+        name: f.name.trim(), contact: f.contact.trim(), mode: f.mode,
+        itemName: f.mode === 'watch' ? '' : f.itemName.trim(),
+        itemDesc: f.mode === 'watch' ? '' : f.itemDesc.trim()
+      })),
+      totalCount: people.length,
+      fee: people.length * 88
+    };
+    const app = await ensureAuth();
+    const res = await app.callFunction({ name: 'submitSignup', data: payload });
+    const r = (res && res.result) || {};
+    if (r.ok) {
+      location.hash = '#/success';
+    } else {
+      showToast(r.msg || '提交失败，请稍后再试');
+      renderV04Form();
+    }
+  } catch (e) {
+    console.error(e);
+    showToast((e && e.message) || '网络异常，请重试');
+    renderV04Form();
+  }
 }
 
 // ===== CloudBase =====
@@ -1320,65 +1602,22 @@ async function ensureAuth() {
   return authReady;
 }
 
-async function submitSignup(form, consents) {
-  const app = await ensureAuth();
-  const payload = {
-    ...form,
-    issueId: ISSUE_ID,
-    consentRules: consents.consentRules,
-    consentWall: consents.consentWall
-  };
-  const res = await app.callFunction({ name: 'submitSignup', data: payload });
-  return res.result || {};
-}
-
 // ===== Wire up =====
 document.addEventListener('DOMContentLoaded', () => {
   populateBackgrounds();
-  renderFourQ();
-  renderMenu();
   renderFlow();
   renderRules();
   renderChips();
   renderConstellation();
   renderTimeline();
 
-  // 字数计数
-  wireCharCount('selfIntro', 'selfIntro-count', SELF_INTRO_MAX);
-  wireCharCount('expectation', 'expectation-count', EXPECTATION_MAX);
+  // 第四期：报名表事件委托（只绑一次）+ 着陆页/报名表首屏渲染
+  v04WireForm();
+  renderV04Landing();
+  renderV04Form();
 
   routeFromHash();
   window.addEventListener('hashchange', routeFromHash);
-
-  const form = el('signup-form');
-  if (form) {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const data = readForm();
-      const consents = readConsents();
-      const err = validate(data, consents);
-      if (err) { showToast(err); return; }
-
-      const btn = el('submit-btn');
-      btn.disabled = true;
-      btn.textContent = '提交中…';
-      try {
-        const result = await submitSignup(data, consents);
-        if (result && result.ok) {
-          location.hash = '#/success';
-        } else {
-          showToast((result && result.msg) || '提交失败，请稍后再试');
-          btn.disabled = false;
-          btn.textContent = '提交报名';
-        }
-      } catch (e2) {
-        console.error(e2);
-        showToast(e2.message || '网络异常，请重试');
-        btn.disabled = false;
-        btn.textContent = '提交报名';
-      }
-    });
-  }
 
   // About 页视频 replay 按钮
   const replayBtn = el('about-video-replay');

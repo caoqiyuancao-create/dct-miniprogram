@@ -2364,3 +2364,11 @@ input, textarea { font: inherit; }
 }
 .ct-back__t { font-size: 13px; font-weight: 700; color: #5a3a1e; }
 .ct-back__chev { font-size: 16px; color: #8a6a3e; }
+
+/* ================== 第四期「毕业」拍卖会 · 绿暑期特辑（landing/form 内联渲染，仅少量全局样式） ================== */
+/* 同行的朋友卡片入场动画 */
+@keyframes v04slidein { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+/* 第四期 landing/form 容器：与绿牛皮纸底统一，避免 #app 灰底在边缘露出 */
+[data-screen="landing"], [data-screen="form"] { background: #f4ecd6; }
+#v04-landing input, #v04-landing textarea, #v04-form input, #v04-form textarea { -webkit-appearance: none; appearance: none; }
+#v04-form input:focus, #v04-form textarea:focus { border-color: #5f9140 !important; }

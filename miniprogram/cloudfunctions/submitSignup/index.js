@@ -17,8 +17,26 @@ const EXPECTATION_MAX = 250;
 const ISSUE_LABEL = {
   vol01: 'DCT 第一期报名',
   vol02: 'DCT 第二期报名',
-  vol03: 'DCT 第三期报名'
+  vol03: 'DCT 第三期报名',
+  vol04: 'DCT 第四期报名'
 };
+
+// 第四期最多 6 人一组（主报名人 + 5 位同行的朋友）
+const VOL04_MAX_COMPANIONS = 5;
+const VOL04_MODE_LABEL = { item: '带物来拍', story: '只讲故事', watch: '只来围观' };
+function vol04NormMode(m) {
+  return ['item', 'story', 'watch'].includes(m) ? m : 'item';
+}
+function vol04CleanPerson(p) {
+  p = p || {};
+  return {
+    name:     String(p.name     || '').trim(),
+    contact:  String(p.contact  || p.wechat || '').trim(),
+    mode:     vol04NormMode(p.mode),
+    itemName: String(p.itemName || '').trim(),
+    itemDesc: String(p.itemDesc || '').trim()
+  };
+}
 
 async function ensureCollection(name) {
   try {
@@ -117,7 +135,16 @@ async function sendBacklogEmail() {
       `单位：${r.org || '（未填）'}`,
       `专业：${r.field || '（未填）'}`
     ];
-    if (r.issueId === 'vol03') {
+    if (r.issueId === 'vol04') {
+      block.push(`共 ${r.totalCount || 1} 位 · 合计 ¥${typeof r.fee === 'number' ? r.fee : ''}`);
+      block.push(`参与方式：${VOL04_MODE_LABEL[r.mode] || r.mode || ''}`);
+      if (r.itemName || r.itemDesc) {
+        block.push(`想拍 / 讲：${r.itemName || ''}${r.itemDesc ? '｜' + r.itemDesc : ''}`);
+      }
+      if (Array.isArray(r.companions) && r.companions.length) {
+        block.push('同行：' + r.companions.map(c => `${c.name || ''}(${VOL04_MODE_LABEL[c.mode] || c.mode || ''})`).join('、'));
+      }
+    } else if (r.issueId === 'vol03') {
       block.push(
         `昵称：${r.wallNickname || '（未填）'}`,
         `一句话身份：${r.selfIntro || '（未填）'}`,
@@ -155,6 +182,122 @@ async function sendBacklogEmail() {
   return { ok: true, count: records.length };
 }
 
+// ---- 第四期「毕业」拍卖会 · 结伴报名 ----
+function renderVol04Lines(doc, action) {
+  const channel = doc.channel === 'web' ? 'H5 网页' : '微信小程序';
+  const all = [
+    { name: doc.name, contact: doc.contact, mode: doc.mode, itemName: doc.itemName, itemDesc: doc.itemDesc },
+    ...(doc.companions || [])
+  ];
+  const personBlock = (p, idx) => {
+    const head = idx === 0 ? `主报名人：${p.name}` : `同行 ${idx + 1}：${p.name}`;
+    const arr = [head, `  联系方式：${p.contact}`, `  参与方式：${VOL04_MODE_LABEL[p.mode] || p.mode}`];
+    if (p.mode !== 'watch' && (p.itemName || p.itemDesc)) {
+      arr.push(`  想拍 / 想讲：${p.itemName || '（未填名称）'}`);
+      if (p.itemDesc) arr.push(`  介绍：${p.itemDesc}`);
+    }
+    return arr.join('\n');
+  };
+  return [
+    action === 'updated' ? '一条第四期报名被更新 ✉️（同一联系方式重新提交）' : '刚有新的第四期报名 ✉️',
+    '',
+    '期次：vol04 ·「毕业」拍卖会',
+    `共 ${doc.totalCount} 位 · 合计 ¥${doc.fee}`,
+    '',
+    all.map(personBlock).join('\n\n'),
+    '',
+    `提交渠道：${channel}`
+  ].join('\n');
+}
+
+async function sendVol04Email(doc, action, totalCount) {
+  if (!MAIL_USER || !MAIL_PASS || !MAIL_TO) {
+    console.warn('[notify-email] vol04 skipped: missing MAIL_USER/MAIL_PASS/MAIL_TO');
+    return;
+  }
+  try {
+    const transporter = nodemailer.createTransport({
+      host: 'smtp.qq.com', port: 465, secure: true,
+      auth: { user: MAIL_USER, pass: MAIL_PASS }
+    });
+    const tag = action === 'updated' ? '第四期报名更新' : '第四期报名';
+    const subject = `【DCT ${tag}】${doc.name} · ${doc.totalCount} 位 · ¥${doc.fee}`;
+    const body = renderVol04Lines(doc, action) +
+      (typeof totalCount === 'number' ? `\n\n累计报名记录：${totalCount} 条（含本次）` : '');
+    await transporter.sendMail({
+      from: `"DCT 第四期报名" <${MAIL_USER}>`,
+      to: MAIL_TO, subject, text: body
+    });
+    console.log('[notify-email] vol04 sent to', MAIL_TO);
+  } catch (e) {
+    console.warn('[notify-email] vol04 failed:', (e && e.message) || e);
+  }
+}
+
+async function handleVol04(event, OPENID, SOURCE) {
+  const me = vol04CleanPerson(event);
+  const companions = Array.isArray(event.companions)
+    ? event.companions.map(vol04CleanPerson)
+    : [];
+
+  if (!me.name)    return { ok: false, code: 'missing', msg: '请填写你的称呼' };
+  if (!me.contact) return { ok: false, code: 'missing', msg: '请填写你的联系方式' };
+  if (companions.length > VOL04_MAX_COMPANIONS) {
+    return { ok: false, code: 'too_many', msg: '最多 6 人一组' };
+  }
+  for (let i = 0; i < companions.length; i++) {
+    if (!companions[i].name)    return { ok: false, code: 'missing_companion', msg: `请填写同行的朋友（第 ${i + 2} 位）的称呼` };
+    if (!companions[i].contact) return { ok: false, code: 'missing_companion', msg: `请填写同行的朋友（第 ${i + 2} 位）的联系方式` };
+  }
+
+  const totalCount = 1 + companions.length;
+  const fee = totalCount * 88;
+
+  await ensureCollection(COLLECTION);
+  const col = db.collection(COLLECTION);
+  const now = db.serverDate();
+
+  const doc = {
+    issueId: 'vol04',
+    name: me.name,
+    contact: me.contact,
+    wechat: me.contact,        // 兼容旧字段（邮件 / 汇总）
+    mode: me.mode,
+    itemName: me.itemName,
+    itemDesc: me.itemDesc,
+    companions,
+    totalCount,
+    fee,
+    channel: OPENID ? 'miniprogram' : 'web',
+    openid: OPENID || null,
+    source: SOURCE || null
+  };
+
+  // 去重：同一期次 + 同一主报名人联系方式 视为重复，覆盖上一次
+  const existing = await col.where({ issueId: 'vol04', contact: me.contact }).limit(1).get();
+
+  let result, action;
+  if (existing.data && existing.data.length > 0) {
+    const id = existing.data[0]._id;
+    await col.doc(id).update({ data: { ...doc, updatedAt: now } });
+    action = 'updated';
+    result = { ok: true, id, action, totalCount, fee };
+  } else {
+    const res = await col.add({ data: { ...doc, createdAt: now, updatedAt: now } });
+    action = 'created';
+    result = { ok: true, id: res._id, action, totalCount, fee };
+  }
+
+  try {
+    const countRes = await col.where({}).count();
+    await sendVol04Email(doc, action, countRes.total);
+  } catch (e) {
+    console.warn('[notify-email] vol04 wrapper failed:', (e && e.message) || e);
+  }
+
+  return result;
+}
+
 exports.main = async (event, context) => {
   if (event && event._action === 'sendBacklog') {
     try {
@@ -165,6 +308,11 @@ exports.main = async (event, context) => {
   }
 
   const { OPENID = '', SOURCE = '' } = cloud.getWXContext() || {};
+
+  // 第四期「毕业」拍卖会走独立的结伴报名分支（无手机号、含 companions）
+  if (String(event.issueId || '').trim() === 'vol04') {
+    return await handleVol04(event, OPENID, SOURCE);
+  }
 
   const form = {
     name:   String(event.name   || '').trim(),

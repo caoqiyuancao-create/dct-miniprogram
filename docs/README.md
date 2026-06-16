@@ -1,8 +1,12 @@
-# DCT 第三期报名 · H5 网页版
+# DCT 第四期报名 · H5 网页版
+
+**第四期 ·「毕业」拍卖会（暑期特辑）· 2026.06.21（周日）· 武侯区棕南「陌生的朋友」咖啡厅**
 
 和小程序同一套设计、同一个云开发后端（`signups` 集合）。在小程序审核期间用 H5 形式 + 扫码报名。
 
 部署后地址：`https://caoqiyuancao-create.github.io/dct-miniprogram/`
+
+> 第三期及更早期次已移入「往期回顾」。换期只改两处：`docs/app.js` 顶部的 `ISSUE_ID` / `BRAND.announcements` / vol04 数据常量，以及把上一期数据加进 `PAST_ISSUES`。
 
 ## 首次启用需要做的 3 件事
 
@@ -34,13 +38,14 @@
 https://caoqiyuancao-create.github.io/dct-miniprogram/
 ```
 
-## 第三期（vol03）新增功能
+## 第四期（vol04）功能 ·「毕业」拍卖会 · 结伴报名
 
-- 留言墙两题：报名表新增 `wallNickname` + `selfIntro`（≤40 字） + `expectation`（≤120 字）
-- 双 consent：吧规 + 上墙（默认勾选，可取消）
-- 现场电子留言墙预览（横屏 TV 模拟）：`#/wall` 路由
-- 提交字段都标记 `issueId='vol03'`，云函数自动按期次落库
-- 自动校验：长度限制 + 留言墙必填 + 吧规必选
+- **绿暑期特辑视觉**：牛皮纸底 + 草绿撕纸 + 黄色高亮，区别于 vol01–03 的墨蓝品牌色（着陆页 `renderV04Landing()` 内联渲染，1:1 还原设计原型）。
+- **结伴报名**：主报名人 + 最多 5 位「同行的朋友」（共 6 人一组）。每位单独登记称呼 + 联系方式，可各自选参与方式、登记想拍/想讲的东西。底部实时合计人数与费用（人数 × 88）。
+- **参与方式三档**：`带物来拍 (item)` / `只讲故事 (story)` / `只来围观 (watch)`。选「只来围观」时物品字段自动隐藏。
+- **选填物品**：每人可填「物品名称 / 故事主角」+「简单介绍」，也可空着——报名后再补充。
+- 提交字段都标记 `issueId='vol04'`，云函数走独立的 `handleVol04` 分支落库。
+- 第四期**没有留言墙**（那是 vol03 的功能，`#/wall` 与 `wall-tv.html` 作为 vol03 存档保留，不在 vol04 流程里）。
 
 ## 文件结构
 
@@ -57,20 +62,22 @@ docs/
 
 提交后的数据进云开发数据库 `signups` 集合，和小程序同一个集合。
 
-云开发控制台 → 数据库 → `signups` → 看每条记录：
+云开发控制台 → 数据库 → `signups` → 看每条 vol04 记录：
 
 | 字段 | 含义 |
 |---|---|
 | `channel` | `miniprogram` / `web`（H5 走 web） |
-| `issueId` | `vol03`（第三期） |
-| `wallNickname` | 留言墙昵称 |
-| `selfIntro` | 一句话身份介绍 |
-| `expectation` | 想问皮里士多德的问题 |
-| `consentWall` | 是否同意上墙（true / false） |
-| `consentRules` | 是否同意吧规 |
-| `wallDisplay` | 服务端最终判定是否上墙（=`consentWall` && vol03） |
+| `issueId` | `vol04`（第四期） |
+| `name` | 主报名人称呼 |
+| `contact` | 主报名人联系方式（微信号 / 手机号）；同时写入 `wechat` 兼容旧字段 |
+| `mode` | 主报名人参与方式：`item` / `story` / `watch` |
+| `itemName` / `itemDesc` | 主报名人想拍/想讲的东西 + 简介（可空） |
+| `companions` | 同行的朋友数组，每项 `{ name, contact, mode, itemName, itemDesc }` |
+| `totalCount` | 本组总人数（含主报名人） |
+| `fee` | 本组合计费用（`totalCount × 88`） |
 
-去重规则：按 `phone`（手机号）去重，同一个手机号再提交会覆盖上一次的内容。
+去重规则：第四期按 `{ issueId:'vol04', contact }`（主报名人联系方式）去重——同一个联系方式再提交会**覆盖**上一次整组内容。
+（vol01–03 仍按 `phone` 去重，逻辑未变。）
 
 ## 本地预览
 
@@ -173,8 +180,10 @@ db.collection('signups').where({ issueId: _.exists(false) }).update({
 
 | 函数 | 路径 | 说明 |
 |---|---|---|
-| `submitSignup` | `miniprogram/cloudfunctions/submitSignup/` | **已升级**：支持 v3 字段写入（wallNickname/selfIntro/expectation/consentWall/consentRules/issueId）+ 校验 + 邮件按期切换 |
-| `getWallFeed`  | `miniprogram/cloudfunctions/getWallFeed/`  | **🆕 新增**：留言墙数据源 · only vol03 + consentWall ≠ false + wallApproved ≠ false |
+| `submitSignup` | `miniprogram/cloudfunctions/submitSignup/` | **已升级支持 vol04 结伴报名**（`handleVol04`：name/contact/mode/itemName/itemDesc/companions[]，按 contact 去重）+ 保留 vol01/02/03 全部逻辑。✅ 已通过 CloudBase 部署 + 云端 E2E 测试（create / 去重 update / 邮件通知均验证通过）。 |
+| `getWallFeed`  | `miniprogram/cloudfunctions/getWallFeed/`  | vol03 留言墙数据源（vol04 不用，作存档保留）。 |
+
+> 第四期的 `submitSignup` 已用 CloudBase MCP 部署到线上环境 `cloudbase-d0gi12o758d35105a` 并验证。若你后续在微信开发者工具里重新部署，请确保用的是本仓库 `main` 合并后的版本，避免覆盖回旧代码。
 
 ## 部署步骤（微信开发者工具）
 
@@ -188,24 +197,24 @@ db.collection('signups').where({ issueId: _.exists(false) }).update({
 
 ## 验证部署成功
 
-云函数 → submitSignup → 测试 → 模板用：
+云函数 → submitSignup → 测试 → 第四期模板用：
 ```json
 {
-  "name": "测试 vol03",
-  "wechat": "test",
-  "phone": "13800001111",
-  "wallNickname": "测试昵称",
-  "selfIntro": "一句话身份测试",
-  "expectation": "测试问题",
-  "consentRules": true,
-  "consentWall": true,
-  "issueId": "vol03"
+  "issueId": "vol04",
+  "name": "测试·主报名人",
+  "contact": "test_wx_001",
+  "mode": "item",
+  "itemName": "旧吉他",
+  "itemDesc": "大学玩了四年",
+  "companions": [
+    { "name": "测试·同行A", "contact": "test_wx_002", "mode": "story", "itemName": "一封信", "itemDesc": "" }
+  ],
+  "totalCount": 2,
+  "fee": 176
 }
 ```
 
-返回 `{ ok: true, action: 'created' }` → 部署成功，数据库会多一条 issueId='vol03' 记录。
-
-云函数 → getWallFeed → 测试 → 模板：`{ "limit": 200 }`。返回应包含 `intros` 和 `questions` 数组（如果你已经测试过 submitSignup，里面会有 1 条）。
+返回 `{ ok: true, action: 'created', totalCount: 2, fee: 176 }` → 部署成功，数据库会多一条 issueId='vol04' 记录（含 `companions` 数组）。再用**同一个 `contact`** 提交一次应返回 `action: 'updated'`（覆盖，不新增）。测试完记得删掉测试记录（名字以「测试」开头的会被汇总邮件自动排除，但仍建议手动删除）。
 
 ---
 
@@ -230,14 +239,14 @@ db.collection('signups').doc('记录ID').update({
 
 ---
 
-# 📋 上线 Checklist
+# 📋 第四期上线 Checklist
 
-- [ ] 云开发控制台 → **登录授权** → 匿名登录 开启
-- [ ] 云开发控制台 → **安全配置** → Web 安全域名 加 `caoqiyuancao-create.github.io`（如果改自定义域名再加上）
-- [ ] 微信开发者工具 → 部署 `submitSignup` + `getWallFeed`
-- [ ] GitHub Pages → Settings → Pages → `main` 分支 `/docs` 目录
+- [x] 云开发控制台 → **登录授权** → 匿名登录（沿用，vol03 时已开启）
+- [x] 云开发控制台 → **安全配置** → Web 安全域名 已含 `caoqiyuancao-create.github.io`
+- [x] `submitSignup` 云函数已部署 vol04 版本并通过云端 E2E 测试（本次已完成）
+- [ ] **合并本分支到 `main`**（GitHub Pages 从 `main` 分支 `/docs` 目录出站，合并后 1–2 分钟生效）
 - [ ] 上线后访问主入口验证：`https://caoqiyuancao-create.github.io/dct-miniprogram/`
-- [ ] 主入口 `#/` 进 home → 点"本期报名" → 报名表 → 提交 → success
-- [ ] 检查云开发数据库 `signups` 集合，确认新记录带 `issueId='vol03'` + 留言墙字段
-- [ ] 访问 `wall-tv.html` 验证大屏布局 + 底部状态指示灯切到绿色
+- [ ] 主入口 `#/` 进 home → 点「本期报名」→ 着陆页（绿暑期特辑）→ 报名表 → 提交 → success
+- [ ] 试一次「添加同行的朋友」+ 切换参与方式，确认合计费用随人数变化
+- [ ] 检查云开发数据库 `signups` 集合，确认新记录带 `issueId='vol04'` + `companions` 数组
 - [ ] 二维码：把主入口 URL 用任意工具生成（草料 / cli.im）

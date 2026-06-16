@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>DCT 第三期 · 往期回顾 ·「医美热时代的冷思考」</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #0a0d16; font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; color: #e8eaf0; }
+  .serif { font-family: "Noto Serif SC", "STSong", serif; }
+  .mono  { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  ::-webkit-scrollbar { width: 0; height: 0; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="data/issues.js"></script>
+<script type="text/babel" src="components/ios-frame.jsx"></script>
+<script type="text/babel" src="src/miniprogram-chrome.jsx"></script>
+<script type="text/babel" src="src/screen-review-vol03.jsx"></script>
+<script type="text/babel" src="src/screen-review-vol03-cinema.jsx"></script>
+<script type="text/babel">
+function PhoneFrame({ children, label, sub, accent, width = 392, height = 836 }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+      <div style={{
+        width, height, borderRadius: 52, position: 'relative', background: '#111', padding: 10,
+        boxShadow: '0 40px 80px rgba(20,40,80,0.26), 0 0 0 2px rgba(0,0,0,0.6), inset 0 0 0 2px rgba(255,255,255,0.06)',
+      }}>
+        <div style={{ position: 'absolute', inset: 10, borderRadius: 42, overflow: 'hidden', background: '#fff' }}>
+          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 40 }}><IOSStatusBar dark /></div>
+          <div style={{ position: 'absolute', top: 11, left: '50%', transform: 'translateX(-50%)', width: 118, height: 34, borderRadius: 22, background: '#000', zIndex: 50 }} />
+          <div style={{ position: 'absolute', inset: 0, overflowY: 'auto', overflowX: 'hidden' }}>{children}</div>
+          <div style={{ position: 'absolute', bottom: 8, left: 0, right: 0, zIndex: 60, display: 'flex', justifyContent: 'center', pointerEvents: 'none' }}>
+            <div style={{ width: 134, height: 5, borderRadius: 100, background: 'rgba(255,255,255,0.5)' }} />
+          </div>
+        </div>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 16px', borderRadius: 100, background: '#fff', border: `1.5px solid ${accent}` }}>
+          <span style={{ width: 10, height: 10, borderRadius: 5, background: accent }} />
+          <span className="serif" style={{ fontSize: 15, fontWeight: 700, color: '#1e2c44' }}>{label}</span>
+        </div>
+        <div style={{ fontSize: 11.5, color: '#6c7c98' }}>{sub}</div>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const issue = window.DCT_DATA.getById('vol03');
+  return (
+    <div data-screen-label="Canvas · DCT 第三期 · 往期回顾（影院黑）" style={{
+      minHeight: '100vh', background: '#0a0d16', padding: '46px 36px 70px',
+      backgroundImage: 'radial-gradient(120% 55% at 50% 0%, #161f38 0%, #0c1022 50%, #0a0d16 100%)',
+    }}>
+      <div style={{ maxWidth: 760, margin: '0 auto 30px', textAlign: 'center' }}>
+        <div className="mono" style={{ fontSize: 12, color: '#d3a25e', letterSpacing: 4, marginBottom: 10 }}>DCT · ARCHIVE · VOL.03 · 影院黑</div>
+        <div className="serif" style={{ fontSize: 36, fontWeight: 900, color: '#eef2fb', letterSpacing: 1, lineHeight: 1.15 }}>
+          往期回顾 ·「医美热时代的冷思考」
+        </div>
+        <div style={{ fontSize: 13.5, color: '#9fb0cf', marginTop: 12, lineHeight: 1.8 }}>
+          选定「影院黑」方向的完整长图文回顾：近黑底 + 金光大引号 + 沉浸夜读。上下滚动查看全文。
+        </div>
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
+        <div data-screen-label="第三期·回顾（影院黑·完整页）">
+          <PhoneFrame label="影院黑 · 第三期回顾" sub="近黑底 + 金光 · 沉浸夜读" accent="#d3a25e" width={418} height={880}>
+            <Vol03DetailCinema go={() => {}} issue={issue} />
+          </PhoneFrame>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

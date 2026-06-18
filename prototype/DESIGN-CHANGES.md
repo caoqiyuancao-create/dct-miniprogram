@@ -67,6 +67,9 @@
 | `src/screen-review.jsx` · `ScreenReview`       | `miniprogram/pages/review/review.wxml` + `review.wxss`       | 往期回顾列表 **新** |
 | `src/screen-review.jsx` · `ScreenReviewDetail` | `miniprogram/pages/review-detail/review-detail.wxml` + `.wxss` | 单期回顾详情 **新** |
 | `src/screen-landing.jsx` | `miniprogram/pages/landing/landing.wxml` + `landing.wxss` | 本期着陆 |
+| `src/screen-landing-vol04.jsx` · `ScreenLandingV04` | `miniprogram/pages/landing/`（vol04 分支，`theme="green"`） | **第四期着陆（绿·暑期特辑）** 新 |
+| `src/screen-signup-vol04.jsx` · `ScreenSignupV04` | `miniprogram/pages/form/`（vol04 分支） | **第四期报名表单** 新 |
+| `src/screen-review-vol03-cinema.jsx` · `Vol03DetailCinema` | `miniprogram/pages/review-detail/`（vol03） | **第三期回顾·影院黑** 新 |
 | `src/screen-detail.jsx`  | `miniprogram/pages/detail/detail.wxml` + `detail.wxss`    | 活动须知 & 吧规 |
 | `src/screen-form.jsx`    | `miniprogram/pages/form/form.wxml` + `form.wxss`          | 报名填表 |
 | `src/screen-success.jsx` | `miniprogram/pages/success/success.wxml` + `success.wxss` | 提交成功 |
@@ -90,6 +93,51 @@
 ## 📝 变更单
 
 <!-- 最新的变更单放在最上方 -->
+
+---
+
+### CHG-20260618-01 · 🎓 第四期「毕业」拍卖会（暑期特辑）· 全期交付
+
+**类型**：🤝 混合改动（新期次数据 + 新着陆/报名视觉 + 表单必填校验逻辑）
+**期次**：`vol04`（`data/issues.js` 顶部 `current` 已指向 `vol04`）
+**视觉基调**：本期不走 DCT 墨蓝，而是**绿 + 牛皮纸暑期特辑**（`V04_THEMES.green`）。只有本期这么用；下期默认该回到墨蓝。
+
+**三屏流程**：入口页（home，已指向本期）→ 着陆页（landing·绿特辑）→ 报名页（form·表单）。
+
+#### 一·数据（`miniprogram/data/issues.js` 的 vol04 项）
+照搬原型 `data/issues.js` 里 `id:'vol04'` 的完整对象。关键字段：
+- `date:'2026.06.27'` / `dateText:'2026 年 6 月 27 日（周六）'` / `timeDetail:'19:00 开始 · 21:30 结束'`
+- `location` 棕南正街「陌生的朋友」咖啡厅 · `price:'88 元 / 位'`
+- `auctioneer`：曹叔 / 本场拍卖官 / 心理治疗师·DCT 主创（**用化名「皮里士多德」只限主讲人，拍卖官用「曹叔」**）
+- `parable`（刻舟求剑典故）· `steps`（讲述/竞拍/落槌/成交证明）
+- `rules`：物品竞拍（举牌 +5 元）/ 故事竞拍（共鸣投票）+ 票高者得礼品
+- `schedule`：18:30–21:30 时间表（含一元盲拍热场）+ 角色分工（曹叔拍卖官 / 包包登记成交证明并控场 / Gia 拍照）
+- `cert.img` · `poster` · 菜单改用**官方手绘菜单图**（不再逐条列）
+
+#### 二·资源（上传云存储 / 放 assets）
+- `assets/poster-vol04.png` — 本期主海报（绿·法槌版）
+- `assets/cert-vol04.png` — **成交证明群里最新版**（绿色双页·左拍立得框 + 右证明栏）
+- `assets/menu-vol04.jpg` — 官方 DCT Menu for salon#4（柠檬/红茶轻乳酪蛋糕 + 4 款自选饮品）
+
+#### 三·报名表单校验（⚠️ 功能点 · 实现端要加）
+参与方式三选一（`mode`）决定必填项：
+- `item`（带物来拍）→ **拍品名称 + 物品简介 均必填**
+- `story`（只讲故事）→ **故事介绍 必填**（主角选填）
+- `watch`（只来围观）→ **一句话自我介绍 必填**
+- `item/story` 额外有**「希望匠名：交给主理人代讲」勾选**（`anon`）
+- 支持**结伴报名**：每位同行朋友独立登记称呼+联系方式+自己的 mode/物品（最多 6 人）
+- 提交后文案：**「我们会在活动开始前 2 天统一回复报名情况」**（不再写「24 小时内回复」）
+- 「现在可空着 / 报名后登录网页补充或修改」仍需后端支持（报名记录可编辑）
+
+#### 四·【重要·全局】「报名本期」入口约定
+所有页面（尤其**往期回顾**底部）的报名入口文案一律写**通用**的「报名本期 / 报名 DCT 本期沙龙」，跳转走 `getCurrent()` 动态指向当前期。
+**⚠️ 每开新一期都要确认：「往期回顾 → 报名本期」指向新的本期报名页（随 `current` 走，不要残留上一期链接）。**
+
+#### 五·第三期回顾·影院黑（顺带）
+`Vol03DetailCinema`：近黑底 + 金光大引号金句 + 整图主讲 + 暑夜诗卡。vol03 回顾详情走这个版本。
+
+**给 Claude Code 的粘贴说明：**
+> 按 prototype/DESIGN-CHANGES.md 的 CHG-20260618-01 上第四期「毕业」拍卖会：(1) `issues.js` 新增 vol04 并把 `current` 指过去；(2) landing/form 的 vol04 分支按绿·暑期特辑视觉（参原型 screen-landing-vol04 / screen-signup-vol04）；(3) 表单按 mode 的必填校验 + 匠名勾选 + 结伴报名是功能点，需后端配合；(4) 三张资源图上云存储；(5) 报名入口文案用通用「报名本期」走 getCurrent()。提交提示改「活动开始前 2 天统一回复」。
 
 ---
 

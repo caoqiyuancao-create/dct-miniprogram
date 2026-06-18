@@ -316,6 +316,16 @@ function ScreenLandingV04({ theme = 'green' }) {
               不一定要真的拍卖。可以只是来聊聊天，听听别人的故事，<span style={{ color: t.heroInk, fontWeight: 600 }}>围观一场别人的精神断舍离</span>。
             </div>
             <div style={{
+              marginTop: 14, display: 'flex', alignItems: 'flex-start', gap: 9,
+              padding: '11px 14px', borderRadius: 12,
+              background: 'rgba(255,255,255,0.12)', border: '0.5px solid rgba(255,255,255,0.22)',
+            }}>
+              <div style={{ paddingTop: 2 }}><V04Bullet size={10} color={t.accentHi} /></div>
+              <div style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.92)', lineHeight: 1.8, textWrap: 'pretty' }}>
+                想<span style={{ color: t.accentHi, fontWeight: 700 }}>匿名</span>也行——可以把故事交给主理人，<span style={{ color: t.heroInk, fontWeight: 600 }}>代你讲出来</span>。
+              </div>
+            </div>
+            <div style={{
               marginTop: 16, padding: '13px 15px', borderRadius: 12,
               background: 'rgba(255,255,255,0.1)', border: '0.5px solid rgba(255,255,255,0.2)',
             }}>
@@ -355,7 +365,67 @@ function ScreenLandingV04({ theme = 'green' }) {
         </div>
       </div>
 
-      {/* ───────── 拍卖官曹叔 ───────── */}
+      {/* ───────── 拍卖规则 ───────── */}
+      {cur.rules && (
+        <div style={{ padding: '30px 22px 0' }}>
+          <V04SecHead t={t} kicker={cur.rules.kicker} title={cur.rules.title} mb={12} />
+          <div style={{ fontSize: 13, color: t.textSoft, lineHeight: 1.8, marginBottom: 14, textWrap: 'pretty' }}>{cur.rules.intro}</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {cur.rules.items.map((it, i) => (
+              <div key={i} style={{
+                background: t.card, borderRadius: 14, padding: '14px 16px',
+                border: `0.5px solid ${t.divider}`,
+                boxShadow: t.paper ? '0 4px 12px rgba(120,95,40,0.06)' : '0 4px 14px rgba(20,50,100,0.05)',
+              }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 7 }}>
+                  <span className="serif" style={{
+                    width: 26, height: 26, borderRadius: 13, flexShrink: 0,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    background: t.tagBg, color: t.tagInk, fontSize: 13, fontWeight: 800, border: `0.5px solid ${t.tagBorder}`,
+                  }}>{i + 1}</span>
+                  <div className="serif" style={{ fontSize: 15.5, fontWeight: 800, color: t.ink, flex: 1 }}>{it.k}</div>
+                  <span className="mono" style={{ fontSize: 10, letterSpacing: 1, color: t.tagInk, background: t.tagBg, padding: '3px 9px', borderRadius: 10 }}>{it.tag}</span>
+                </div>
+                <div style={{ fontSize: 12.5, color: t.textSoft, lineHeight: 1.8, textWrap: 'pretty' }}>{it.d}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{
+            marginTop: 12, display: 'flex', alignItems: 'flex-start', gap: 9,
+            padding: '12px 14px', borderRadius: 12,
+            background: t.paper ? 'rgba(237,194,51,0.14)' : 'rgba(201,162,74,0.1)',
+            borderLeft: `2.5px solid ${t.accentHi}`,
+          }}>
+            <div style={{ paddingTop: 3 }}><V04Bullet size={10} color={t.accent} /></div>
+            <div className="serif" style={{ fontSize: 13.5, color: t.ink, fontWeight: 700, lineHeight: 1.7, textWrap: 'pretty' }}>{cur.rules.prize}</div>
+          </div>
+        </div>
+      )}
+
+      {/* ───────── 当晚时间表 ───────── */}
+      {cur.schedule && (
+        <div style={{ padding: '28px 22px 0' }}>
+          <V04SecHead t={t} kicker={cur.schedule.kicker} title="一晚的节奏" mb={12} />
+          <div style={{
+            background: t.card, borderRadius: 16, padding: '6px 16px',
+            border: `0.5px solid ${t.divider}`,
+          }}>
+            {cur.schedule.rows.map((r, i) => (
+              <div key={i} style={{
+                display: 'flex', alignItems: 'flex-start', gap: 14, padding: '11px 0',
+                borderBottom: i < cur.schedule.rows.length - 1 ? `0.5px solid ${t.divider}` : 'none',
+              }}>
+                <div className="mono" style={{ fontSize: 12, color: t.primary, fontWeight: 700, letterSpacing: 0.5, width: 44, flexShrink: 0, paddingTop: 1 }}>{r.t}</div>
+                <div style={{ fontSize: 13, color: t.text, lineHeight: 1.5, flex: 1, textWrap: 'pretty' }}>{r.d}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{ fontSize: 11.5, color: t.mutedSoft, marginTop: 10, lineHeight: 1.7, textWrap: 'pretty', fontStyle: 'italic' }}>
+            {cur.schedule.roles}
+          </div>
+        </div>
+      )}
+
       <div style={{ padding: '26px 22px 0' }}>
         <div style={{
           background: t.card, borderRadius: 18, padding: '18px 18px 20px',
@@ -414,13 +484,8 @@ function ScreenLandingV04({ theme = 'green' }) {
             <img src={cur.cert.img} alt="成交证明" style={{ width: '100%', display: 'block' }} />
           </div>
           <div style={{ padding: '15px 16px 16px', background: t.card }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-              {cur.cert.lines.map((l, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                  <V04Bullet size={8} color={t.accent} />
-                  <div className="serif" style={{ fontSize: 14, color: t.ink, fontWeight: 600, letterSpacing: 0.5 }}>{l}</div>
-                </div>
-              ))}
+            <div style={{ fontSize: 12.5, color: t.textSoft, lineHeight: 1.8, textWrap: 'pretty' }}>
+              落槌之后，现场填好<span style={{ color: t.ink, fontWeight: 600 }}>物品 / 故事、原主人、新主人、成交价、它所告别的是</span>——一式两页，左边还能贴一张拍立得合照。
             </div>
             {cur.cert.keepInTouch && (
               <div style={{ marginTop: 14, paddingTop: 13, borderTop: `0.5px dashed ${t.divider}`, fontSize: 12.5, color: t.mutedSoft, lineHeight: 1.75, textWrap: 'pretty' }}>
@@ -443,36 +508,19 @@ function ScreenLandingV04({ theme = 'green' }) {
         </div>
       </div>
 
-      {/* ───────── 联名菜单 ───────── */}
+      {/* ───────── 联名菜单 · 官方手绘菜单图 ───────── */}
       <div style={{ padding: '26px 22px 0' }}>
         <div className="mono" style={{ fontSize: 11, color: t.muted, letterSpacing: 3, marginBottom: 10 }}>DCT MENU · FOR SALON #4</div>
         <div style={{
+          borderRadius: 16, overflow: 'hidden', padding: 7,
           background: `linear-gradient(135deg, ${t.warmFrom} 0%, ${t.warmTo} 100%)`,
-          borderRadius: 16, padding: '16px 18px', border: `0.5px solid ${t.warmLine}`,
+          border: `0.5px solid ${t.warmLine}`,
+          boxShadow: t.paper ? '0 10px 26px rgba(120,95,40,0.1)' : '0 10px 26px rgba(20,50,100,0.07)',
         }}>
-          <div className="serif" style={{ fontSize: 17, fontWeight: 700, color: t.warmInk, lineHeight: 1.35 }}>陌生的朋友 · 联名菜单</div>
-          <div style={{ fontSize: 12, color: t.warmText, marginTop: 4, fontStyle: 'italic' }}>Curated for salon #4, by Strangers</div>
-          <div style={{
-            marginTop: 12, display: 'inline-flex', alignItems: 'center', gap: 6,
-            padding: '6px 12px', borderRadius: 100,
-            background: 'rgba(107,76,30,0.08)', border: `0.5px solid rgba(107,76,30,0.18)`,
-            fontSize: 11.5, color: t.warmInk,
-          }}>
-            <V04Bullet size={9} color={t.warmInk} /> 本期不含正餐 · 建议先吃晚饭再来
-          </div>
-          <div style={{ height: 0.5, background: t.warmLine, margin: '14px 0 12px' }} />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
-            {cur.menu.map(m => (
-              <div key={m.name} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <V04Bullet size={9} color={t.warmText} />
-                <div className="serif" style={{ fontSize: 14, color: '#5a3f14', fontWeight: 600, flex: 1 }}>{m.name}</div>
-                <div className="mono" style={{ fontSize: 10.5, color: t.warmText, letterSpacing: 1 }}>{m.tag}</div>
-              </div>
-            ))}
-          </div>
-          {cur.menuFootnote && (
-            <div style={{ fontSize: 11.5, color: t.warmText, marginTop: 12, lineHeight: 1.55, fontStyle: 'italic' }}>{cur.menuFootnote}</div>
-          )}
+          <img src="assets/menu-vol04.jpg" alt="DCT Menu · for salon #4" style={{ width: '100%', display: 'block', borderRadius: 10 }} />
+        </div>
+        <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 6, fontSize: 11.5, color: t.muted, lineHeight: 1.55, fontStyle: 'italic' }}>
+          <V04Bullet size={9} color={t.warmText} /> 本期不含正餐 · 建议先吃晚饭再来；更多饮品可在大众点评搜「陌生的朋友」
         </div>
       </div>
 
@@ -532,7 +580,7 @@ function ScreenLandingV04({ theme = 'green' }) {
             boxShadow: t.paper ? '0 12px 30px rgba(58,91,32,0.2)' : '0 12px 30px rgba(15,40,85,0.18)',
           }}>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div className="mono" style={{ fontSize: 11, color: t.muted, letterSpacing: 1, lineHeight: 1.2 }}>VOL.04 · 06.21</div>
+              <div className="mono" style={{ fontSize: 11, color: t.muted, letterSpacing: 1, lineHeight: 1.2 }}>VOL.04 · {cur.date.slice(5)}</div>
               <div className="serif" style={{ fontSize: 15, color: t.ink, fontWeight: 700, lineHeight: 1.2, marginTop: 2 }}>
                 {cur.price.replace(' ', '')}<span style={{ fontSize: 11, fontWeight: 400, color: t.muted, marginLeft: 6 }}>含甜品+饮品</span>
               </div>
@@ -621,9 +669,37 @@ function V04HeroGreen({ t, cur }) {
           </div>
         </div>
 
-        {/* 毕业纪念章 · logo（代替扎心文字） */}
-        <div style={{ marginTop: 22 }}>
-          <V04Stamp ring="#4f7d33" ink="#3a5b20" size={96} rot={-7} />
+        {/* 毕业纪念章 + 落槌图形 + 点睛句（填满整行） */}
+        <div style={{ marginTop: 22, display: 'flex', alignItems: 'center', gap: 16 }}>
+          <V04Stamp ring="#4f7d33" ink="#3a5b20" size={92} rot={-7} />
+          <div style={{ flex: 1, minWidth: 0, position: 'relative' }}>
+            {/* 落槌 · 木槌图形 */}
+            <svg width="120" height="74" viewBox="0 0 120 74" style={{ position: 'absolute', right: -6, top: -14, opacity: 0.92 }} aria-hidden="true">
+              {/* 冲击线 */}
+              <g stroke="#4f7d33" strokeWidth="3.4" strokeLinecap="round" opacity="0.85">
+                <line x1="34" y1="20" x2="27" y2="11" />
+                <line x1="44" y1="16" x2="42" y2="5" />
+                <line x1="24" y1="28" x2="13" y2="24" />
+              </g>
+              {/* 槌柄 */}
+              <rect x="58" y="6" width="58" height="11" rx="5.5" transform="rotate(34 58 6)" fill="#7a4a24" />
+              {/* 槌头 */}
+              <rect x="40" y="22" width="34" height="22" rx="5" transform="rotate(34 40 22)" fill="#9a6230" />
+              <rect x="46" y="20" width="9" height="26" rx="3" transform="rotate(34 46 20)" fill="#c79e1c" />
+              <rect x="66" y="32" width="9" height="26" rx="3" transform="rotate(34 66 32)" fill="#c79e1c" />
+              {/* 音砧底座 */}
+              <ellipse cx="40" cy="64" rx="30" ry="7" fill="#6b3f1e" />
+              <rect x="22" y="54" width="36" height="11" rx="4" fill="#7a4a24" />
+            </svg>
+            {/* 点睛句 · 胶带高亮 */}
+            <div style={{
+              position: 'absolute', right: 0, bottom: -8, transform: 'rotate(-2deg)',
+              background: '#edc233', color: '#3d2a08', padding: '6px 12px', borderRadius: 4,
+              fontSize: 13, fontWeight: 700, letterSpacing: 0.5,
+              fontFamily: '"Noto Serif SC", serif',
+              boxShadow: '0 4px 10px rgba(199,158,28,0.3)',
+            }}>新的旅程就要开始了</div>
+          </div>
         </div>
       </div>
 

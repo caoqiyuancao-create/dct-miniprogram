@@ -20,7 +20,7 @@ const BRAND = {
     '用科学的态度，聊天马行空的奇思妙想'
   ],
   announcements: [
-    { type: 'signup', text: '第四期 · 暑期特辑「毕业」拍卖会 · 报名开放中', date: '至 2026.06.20' },
+    { type: 'signup', text: '第四期 · 暑期特辑「毕业」拍卖会 · 报名开放中', date: '至 2026.06.26' },
     { type: 'info',   text: '本期在武侯区棕南正街「陌生的朋友」咖啡厅', date: '' }
   ]
 };
@@ -321,7 +321,7 @@ const V04 = {
 };
 
 const V04_DATA = {
-  date: '2026.06.21', dateText: '2026 年 6 月 21 日（周日）', timeDetail: '19:00 开始 · 21:30 结束',
+  date: '2026.06.27', dateText: '2026 年 6 月 27 日（周六）', timeDetail: '19:00 开始 · 21:30 结束',
   location: '武侯区棕南正街「陌生的朋友」咖啡厅', locationNote: '与「陌生的朋友」共办的公共场',
   price: '88 元 / 位', priceNote: '含一份甜品 + 一杯饮品 · 可打包带走',
   poster: 'assets/poster-vol04.png',
@@ -347,10 +347,35 @@ const V04_DATA = {
   },
   steps: [
     { n: '01', k: '讲述',     d: '上台，讲讲它和你之间那段故事' },
-    { n: '02', k: '拍卖',     d: '愿意接手的人出价，把它接走' },
+    { n: '02', k: '竞拍',     d: '举牌出价，或为故事投票' },
     { n: '03', k: '落槌',     d: '一锤定音，正式告别' },
     { n: '04', k: '成交证明', d: '签下名字，准许这一阶段毕业' }
-  ]
+  ],
+  // 拍卖规则（物品竞拍 / 故事竞拍）
+  rules: {
+    kicker: 'THE RULES · 拍卖规则',
+    title: '两种竞拍，两种告别',
+    intro: '本场拍卖分为「物品竞拍」和「故事竞拍」两部分。',
+    items: [
+      { k: '物品竞拍', tag: '举牌 +5 元', d: '主讲人展示一件拍品、讲述背后的故事，自定起拍价；由观众举牌竞拍，每举一次牌 +5 元，价高者接走。' },
+      { k: '故事竞拍', tag: '共鸣投票', d: '主讲人讲一段想「告别」的故事，由观众投票——只要你被触动、愿意接住这段故事或情绪，就可以投。场上三分钟互动，互动次数也计入票数。' }
+    ],
+    prize: '最终票数最高的讲者，获得 DCT 精美礼品一份。'
+  },
+  // 当晚时间表（简写版）
+  schedule: {
+    kicker: 'RUN OF SHOW · 当晚时间表',
+    roles: '曹叔任拍卖官、每个故事的「收束」者 · 包包登记成交证明并控场 · Gia 现场拍照',
+    rows: [
+      { t: '18:30', d: '入场 · 留言墙开始滚动' },
+      { t: '19:00', d: '主持开场：DCT 介绍 · 阐明拍卖规则' },
+      { t: '19:20', d: '「一元盲拍」热场（拍品：DCT 入场券一张）' },
+      { t: '19:30', d: '上半场 · 物品竞拍' },
+      { t: '20:25', d: '下半场 · 故事竞拍' },
+      { t: '21:10', d: '观众投票 · 胜出者获精美礼品' },
+      { t: '21:30', d: '散场 · 各自上路' }
+    ]
+  }
 };
 
 // 参与方式（报名表 · 分段选择器）
@@ -361,8 +386,8 @@ const V04_MODES = [
 ];
 
 const MENU = [
-  { name: '黑松露巴斯克蛋糕', tag: '甜品' },
-  { name: '抹茶巴斯克蛋糕',   tag: '甜品' },
+  { name: '柠檬轻乳酪蛋糕', tag: '甜品' },
+  { name: '红茶轻乳酪蛋糕',   tag: '甜品' },
   { name: '椰柠冰茶',          tag: '饮品 · 自选' },
   { name: '黑芝麻脆脆拿铁',    tag: '饮品 · 自选' },
   { name: '粉雾岛屿饮品',      tag: '饮品 · 自选' },
@@ -393,9 +418,9 @@ const CHIPS = ['带一件装着故事的旧物', '只带故事 / 只来围观也
 
 const STEPS = [
   { state: 'done',   label: '报名已提交',                  sub: '刚刚' },
-  { state: 'active', label: 'DCT 主创在确认名额',          sub: '通常 24 小时内回复' },
+  { state: 'active', label: 'DCT 主创在确认名额',          sub: '活动开始前 2 天统一回复' },
   { state: '',       label: '微信通知结果',                sub: '通过后将发送具体地址与当晚提示' },
-  { state: '',       label: '2026 年 6 月 21 日 · 周日见',  sub: '19:00 开始 ·「毕业」拍卖会', last: true }
+  { state: '',       label: '2026 年 6 月 27 日 · 周六见',  sub: '19:00 开始 ·「毕业」拍卖会', last: true }
 ];
 
 const RAYS = [
@@ -968,7 +993,7 @@ function renderCandleTrack(issue) {
           <div class="ct-cta__left">
             <div class="mono ct-cta__kicker">报名本期 · VOL.04</div>
             <div class="serif ct-cta__title">「毕业」拍卖会 · 暑期特辑</div>
-            <div class="serif ct-cta__meta">2026.06.21 · 陌生的朋友 · 88 元 / 位</div>
+            <div class="serif ct-cta__meta">2026.06.27 · 陌生的朋友 · 88 元 / 位</div>
           </div>
           <div class="ct-cta__arrow">→</div>
         </a>
@@ -1430,7 +1455,23 @@ function v04HeroGreen() {
         <div style="padding-top:5px;">${v04Bullet(11, '#4f7d33')}</div>
         <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:17px;color:#2c451c;font-weight:600;line-height:1.62;">人各奔前路，<br/>物各有归途。</div>
       </div>
-      <div style="margin-top:22px;">${v04Stamp()}</div>
+      <div style="margin-top:22px;display:flex;align-items:center;gap:16px;">
+        ${v04Stamp()}
+        <div style="flex:1;min-width:0;position:relative;height:80px;">
+          <svg width="120" height="74" viewBox="0 0 120 74" style="position:absolute;right:-6px;top:0;opacity:0.92;" aria-hidden="true">
+            <g stroke="#4f7d33" stroke-width="3.4" stroke-linecap="round" opacity="0.85">
+              <line x1="34" y1="20" x2="27" y2="11" /><line x1="44" y1="16" x2="42" y2="5" /><line x1="24" y1="28" x2="13" y2="24" />
+            </g>
+            <rect x="58" y="6" width="58" height="11" rx="5.5" transform="rotate(34 58 6)" fill="#7a4a24" />
+            <rect x="40" y="22" width="34" height="22" rx="5" transform="rotate(34 40 22)" fill="#9a6230" />
+            <rect x="46" y="20" width="9" height="26" rx="3" transform="rotate(34 46 20)" fill="#c79e1c" />
+            <rect x="66" y="32" width="9" height="26" rx="3" transform="rotate(34 66 32)" fill="#c79e1c" />
+            <ellipse cx="40" cy="64" rx="30" ry="7" fill="#6b3f1e" />
+            <rect x="22" y="54" width="36" height="11" rx="4" fill="#7a4a24" />
+          </svg>
+          <div style="position:absolute;right:0;bottom:0;transform:rotate(-2deg);background:#edc233;color:#3d2a08;padding:6px 12px;border-radius:4px;font-size:13px;font-weight:700;letter-spacing:0.5px;font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;box-shadow:0 4px 10px rgba(199,158,28,0.3);">新的旅程就要开始了</div>
+        </div>
+      </div>
     </div>
     <div style="position:absolute;bottom:0;left:0;right:0;height:22px;background:${V04.bg};clip-path:polygon(0 100%, 100% 100%, 100% 38%, 88% 52%, 74% 36%, 60% 54%, 46% 38%, 32% 56%, 18% 40%, 6% 54%, 0 40%);"></div>
   </div>`;
@@ -1492,10 +1533,14 @@ function renderV04Landing() {
         ${v04Spark('78%', 44, 9, t.accentHi, 0.6, 20)}
         <div style="position:relative;">
           <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10px;letter-spacing:3px;color:${t.accentHi};margin-bottom:9px;">OR · JUST A STORY</div>
-          <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:22px;font-weight:800;color:${t.heroInk};line-height:1.35;letter-spacing:0.6px;">也可以，<br/>只带一个故事来。</div>
-          <div style="margin-top:14px;font-size:13px;color:${t.heroSub};line-height:1.95;">不一定要真的拍卖。可以只是来聊聊天，听听别人的故事，<span style="color:${t.heroInk};font-weight:600;">围观一场别人的精神断舍离</span>。</div>
+          <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:22px;font-weight:800;color:${t.heroInk};line-height:1.35;letter-spacing:0.6px;">不想上台？<br/>也有别的方式。</div>
+          <div style="margin-top:14px;font-size:13px;color:${t.heroSub};line-height:1.95;">如果希望匿名，可以把故事交给主理人代为讲述；当然也可以什么都不拍卖，<span style="color:${t.heroInk};font-weight:600;">只来围观、听故事</span>。</div>
           <div style="margin-top:16px;padding:13px 15px;border-radius:12px;background:rgba(255,255,255,0.1);border:0.5px solid rgba(255,255,255,0.2);">
             <div style="font-size:12.5px;color:rgba(255,255,255,0.92);line-height:1.85;">想拍什么、想讲什么，<span style="color:${t.accentHi};font-weight:600;">报名时再说也不迟</span>——空着来，也完全可以。</div>
+          </div>
+          <div style="margin-top:14px;display:flex;align-items:flex-start;gap:9px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,0.12);border:0.5px solid rgba(255,255,255,0.22);">
+            <div style="padding-top:2px;">${v04Bullet(10, t.accentHi)}</div>
+            <div style="font-size:12.5px;color:rgba(255,255,255,0.92);line-height:1.8;">想<span style="color:${t.accentHi};font-weight:700;">匿名</span>也行——可以把故事交给主理人，<span style="color:${t.heroInk};font-weight:600;">代你讲出来</span>。</div>
           </div>
           <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;margin-top:16px;font-size:13.5px;color:${t.heroInk};font-weight:600;line-height:1.6;opacity:0.95;">本场拍卖不保证回血，<br/>但也许能帮你完成一次精神断舍离。</div>
         </div>
@@ -1510,6 +1555,36 @@ function renderV04Landing() {
           <div style="flex:1;min-width:0;"><div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:15px;font-weight:700;color:${t.ink};">${s.k}</div><div style="font-size:11.5px;color:${t.mutedSoft};margin-top:2px;line-height:1.55;">${s.d}</div></div>
         </div>`).join('')}
       </div>
+    </div>
+
+    <div style="padding:30px 22px 0;">
+      ${v04SecHead(cur.rules.kicker, cur.rules.title)}
+      <div style="font-size:13px;color:${t.textSoft};line-height:1.8;margin-bottom:14px;">${cur.rules.intro}</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        ${cur.rules.items.map((it, i) => `<div style="background:${t.card};border-radius:14px;padding:14px 16px;border:0.5px solid ${t.divider};box-shadow:0 4px 12px rgba(120,95,40,0.06);">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:7px;">
+            <span style="width:26px;height:26px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:${t.tagBg};color:${t.tagInk};font-size:13px;font-weight:800;border:0.5px solid ${t.tagBorder};font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;">${i + 1}</span>
+            <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:15.5px;font-weight:800;color:${t.ink};flex:1;">${it.k}</div>
+            <span style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10px;letter-spacing:1px;color:${t.tagInk};background:${t.tagBg};padding:3px 9px;border-radius:10px;">${it.tag}</span>
+          </div>
+          <div style="font-size:12.5px;color:${t.textSoft};line-height:1.8;">${it.d}</div>
+        </div>`).join('')}
+      </div>
+      <div style="margin-top:12px;display:flex;align-items:flex-start;gap:9px;padding:12px 14px;border-radius:12px;background:rgba(237,194,51,0.14);border-left:2.5px solid ${t.accentHi};">
+        <div style="padding-top:3px;">${v04Bullet(10, t.accent)}</div>
+        <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:13.5px;color:${t.ink};font-weight:700;line-height:1.7;">${cur.rules.prize}</div>
+      </div>
+    </div>
+
+    <div style="padding:28px 22px 0;">
+      ${v04SecHead(cur.schedule.kicker, '一晚的节奏')}
+      <div style="background:${t.card};border-radius:16px;padding:6px 16px;border:0.5px solid ${t.divider};">
+        ${cur.schedule.rows.map((r, i) => `<div style="display:flex;align-items:flex-start;gap:14px;padding:11px 0;${i < cur.schedule.rows.length - 1 ? `border-bottom:0.5px solid ${t.divider};` : ''}">
+          <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:12px;color:${t.primary};font-weight:700;letter-spacing:0.5px;width:44px;flex-shrink:0;padding-top:1px;">${r.t}</div>
+          <div style="font-size:13px;color:${t.text};line-height:1.5;flex:1;">${r.d}</div>
+        </div>`).join('')}
+      </div>
+      <div style="font-size:11.5px;color:${t.mutedSoft};margin-top:10px;line-height:1.7;font-style:italic;">${cur.schedule.roles}</div>
     </div>
 
     <div style="padding:26px 22px 0;">
@@ -1535,9 +1610,7 @@ function renderV04Landing() {
       <div style="border-radius:18px;overflow:hidden;border:0.5px solid ${t.divider};background:${t.card};box-shadow:0 10px 26px rgba(120,95,40,0.1);">
         <div style="position:relative;background:#efe7d0;"><img src="${cur.cert.img}" alt="成交证明" style="width:100%;display:block;" /></div>
         <div style="padding:15px 16px 16px;background:${t.card};">
-          <div style="display:flex;flex-direction:column;gap:7px;">
-            ${cur.cert.lines.map(l => `<div style="display:flex;align-items:center;gap:9px;">${v04Bullet(8, t.accent)}<div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:14px;color:${t.ink};font-weight:600;letter-spacing:0.5px;">${l}</div></div>`).join('')}
-          </div>
+          <div style="font-size:12.5px;color:${t.textSoft};line-height:1.8;">落槌之后，现场填好<span style="color:${t.ink};font-weight:600;">物品 / 故事、原主人、新主人、成交价、它所告别的是</span>——一式两页，左边还能贴一张拍立得合照。</div>
           <div style="margin-top:14px;padding-top:13px;border-top:0.5px dashed ${t.divider};font-size:12.5px;color:${t.mutedSoft};line-height:1.75;">${cur.cert.keepInTouch}</div>
         </div>
       </div>
@@ -1556,16 +1629,10 @@ function renderV04Landing() {
 
     <div style="padding:26px 22px 0;">
       <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:11px;color:${t.muted};letter-spacing:3px;margin-bottom:10px;">DCT MENU · FOR SALON #4</div>
-      <div style="background:linear-gradient(135deg, ${t.warmFrom} 0%, ${t.warmTo} 100%);border-radius:16px;padding:16px 18px;border:0.5px solid ${t.warmLine};">
-        <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:17px;font-weight:700;color:${t.warmInk};line-height:1.35;">陌生的朋友 · 联名菜单</div>
-        <div style="font-size:12px;color:${t.warmText};margin-top:4px;font-style:italic;">Curated for salon #4, by Strangers</div>
-        <div style="margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:100px;background:rgba(107,76,30,0.08);border:0.5px solid rgba(107,76,30,0.18);font-size:11.5px;color:${t.warmInk};">${v04Bullet(9, t.warmInk)} 本期不含正餐 · 建议先吃晚饭再来</div>
-        <div style="height:0.5px;background:${t.warmLine};margin:14px 0 12px;"></div>
-        <div style="display:flex;flex-direction:column;gap:9px;">
-          ${MENU.map(m => `<div style="display:flex;align-items:center;gap:10px;">${v04Bullet(9, t.warmText)}<div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:14px;color:#5a3f14;font-weight:600;flex:1;">${m.name}</div><div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10.5px;color:${t.warmText};letter-spacing:1px;">${m.tag}</div></div>`).join('')}
-        </div>
-        <div style="font-size:11.5px;color:${t.warmText};margin-top:12px;line-height:1.55;font-style:italic;">${MENU_FOOTNOTE}</div>
+      <div style="border-radius:16px;overflow:hidden;padding:7px;background:linear-gradient(135deg, ${t.warmFrom} 0%, ${t.warmTo} 100%);border:0.5px solid ${t.warmLine};box-shadow:0 10px 26px rgba(120,95,40,0.1);">
+        <img src="assets/menu-vol04.jpg" alt="DCT Menu · for salon #4" style="width:100%;display:block;border-radius:10px;" />
       </div>
+      <div style="margin-top:10px;display:flex;align-items:center;gap:6px;font-size:11.5px;color:${t.muted};line-height:1.55;font-style:italic;">${v04Bullet(9, t.warmText)} 本期不含正餐 · 建议先吃晚饭再来；更多饮品可在大众点评搜「陌生的朋友」</div>
     </div>
 
     <div style="padding:28px 22px 0;">
@@ -1593,7 +1660,7 @@ function renderV04Landing() {
 
     <div id="v04-sticky" style="position:sticky;bottom:0;margin-top:-80px;z-index:80;opacity:0;transform:translateY(20px);transition:all .28s cubic-bezier(.22,1,.36,1);pointer-events:none;padding:10px 16px calc(18px + env(safe-area-inset-bottom));">
       <div style="max-width:480px;margin:0 auto;background:rgba(255,253,244,0.92);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:0.5px solid ${t.divider};border-radius:30px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(58,91,32,0.2);">
-        <div style="flex:1;min-width:0;"><div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:11px;color:${t.muted};letter-spacing:1px;line-height:1.2;">VOL.04 · 06.21</div><div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:15px;color:${t.ink};font-weight:700;line-height:1.2;margin-top:2px;">¥88<span style="font-size:11px;font-weight:400;color:${t.muted};margin-left:6px;">含甜品+饮品</span></div></div>
+        <div style="flex:1;min-width:0;"><div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:11px;color:${t.muted};letter-spacing:1px;line-height:1.2;">VOL.04 · ${cur.date.slice(5)}</div><div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:15px;color:${t.ink};font-weight:700;line-height:1.2;margin-top:2px;">¥88<span style="font-size:11px;font-weight:400;color:${t.muted};margin-left:6px;">含甜品+饮品</span></div></div>
         <a href="#/form" style="text-decoration:none;height:44px;padding:0 22px;border-radius:22px;background:linear-gradient(180deg, ${t.ctaFrom} 0%, ${t.ctaTo} 100%);color:#fff;font-size:14px;font-weight:700;letter-spacing:2px;font-family:'Noto Sans SC','PingFang SC',system-ui;box-shadow:0 4px 12px ${t.ctaShadow};display:flex;align-items:center;gap:6px;">${v04Bullet(10, t.accentHi)} 立即报名</a>
       </div>
     </div>
@@ -1628,18 +1695,19 @@ function v04UnwireLandingScroll() {
 }
 
 // ===== 第四期报名表 · 结伴报名（主报名人 + 同行的朋友） =====
-function v04Blank() { return { name: '', contact: '', mode: 'item', itemName: '', itemDesc: '' }; }
+function v04Blank() { return { name: '', contact: '', mode: 'item', itemName: '', itemDesc: '', selfIntro: '', anon: false }; }
 let v04Me = v04Blank();
 let v04Friends = [];
 
 function v04InputStyle(extra) {
   return `width:100%;height:44px;border-radius:12px;border:1px solid ${V04.divider};background:${V04.card};padding:0 14px;font-size:14px;color:${V04.ink};font-family:'Noto Sans SC','PingFang SC',system-ui;outline:none;box-sizing:border-box;${extra || ''}`;
 }
-function v04FieldHtml(label, optional, hint, control) {
+function v04FieldHtml(label, optional, hint, control, required) {
   return `<div style="margin-bottom:14px;">
     <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:7px;">
-      <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:13.5px;font-weight:700;color:${V04.ink};">${label}</div>
+      <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:13.5px;font-weight:700;color:${V04.ink};">${label}${required ? `<span style="color:#c0532f;margin-left:3px;">*</span>` : ''}</div>
       ${optional ? `<div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10px;letter-spacing:1px;color:${V04.mutedSoft};">选填</div>` : ''}
+      ${required ? `<div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10px;letter-spacing:1px;color:#c0532f;">必填</div>` : ''}
     </div>
     ${control}
     ${hint ? `<div style="font-size:11px;color:${V04.mutedSoft};margin-top:6px;line-height:1.6;">${hint}</div>` : ''}
@@ -1652,15 +1720,29 @@ function v04ModePicker(p, who) {
   }).join('') + `</div>`;
 }
 function v04ItemBlock(p, who) {
-  if (p.mode === 'watch') return '';
+  if (p.mode === 'watch') {
+    const introCtrl = `<textarea data-v04field="selfIntro" data-v04who="${who}" placeholder="最近刚结束一段关系，想来听听别人怎么告别。" style="${v04InputStyle('height:72px;padding:11px 14px;line-height:1.6;resize:none;')}">${escapeHtml(p.selfIntro || '')}</textarea>`;
+    return `<div style="margin-top:4px;">
+      ${v04FieldHtml('一句话自我介绍', false, '简单介绍一下自己，或说说为什么想来。一两句就好。', introCtrl, true)}
+    </div>`;
+  }
   const story = p.mode === 'story';
-  const nameLabel = story ? '故事的主角' : '物品名称';
+  const nameLabel = story ? '故事的主角' : '拍品名称';
   const namePh = story ? '一封信 / 一张票根 / 一个人……' : '考研笔记 / 旧吉他 / 前任送的杯子……';
   const nameCtrl = `<input data-v04field="itemName" data-v04who="${who}" value="${escapeHtml(p.itemName)}" placeholder="${namePh}" style="${v04InputStyle()}" />`;
-  const descCtrl = `<textarea data-v04field="itemDesc" data-v04who="${who}" placeholder="陪我熬过整个考研那年，现在它该去陪下一个人了。" style="${v04InputStyle('height:80px;padding:11px 14px;line-height:1.6;resize:none;')}">${escapeHtml(p.itemDesc)}</textarea>`;
+  const descLabel = story ? '故事介绍' : '物品简介';
+  const descHint = story ? '这是一段怎样的故事？你想告别的是什么？' : '它是什么？和你之间有过什么故事？三两句就好。';
+  const descPh = story ? '那段日子我一直没能好好告别，想在这里讲出来。' : '陪我熬过整个考研那年，现在它该去陪下一个人了。';
+  const descCtrl = `<textarea data-v04field="itemDesc" data-v04who="${who}" placeholder="${descPh}" style="${v04InputStyle('height:80px;padding:11px 14px;line-height:1.6;resize:none;')}">${escapeHtml(p.itemDesc)}</textarea>`;
+  const anonOn = !!p.anon;
+  const anonBtn = `<button type="button" data-v04anon="${who}" style="display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:10px 12px;border-radius:11px;cursor:pointer;margin-bottom:2px;background:${anonOn ? '#eef4e8' : V04.bg};border:1px solid ${anonOn ? V04.primary : V04.divider};font-family:'Noto Sans SC','PingFang SC',system-ui;">
+    <span style="width:18px;height:18px;border-radius:5px;flex-shrink:0;border:2px solid ${anonOn ? V04.primary : V04.mutedSoft};background:${anonOn ? V04.primary : 'transparent'};display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;line-height:1;pointer-events:none;">${anonOn ? '✓' : ''}</span>
+    <span style="font-size:12.5px;color:${V04.text};line-height:1.5;pointer-events:none;">希望<b style="color:${V04.ink};">匿名</b>：不上台，交给主理人代你讲出来</span>
+  </button>`;
   return `<div style="margin-top:4px;">
-    ${v04FieldHtml(nameLabel, true, '', nameCtrl)}
-    ${v04FieldHtml('简单介绍', true, '它是什么？和你之间有过什么故事？三两句就好。', descCtrl)}
+    ${v04FieldHtml(nameLabel, story, '', nameCtrl, !story)}
+    ${v04FieldHtml(descLabel, false, descHint, descCtrl, true)}
+    ${anonBtn}
   </div>`;
 }
 
@@ -1725,7 +1807,7 @@ function renderV04Form() {
       <button type="button" id="v04-add" ${v04Friends.length >= 5 ? 'disabled' : ''} style="margin-top:12px;width:100%;height:48px;border-radius:14px;cursor:${v04Friends.length >= 5 ? 'default' : 'pointer'};border:1.5px dashed ${v04Friends.length >= 5 ? t.divider : t.primary};background:transparent;color:${v04Friends.length >= 5 ? t.mutedSoft : t.primary};font-size:14px;font-weight:700;font-family:'Noto Sans SC','PingFang SC',system-ui;display:flex;align-items:center;justify-content:center;gap:8px;">${v04Friends.length >= 5 ? '最多 6 人一组' : '<span style="font-size:19px;line-height:1;">＋</span> 添加一位同行的朋友'}</button>
       <div style="margin-top:14px;display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(79,125,51,0.08);border:0.5px solid ${t.divider};">
         <div style="padding-top:2px;">${v04Bullet(10, t.primary)}</div>
-        <div style="font-size:12px;color:${t.textSoft};line-height:1.75;"><b style="color:${t.ink};">想带什么，现在可以先空着。</b>报名后，每位都能<span style="color:${t.primary};font-weight:600;">登录网页补充或修改</span>自己的物品和介绍——临时改主意也来得及。</div>
+        <div style="font-size:12px;color:${t.textSoft};line-height:1.75;">带物来拍 / 只讲故事的朋友，<b style="color:${t.ink};">拍品与介绍请填写完整</b>，方便我们提前筛选。填完后仍可<span style="color:${t.primary};font-weight:600;">登录网页补充或修改</span>——临时改主意也来得及。</div>
       </div>
     </div>
 
@@ -1738,7 +1820,7 @@ function renderV04Form() {
         <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:13px;color:${t.primary};font-weight:700;">88 / 位</div>
       </div>
       <button type="button" id="v04-submit" style="width:100%;height:54px;border-radius:27px;border:none;background:linear-gradient(180deg, ${t.ctaFrom} 0%, ${t.ctaTo} 100%);color:#fff;font-size:16px;font-weight:700;letter-spacing:3px;font-family:'Noto Sans SC','PingFang SC',system-ui;box-shadow:0 8px 22px ${t.ctaShadow};display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;">${v04Bullet(12, t.accentHi)} 提交报名（${total} 位）${v04Bullet(12, t.accentHi)}</button>
-      <div style="margin-top:10px;text-align:center;font-size:11.5px;color:${t.mutedSoft};line-height:1.6;">提交后将收到报名确认 · 名额有限，先到先得</div>
+      <div style="margin-top:10px;text-align:center;font-size:11.5px;color:${t.mutedSoft};line-height:1.6;">名额有限，先到先得 · 我们会在<span style="color:${t.primary};font-weight:600;">活动开始前 2 天统一回复报名情况</span></div>
     </div>
   </div>`;
 }
@@ -1766,6 +1848,13 @@ function v04WireForm() {
       if (obj) { obj.mode = modeBtn.getAttribute('data-v04mode'); renderV04Form(); }
       return;
     }
+    const anonBtn = tgt.closest('[data-v04anon]');
+    if (anonBtn) {
+      const who = anonBtn.getAttribute('data-v04anon');
+      const obj = who === 'me' ? v04Me : v04Friends[Number(who)];
+      if (obj) { obj.anon = !obj.anon; renderV04Form(); }
+      return;
+    }
     if (tgt.closest('#v04-add')) {
       if (v04Friends.length < 5) v04Friends.push(v04Blank());
       renderV04Form();
@@ -1784,6 +1873,14 @@ async function v04Submit() {
     const who = i === 0 ? '你' : `同行的朋友 · 第 ${i + 1} 位`;
     if (!p.name.trim())    { showToast(`请填写「${who}」的称呼`); return; }
     if (!p.contact.trim()) { showToast(`请填写「${who}」的联系方式`); return; }
+    if (p.mode === 'item') {
+      if (!p.itemName.trim()) { showToast(`请填写「${who}」的拍品名称`); return; }
+      if (!p.itemDesc.trim()) { showToast(`请填写「${who}」的物品简介`); return; }
+    } else if (p.mode === 'story') {
+      if (!p.itemDesc.trim()) { showToast(`请填写「${who}」的故事介绍`); return; }
+    } else if (p.mode === 'watch') {
+      if (!(p.selfIntro || '').trim()) { showToast(`请填写「${who}」的一句话自我介绍`); return; }
+    }
   }
   const btn = el('v04-submit');
   if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; btn.textContent = '提交中…'; }
@@ -1796,10 +1893,14 @@ async function v04Submit() {
       mode:    v04Me.mode,
       itemName: v04Me.mode === 'watch' ? '' : v04Me.itemName.trim(),
       itemDesc: v04Me.mode === 'watch' ? '' : v04Me.itemDesc.trim(),
+      selfIntro: v04Me.mode === 'watch' ? (v04Me.selfIntro || '').trim() : '',
+      anon: v04Me.mode === 'watch' ? false : !!v04Me.anon,
       companions: v04Friends.map(f => ({
         name: f.name.trim(), contact: f.contact.trim(), mode: f.mode,
         itemName: f.mode === 'watch' ? '' : f.itemName.trim(),
-        itemDesc: f.mode === 'watch' ? '' : f.itemDesc.trim()
+        itemDesc: f.mode === 'watch' ? '' : f.itemDesc.trim(),
+        selfIntro: f.mode === 'watch' ? (f.selfIntro || '').trim() : '',
+        anon: f.mode === 'watch' ? false : !!f.anon
       })),
       totalCount: people.length,
       fee: people.length * 88

@@ -34,7 +34,9 @@ function vol04CleanPerson(p) {
     contact:  String(p.contact  || p.wechat || '').trim(),
     mode:     vol04NormMode(p.mode),
     itemName: String(p.itemName || '').trim(),
-    itemDesc: String(p.itemDesc || '').trim()
+    itemDesc: String(p.itemDesc || '').trim(),
+    selfIntro: String(p.selfIntro || '').trim(),
+    anon: !!p.anon
   };
 }
 
@@ -138,8 +140,10 @@ async function sendBacklogEmail() {
     if (r.issueId === 'vol04') {
       block.push(`共 ${r.totalCount || 1} 位 · 合计 ¥${typeof r.fee === 'number' ? r.fee : ''}`);
       block.push(`参与方式：${VOL04_MODE_LABEL[r.mode] || r.mode || ''}`);
-      if (r.itemName || r.itemDesc) {
-        block.push(`想拍 / 讲：${r.itemName || ''}${r.itemDesc ? '｜' + r.itemDesc : ''}`);
+      if (r.mode === 'watch' && r.selfIntro) {
+        block.push(`自我介绍：${r.selfIntro}`);
+      } else if (r.itemName || r.itemDesc) {
+        block.push(`想拍 / 讲：${r.itemName || ''}${r.itemDesc ? '｜' + r.itemDesc : ''}${r.anon ? '（匿名代讲）' : ''}`);
       }
       if (Array.isArray(r.companions) && r.companions.length) {
         block.push('同行：' + r.companions.map(c => `${c.name || ''}(${VOL04_MODE_LABEL[c.mode] || c.mode || ''})`).join('、'));
@@ -186,14 +190,16 @@ async function sendBacklogEmail() {
 function renderVol04Lines(doc, action) {
   const channel = doc.channel === 'web' ? 'H5 网页' : '微信小程序';
   const all = [
-    { name: doc.name, contact: doc.contact, mode: doc.mode, itemName: doc.itemName, itemDesc: doc.itemDesc },
+    { name: doc.name, contact: doc.contact, mode: doc.mode, itemName: doc.itemName, itemDesc: doc.itemDesc, selfIntro: doc.selfIntro, anon: doc.anon },
     ...(doc.companions || [])
   ];
   const personBlock = (p, idx) => {
     const head = idx === 0 ? `主报名人：${p.name}` : `同行 ${idx + 1}：${p.name}`;
     const arr = [head, `  联系方式：${p.contact}`, `  参与方式：${VOL04_MODE_LABEL[p.mode] || p.mode}`];
-    if (p.mode !== 'watch' && (p.itemName || p.itemDesc)) {
-      arr.push(`  想拍 / 想讲：${p.itemName || '（未填名称）'}`);
+    if (p.mode === 'watch') {
+      if (p.selfIntro) arr.push(`  自我介绍：${p.selfIntro}`);
+    } else if (p.itemName || p.itemDesc) {
+      arr.push(`  想拍 / 想讲：${p.itemName || '（未填名称）'}${p.anon ? '（希望匿名 · 主理人代讲）' : ''}`);
       if (p.itemDesc) arr.push(`  介绍：${p.itemDesc}`);
     }
     return arr.join('\n');
@@ -250,6 +256,25 @@ async function handleVol04(event, OPENID, SOURCE) {
     if (!companions[i].contact) return { ok: false, code: 'missing_companion', msg: `请填写同行的朋友（第 ${i + 2} 位）的联系方式` };
   }
 
+  // 按参与方式校验必填项（与前端 v04Submit 一致）
+  const modeErr = (per, who) => {
+    if (per.mode === 'item') {
+      if (!per.itemName) return `请填写${who}的拍品名称`;
+      if (!per.itemDesc) return `请填写${who}的物品简介`;
+    } else if (per.mode === 'story') {
+      if (!per.itemDesc) return `请填写${who}的故事介绍`;
+    } else if (per.mode === 'watch') {
+      if (!per.selfIntro) return `请填写${who}的一句话自我介绍`;
+    }
+    return null;
+  };
+  const meModeErr = modeErr(me, '你');
+  if (meModeErr) return { ok: false, code: 'missing', msg: meModeErr };
+  for (let i = 0; i < companions.length; i++) {
+    const cErr = modeErr(companions[i], `同行的朋友（第 ${i + 2} 位）`);
+    if (cErr) return { ok: false, code: 'missing_companion', msg: cErr };
+  }
+
   const totalCount = 1 + companions.length;
   const fee = totalCount * 88;
 
@@ -265,6 +290,8 @@ async function handleVol04(event, OPENID, SOURCE) {
     mode: me.mode,
     itemName: me.itemName,
     itemDesc: me.itemDesc,
+    selfIntro: me.selfIntro,
+    anon: me.anon,
     companions,
     totalCount,
     fee,

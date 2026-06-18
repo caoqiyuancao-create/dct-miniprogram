@@ -16,12 +16,13 @@ function v04Input(t, extra) {
   };
 }
 
-function V04Field({ t, label, hint, children, optional }) {
+function V04Field({ t, label, hint, children, optional, required }) {
   return (
     <div style={{ marginBottom: 14 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 7 }}>
-        <div className="serif" style={{ fontSize: 13.5, fontWeight: 700, color: t.ink }}>{label}</div>
+        <div className="serif" style={{ fontSize: 13.5, fontWeight: 700, color: t.ink }}>{label}{required && <span style={{ color: '#c0532f', marginLeft: 3 }}>*</span>}</div>
         {optional && <div className="mono" style={{ fontSize: 10, letterSpacing: 1, color: t.mutedSoft }}>选填</div>}
+        {required && <div className="mono" style={{ fontSize: 10, letterSpacing: 1, color: '#c0532f' }}>必填</div>}
       </div>
       {children}
       {hint && <div style={{ fontSize: 11, color: t.mutedSoft, marginTop: 6, lineHeight: 1.6, textWrap: 'pretty' }}>{hint}</div>}
@@ -52,19 +53,48 @@ function V04ModePicker({ t, value, onChange }) {
 
 // 想拍 / 想讲的东西（按 mode 切换文案；watch 不显示）
 function V04ItemBlock({ t, person, onChange }) {
-  if (person.mode === 'watch') return null;
+  if (person.mode === 'watch') {
+    return (
+      <div style={{ marginTop: 4 }}>
+        <V04Field t={t} label="一句话自我介绍" required hint="简单介绍一下自己，或说说为什么想来。一两句就好。">
+          <textarea style={v04Input(t, { height: 72, padding: '11px 14px', lineHeight: 1.6, resize: 'none' })}
+            value={person.selfIntro} onChange={e => onChange('selfIntro', e.target.value)}
+            placeholder="最近刚结束一段关系，想来听听别人怎么告别。" />
+        </V04Field>
+      </div>
+    );
+  }
   const story = person.mode === 'story';
   return (
     <div style={{ marginTop: 4 }}>
-      <V04Field t={t} label={story ? '故事的主角' : '物品名称'} optional>
+      <V04Field t={t} label={story ? '故事的主角' : '拍品名称'} required={!story} optional={story}>
         <input style={v04Input(t)} value={person.itemName} onChange={e => onChange('itemName', e.target.value)}
           placeholder={story ? '一封信 / 一张票根 / 一个人……' : '考研笔记 / 旧吉他 / 前任送的杯子……'} />
       </V04Field>
-      <V04Field t={t} label="简单介绍" optional hint="它是什么？和你之间有过什么故事？三两句就好。">
+      <V04Field t={t} label={story ? '故事介绍' : '物品简介'} required hint={story ? '这是一段怎样的故事？你想告别的是什么？' : '它是什么？和你之间有过什么故事？三两句就好。'}>
         <textarea style={v04Input(t, { height: 80, padding: '11px 14px', lineHeight: 1.6, resize: 'none' })}
           value={person.itemDesc} onChange={e => onChange('itemDesc', e.target.value)}
-          placeholder="陪我熬过整个考研那年，现在它该去陪下一个人了。" />
+          placeholder={story ? '那段日子我一直没能好好告别，想在这里讲出来。' : '陪我熬过整个考研那年，现在它该去陪下一个人了。'} />
       </V04Field>
+      {/* 匿名：交给主理人代讲 */}
+      <button onClick={() => onChange('anon', !person.anon)} style={{
+        display: 'flex', alignItems: 'center', gap: 9, width: '100%', textAlign: 'left',
+        padding: '10px 12px', borderRadius: 11, cursor: 'pointer', marginBottom: 2,
+        background: person.anon ? (t.paper ? 'rgba(79,125,51,0.1)' : '#eef4e8') : t.bg,
+        border: `1px solid ${person.anon ? t.primary : t.divider}`,
+        fontFamily: '"Noto Sans SC", system-ui',
+      }}>
+        <span style={{
+          width: 18, height: 18, borderRadius: 5, flexShrink: 0,
+          border: `2px solid ${person.anon ? t.primary : t.mutedSoft}`,
+          background: person.anon ? t.primary : 'transparent',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          color: '#fff', fontSize: 12, fontWeight: 800, lineHeight: 1,
+        }}>{person.anon ? '✓' : ''}</span>
+        <span style={{ fontSize: 12.5, color: t.text, lineHeight: 1.5 }}>
+          希望<b style={{ color: t.ink }}>匿名</b>：不上台，交给主理人代你讲出来
+        </span>
+      </button>
     </div>
   );
 }
@@ -73,7 +103,7 @@ function ScreenSignupV04() {
   const t = window.V04_THEMES.green;
   const cur = window.DCT_DATA.getById('vol04');
 
-  const blank = () => ({ name: '', wechat: '', mode: 'item', itemName: '', itemDesc: '' });
+  const blank = () => ({ name: '', wechat: '', mode: 'item', itemName: '', itemDesc: '', selfIntro: '', anon: false });
   const [me, setMe] = React.useState(blank);
   const [friends, setFriends] = React.useState([]);
 
@@ -189,8 +219,8 @@ function ScreenSignupV04() {
         }}>
           <div style={{ paddingTop: 2 }}><V04Bullet size={10} color={t.primary} /></div>
           <div style={{ fontSize: 12, color: t.textSoft, lineHeight: 1.75, textWrap: 'pretty' }}>
-            <b style={{ color: t.ink }}>想带什么，现在可以先空着。</b>报名后，每位都能
-            <span style={{ color: t.primary, fontWeight: 600 }}>登录网页补充或修改</span>自己的物品和介绍——临时改主意也来得及。
+            带物来拍 / 只讲故事的朋友，<b style={{ color: t.ink }}>拍品与介绍请填写完整</b>，方便我们提前筛选。填完后仍可
+            <span style={{ color: t.primary, fontWeight: 600 }}>登录网页补充或修改</span>——临时改主意也来得及。
           </div>
         </div>
       </div>
@@ -218,7 +248,7 @@ function ScreenSignupV04() {
           <V04Bullet size={12} color={t.accentHi} /> 提交报名（{total} 位）<V04Bullet size={12} color={t.accentHi} />
         </button>
         <div style={{ marginTop: 10, textAlign: 'center', fontSize: 11.5, color: t.mutedSoft, lineHeight: 1.6 }}>
-          提交后将收到报名确认 · 名额有限，先到先得
+          名额有限，先到先得 · 我们会在<span style={{ color: t.primary, fontWeight: 600 }}>活动开始前 2 天统一回复报名情况</span>
         </div>
       </div>
 

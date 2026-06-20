@@ -325,7 +325,12 @@ const V04_DATA = {
   location: '武侯区棕南正街「陌生的朋友」咖啡厅', locationNote: '与「陌生的朋友」共办的公共场',
   price: '88 元 / 位', priceNote: '含一份甜品 + 一杯饮品 · 可打包带走',
   poster: 'assets/poster-vol04.png',
-  auctioneer: { name: '曹叔', role: '本场拍卖官', sub: '心理治疗师 · DCT 主创' },
+  auctioneer: {
+    name: '曹叔（曹良玲)', role: '本场拍卖官', sub: '心理治疗师 · DCT 主创',
+    posterRole: '限定拍卖官', posterName: '曹叔', alias: '第 13 个人格 · 曹良玲',
+    photo: 'assets/auctioneer-vol04.png', cutout: 'assets/auctioneer-cutout-v3.png',
+    plates: ['114', '007', '520'],
+  },
   bringLead: '它不一定是你不想要的东西，',
   bringLead2: '也可以只是一段有意义的故事——你想把它讲出来，传给下一个人。',
   bringExamples: [
@@ -369,7 +374,7 @@ const V04_DATA = {
     rows: [
       { t: '18:30', d: '入场 · 留言墙开始滚动' },
       { t: '19:00', d: '主持开场：DCT 介绍 · 阐明拍卖规则' },
-      { t: '19:20', d: '「一元盲拍」热场（拍品：DCT 入场券一张）' },
+      { t: '19:20', d: '「一元盲拍」热场活动' },
       { t: '19:30', d: '上半场 · 物品竞拍' },
       { t: '20:25', d: '下半场 · 故事竞拍' },
       { t: '21:10', d: '观众投票 · 胜出者获精美礼品' },
@@ -1584,24 +1589,25 @@ function renderV04Landing() {
           <div style="font-size:13px;color:${t.text};line-height:1.5;flex:1;">${r.d}</div>
         </div>`).join('')}
       </div>
-      <div style="font-size:11.5px;color:${t.mutedSoft};margin-top:10px;line-height:1.7;font-style:italic;">${cur.schedule.roles}</div>
     </div>
 
-    <div style="padding:26px 22px 0;">
-      <div style="background:${t.card};border-radius:18px;padding:18px 18px 20px;border:0.5px solid ${t.divider};box-shadow:0 8px 22px rgba(120,95,40,0.08);">
-        <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10px;letter-spacing:3px;color:${t.accent};margin-bottom:12px;">SPECIAL GUEST · 本场特邀</div>
-        <div style="display:flex;align-items:center;gap:14px;">
-          <div style="width:60px;height:60px;border-radius:30px;flex-shrink:0;background:linear-gradient(135deg, ${t.heroFrom}, ${t.heroTo});display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(58,91,32,0.3);">
-            <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:26px;font-weight:800;color:${t.heroInk};">曹</div>
-          </div>
-          <div style="flex:1;min-width:0;">
-            <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:21px;font-weight:800;color:${t.ink};letter-spacing:1px;">${cur.auctioneer.name}<span style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:10px;font-weight:500;color:${t.tagInk};margin-left:8px;letter-spacing:1px;background:${t.tagBg};padding:2px 8px;border-radius:10px;vertical-align:middle;">${cur.auctioneer.role}</span></div>
-            <div style="font-size:11.5px;color:${t.mutedSoft};margin-top:5px;letter-spacing:0.3px;">${cur.auctioneer.sub}</div>
-          </div>
+    <div style="padding:40px 22px 0;">
+      <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:${t.muted};margin-bottom:10px;">SPECIAL GUEST · 本场特邀</div>
+      <div style="position:relative;border-radius:16px;overflow:hidden;min-height:208px;background:linear-gradient(165deg, #efe7d4 0%, #e3d7ba 100%);border:1px solid #d2c39c;box-shadow:0 16px 34px rgba(90,70,30,0.2);">
+        <div style="position:absolute;inset:0;pointer-events:none;opacity:0.5;mix-blend-mode:multiply;background-image:repeating-linear-gradient(0deg, rgba(120,95,40,0.05) 0 1px, transparent 1px 4px);"></div>
+        <div style="position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 78% 60%, rgba(201,162,74,0.08) 0deg 6deg, transparent 6deg 12deg);"></div>
+        <div style="position:relative;z-index:3;padding:16px 0 16px 18px;width:54%;">
+          <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:3px;color:#6b6354;">本场拍卖官</div>
+          <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:38px;font-weight:900;color:#2a2620;letter-spacing:6px;margin-top:4px;line-height:1;">曹叔</div>
+          <div style="font-size:12.5px;color:#3f382b;font-weight:700;letter-spacing:0.5px;margin-top:11px;line-height:1.5;">DCT 主创 · 心理治疗师</div>
+          <div style="width:26px;height:2px;background:#b09a6a;margin:10px 0 9px;"></div>
+          <div style="font-size:13px;color:#7a7060;letter-spacing:0.5px;line-height:1.5;">第13个人格上演</div>
+          <div style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;display:inline-block;margin-top:8px;font-size:15px;letter-spacing:1.5px;background:#2a2620;color:#f3ecdb;padding:5px 12px;border-radius:100px;transform:rotate(-3deg);box-shadow:0 3px 8px rgba(0,0,0,0.22);white-space:nowrap;">限定拍卖官 · 曹良玲</div>
         </div>
-        <div style="margin-top:16px;padding:12px 14px;border-left:2px solid ${t.accentHi};background:rgba(237,194,51,0.1);border-radius:0 8px 8px 0;">
-          <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:13.5px;color:${t.text};line-height:1.7;">在旧物、旧爱、旧梦，和旧版本的你之间——他不急着安慰，只让故事被好好讲完。${v04Mark('温柔，但不一定温和。')}</div>
-        </div>
+        <img src="${cur.auctioneer.cutout}" alt="曹叔 · 限定拍卖官（人物剪纸卡）" style="position:absolute;z-index:2;right:-14px;bottom:-34px;width:52%;height:auto;transform:rotate(-8deg);transform-origin:center bottom;filter:drop-shadow(0 10px 16px rgba(60,45,20,0.3));" />
+      </div>
+      <div style="margin-top:12px;padding:12px 14px;border-left:2px solid ${t.accentHi};background:rgba(237,194,51,0.1);border-radius:0 8px 8px 0;">
+        <div style="font-family:'Noto Serif SC','Songti SC','STSong','PingFang SC',serif;font-size:13.5px;color:${t.text};line-height:1.7;"><b style="color:${t.ink};">曹叔</b>，第 13 个人格 <b style="color:${t.ink};">曹良玲</b> 出演本场拍卖官。<br>旧物、旧爱、旧梦，和旧版本的你之间，把故事好好讲完。</div>
       </div>
     </div>
 
@@ -1610,7 +1616,7 @@ function renderV04Landing() {
       <div style="border-radius:18px;overflow:hidden;border:0.5px solid ${t.divider};background:${t.card};box-shadow:0 10px 26px rgba(120,95,40,0.1);">
         <div style="position:relative;background:#efe7d0;"><img src="${cur.cert.img}" alt="成交证明" style="width:100%;display:block;" /></div>
         <div style="padding:15px 16px 16px;background:${t.card};">
-          <div style="font-size:12.5px;color:${t.textSoft};line-height:1.8;">落槌之后，现场填好<span style="color:${t.ink};font-weight:600;">物品 / 故事、原主人、新主人、成交价、它所告别的是</span>——一式两页，左边还能贴一张拍立得合照。</div>
+          <div style="font-size:12.5px;color:${t.textSoft};line-height:1.8;">落槌之后，现场填好<span style="color:${t.ink};font-weight:600;">物品 / 故事、原主人、新主人、成交价、它所告别的是</span><br>——一式两页，左边还能贴一张拍立得合照。</div>
           <div style="margin-top:14px;padding-top:13px;border-top:0.5px dashed ${t.divider};font-size:12.5px;color:${t.mutedSoft};line-height:1.75;">${cur.cert.keepInTouch}</div>
         </div>
       </div>

@@ -420,53 +420,60 @@ function ScreenLandingV04({ theme = 'green' }) {
               </div>
             ))}
           </div>
-          <div style={{ fontSize: 11.5, color: t.mutedSoft, marginTop: 10, lineHeight: 1.7, textWrap: 'pretty', fontStyle: 'italic' }}>
-            {cur.schedule.roles}
-          </div>
         </div>
       )}
 
-      <div style={{ padding: '26px 22px 0' }}>
+      <div style={{ padding: '40px 22px 0' }}>
+        <div className="mono" style={{ fontSize: 11, color: t.muted, letterSpacing: 3, marginBottom: 10 }}>SPECIAL GUEST · 本场特邀</div>
+        {/* 搞怪拍卖官 · 人物剪纸卡斜插在板块上 */}
         <div style={{
-          background: t.card, borderRadius: 18, padding: '18px 18px 20px',
-          border: `0.5px solid ${t.divider}`,
-          boxShadow: t.paper ? '0 8px 22px rgba(120,95,40,0.08)' : '0 8px 24px rgba(20,50,100,0.07)',
+          position: 'relative', borderRadius: 16, overflow: 'hidden', minHeight: 208,
+          background: 'linear-gradient(165deg, #efe7d4 0%, #e3d7ba 100%)',
+          border: '1px solid #d2c39c',
+          boxShadow: '0 16px 34px rgba(90,70,30,0.2)',
         }}>
-          <div className="mono" style={{ fontSize: 10, letterSpacing: 3, color: t.accent, marginBottom: 12 }}>SPECIAL GUEST · 本场特邀</div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <div style={{
-              width: 60, height: 60, borderRadius: 30, flexShrink: 0,
-              background: `linear-gradient(135deg, ${t.heroFrom}, ${t.heroTo})`,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              position: 'relative', overflow: 'hidden',
-              boxShadow: `0 4px 12px ${t.paper ? 'rgba(58,91,32,0.3)' : 'rgba(15,40,85,0.25)'}`,
-            }}>
-              <div className="serif" style={{ fontSize: 26, fontWeight: 800, color: t.heroInk }}>曹</div>
-              <div className="mono" style={{
-                position: 'absolute', bottom: 0, right: 0, fontSize: 7, letterSpacing: 0.4,
-                background: t.accentHi, color: '#3d2a08', padding: '1px 4px', borderTopLeftRadius: 5,
-              }}>头像后补</div>
-            </div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div className="serif" style={{ fontSize: 21, fontWeight: 800, color: t.ink, letterSpacing: 1 }}>
-                {cur.auctioneer.name}
-                <span className="mono" style={{
-                  fontSize: 10, fontWeight: 500, color: t.tagInk, marginLeft: 8, letterSpacing: 1,
-                  background: t.tagBg, padding: '2px 8px', borderRadius: 10, verticalAlign: 'middle',
-                }}>{cur.auctioneer.role}</span>
-              </div>
-              <div style={{ fontSize: 11.5, color: t.mutedSoft, marginTop: 5, letterSpacing: 0.3 }}>{cur.auctioneer.sub}</div>
-            </div>
-          </div>
+          {/* 纸纹 */}
           <div style={{
-            marginTop: 16, padding: '12px 14px',
-            borderLeft: `2px solid ${t.accentHi}`,
-            background: t.paper ? 'rgba(237,194,51,0.1)' : 'rgba(201,162,74,0.08)',
-            borderRadius: '0 8px 8px 0',
-          }}>
-            <div className="serif" style={{ fontSize: 13.5, color: t.text, lineHeight: 1.7, textWrap: 'pretty' }}>
-              在旧物、旧爱、旧梦，和旧版本的你之间——他不急着安慰，只让故事被好好讲完。<Mark t={t}>温柔，但不一定温和。</Mark>
-            </div>
+            position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.5, mixBlendMode: 'multiply',
+            backgroundImage: 'repeating-linear-gradient(0deg, rgba(120,95,40,0.05) 0 1px, transparent 1px 4px)',
+          }} />
+          {/* 放射光 */}
+          <div style={{
+            position: 'absolute', inset: 0, pointerEvents: 'none',
+            background: 'repeating-conic-gradient(from 0deg at 78% 60%, rgba(201,162,74,0.08) 0deg 6deg, transparent 6deg 12deg)',
+          }} />
+
+          {/* 左侧文字 */}
+          <div style={{ position: 'relative', zIndex: 3, padding: '16px 0 16px 18px', width: '54%' }}>
+            <div className="mono" style={{ fontSize: 9.5, letterSpacing: 3, color: '#6b6354' }}>本场拍卖官</div>
+            <div className="serif" style={{ fontSize: 38, fontWeight: 900, color: '#2a2620', letterSpacing: 6, marginTop: 4, lineHeight: 1 }}>曹叔</div>
+            <div style={{ fontSize: 12.5, color: '#3f382b', fontWeight: 700, letterSpacing: 0.5, marginTop: 11, lineHeight: 1.5 }}>DCT 主创 · 心理治疗师</div>
+            <div style={{ width: 26, height: 2, background: '#b09a6a', margin: '10px 0 9px' }} />
+            <div style={{ fontSize: 13, color: '#7a7060', letterSpacing: 0.5, lineHeight: 1.5 }}>第13个人格上演</div>
+            <div className="mono" style={{
+              display: 'inline-block', marginTop: 8, fontSize: 15, letterSpacing: 1.5,
+              background: '#2a2620', color: '#f3ecdb', padding: '5px 12px', borderRadius: 100,
+              transform: 'rotate(-3deg)', boxShadow: '0 3px 8px rgba(0,0,0,0.22)', whiteSpace: 'nowrap',
+            }}>限定拍卖官 · 曹良玲</div>
+          </div>
+
+          {/* 人物剪纸卡 · 斜插进板块 */}
+          <img src={cur.auctioneer.cutout} alt="曹叔 · 限定拍卖官（人物剪纸卡）" style={{
+            position: 'absolute', zIndex: 2, right: -14, bottom: -34, width: '52%', height: 'auto',
+            transform: 'rotate(-8deg)', transformOrigin: 'center bottom',
+            filter: 'drop-shadow(0 10px 16px rgba(60,45,20,0.3))',
+          }} />
+        </div>
+
+        {/* 介绍语 */}
+        <div style={{
+          marginTop: 12, padding: '12px 14px',
+          borderLeft: `2px solid ${t.accentHi}`,
+          background: t.paper ? 'rgba(237,194,51,0.1)' : 'rgba(201,162,74,0.08)',
+          borderRadius: '0 8px 8px 0',
+        }}>
+          <div className="serif" style={{ fontSize: 13.5, color: t.text, lineHeight: 1.7, textWrap: 'pretty' }}>
+            <b style={{ color: t.ink }}>曹叔</b>，第 13 个人格 <b style={{ color: t.ink }}>曹良玲</b> 出演本场拍卖官。<br />旧物、旧爱、旧梦，和旧版本的你之间，把故事好好讲完。
           </div>
         </div>
       </div>
@@ -485,7 +492,7 @@ function ScreenLandingV04({ theme = 'green' }) {
           </div>
           <div style={{ padding: '15px 16px 16px', background: t.card }}>
             <div style={{ fontSize: 12.5, color: t.textSoft, lineHeight: 1.8, textWrap: 'pretty' }}>
-              落槌之后，现场填好<span style={{ color: t.ink, fontWeight: 600 }}>物品 / 故事、原主人、新主人、成交价、它所告别的是</span>——一式两页，左边还能贴一张拍立得合照。
+              落槌之后，现场填好<span style={{ color: t.ink, fontWeight: 600 }}>物品 / 故事、原主人、新主人、成交价、它所告别的是</span><br />——一式两页，左边还能贴一张拍立得合照。
             </div>
             {cur.cert.keepInTouch && (
               <div style={{ marginTop: 14, paddingTop: 13, borderTop: `0.5px dashed ${t.divider}`, fontSize: 12.5, color: t.mutedSoft, lineHeight: 1.75, textWrap: 'pretty' }}>

@@ -7,6 +7,11 @@
 const ISSUE_ID = 'vol04';
 const ISSUE_NUMBER_CN = '四';
 
+// ===== 报名开放开关（换期时改这里）=====
+// vol04 于 2026.06.27 结束并退役 → 当前无开放报名的期次，所有「报名本期」入口收起。
+// 下一期开放报名时：把 SIGNUP_OPEN 改回 true，并恢复 index.html 主页报名卡 + 本文件 announcements。
+const SIGNUP_OPEN = false;
+
 // ===== 全局 BRAND（home/about 共用） =====
 const BRAND = {
   name: 'DCT',
@@ -20,13 +25,90 @@ const BRAND = {
     '用科学的态度，聊天马行空的奇思妙想'
   ],
   announcements: [
-    { type: 'signup', text: '第四期 · 暑期特辑「毕业」拍卖会 · 报名开放中', date: '至 2026.06.26' },
-    { type: 'info',   text: '本期在武侯区棕南正街「陌生的朋友」咖啡厅', date: '' }
+    { type: 'info', text: '第四期 ·「毕业」拍卖会 已圆满结束 · 回顾已上线', date: '2026.06.27' },
+    { type: 'info', text: '下一期主题酝酿中 · 欢迎在主页留言推荐话题', date: '' }
   ]
 };
 
 // ===== 历史期次（往期回顾用） =====
 const PAST_ISSUES = [
+  {
+    id: 'vol04',
+    number: 4,
+    status: 'finished',   // 2026.06.27 已办完 → 进入「往期回顾」
+    title: '「毕业」拍卖会',
+    subtitle: '讲出来，拍卖掉，送它去往下一段旅程。',
+    date: '2026.06.27',
+    poster: 'assets/poster-vol04.png',
+    summary: '第四期 DCT 是关于毕业、告别、断舍离的特辑。大家带着自己的物品、故事、玩笑和遗憾来到「陌生的朋友」，过往凝结的时间，重新开始流动。',
+    photos: [
+      'assets/vol04-group.jpg',
+      'assets/vol04-speakers.jpg',
+      'assets/vol04-guitar.jpg',
+      'assets/vol04-venue.jpg',
+      'assets/vol04-moments.jpg'
+    ],
+    // 第四期往期回顾 · 毕业拍卖会（绿 × 牛皮纸 · 专属版式 vol04-auction）
+    recap: {
+      variant: 'vol04-auction',
+      heroImg: 'assets/vol04-group.jpg',
+      heroBadge: '毕业特辑 · 当日留痕',
+      heroCaption: 'DCT 第四期 · 陌生的朋友咖啡厅 · 2026.06.27',
+      heroTitle: ['过往凝结的时间，'],
+      heroTitleHl: '重新开始流动。',
+      heroSub: '这一期 DCT，是关于毕业、告别、断舍离的特辑。',
+      intro: {
+        kicker: '§ 00 · 开拍之前',
+        body: '大家带着自己的物品、故事、玩笑和遗憾来到这里——有的想拍卖掉，有的只想讲出来。落槌一响，过往凝结的时间，重新开始流动。'
+      },
+      lots: {
+        kicker: '§ 01 · 当晚的告别 · 拍品名录',
+        title: '每一件拍品背后，都是一段告别。',
+        items: [
+          { no: 'LOT 01', body: '有人分享没有选到真正热爱的专业的遗憾，却仍然用曲线救国的方式，靠近自己想要的生活。', hl: '曲线救国' },
+          { no: 'LOT 02', body: '有人带着每一刻都仿佛无法承受的症状，却也在每一刻当中，不断追寻。', hl: '不断追寻' },
+          { no: 'LOT 03', body: '包包大人的拍品告诉我们：男人大概都是靠不住的，但幸好——故事还可以靠得住。', hl: '故事还可以靠得住' },
+          { no: 'LOT 04', body: '才华横溢的音乐人带来最新创作的《再见》，用音乐诉说时间的意义。', hl: '《再见》' }
+        ],
+        tail: '还有更多告别，落槌在了当晚。'
+      },
+      speakersImg: 'assets/vol04-speakers.jpg',
+      speakersCaption: '讲述 · 举牌 · 落槌——告别被好好讲完',
+      music: {
+        kicker: 'LIVE ·《再见》',
+        title: '用音乐，诉说时间的意义。',
+        img: 'assets/vol04-guitar.jpg',
+        caption: '当晚的现场音乐 · 原创新歌《再见》首唱'
+      },
+      parable: {
+        kicker: '§ 02 · 刻舟求剑 · 新解',
+        lead: '我们重新赋予「刻舟求剑」新的意义——',
+        quote: '告别从来不是想象中\n那种干净利落的转身，\n也没有奇迹般的新生。',
+        body: '告别发生在每一天重复的循环里，发生在相似日子之间细小的差异里。'
+      },
+      accept: {
+        kicker: '§ 03 · 我们学到的',
+        lines: ['我们接受缺失，', '接受有限的自我，', '接受无限的时间；'],
+        hl: '也学习接纳真实的他人，接纳不断的开始。'
+      },
+      venueImg: 'assets/vol04-venue.jpg',
+      venueCaption: '陌生的朋友 · 满座的夜晚',
+      gallery: {
+        kicker: '现场留痕',
+        items: [
+          { img: 'assets/vol04-hosts.jpg', cap: '主创与讲者 · 成交证明与拍品交接' },
+          { img: 'assets/vol04-moments.jpg', cap: '狗狗、鲜花与一管骰子 · 夜里的小注脚' }
+        ]
+      },
+      closing: {
+        stamp: { en: 'GRADUATED', zh: '准许毕业', meta: 'VOL.04 · 2026.06.27' },
+        lead: ['感谢大家的到来与在场，', '让 DCT 又拥有了一个', '幸福而深刻的夜晚。'],
+        mission: ['你启你的程，', '它行它的路。'],
+        invite: '认真地胡思乱想，欢迎来 DCT 坐坐～',
+        signature: 'DCT · 第四期 · 毕业特辑 ·「毕业」拍卖会'
+      }
+    }
+  },
   {
     id: 'vol03',
     number: 3,
@@ -578,7 +660,7 @@ function renderHome() {
   }
   // entry primary 卡片填本期号
   const entryKicker = el('home-entry-kicker');
-  if (entryKicker) entryKicker.textContent = `VOL.04 · 暑期特辑报名中`;
+  if (entryKicker) entryKicker.textContent = `VOL.04 · 已圆满结束`;
 }
 
 function startHomeRotators() {
@@ -709,6 +791,10 @@ function renderReviewDetail() {
 
   // 按 recap.variant 派发自定义版式
   const r = issue.recap || {};
+  if (r.variant === 'vol04-auction') {
+    root.innerHTML = renderVol04Auction(issue);
+    return;
+  }
   if (r.variant === 'vol03-cinema') {
     root.innerHTML = renderVol03Cinema(issue);
     return;
@@ -993,7 +1079,7 @@ function renderCandleTrack(issue) {
 
       <!-- CTA -->
       <div class="ct-cta-wrap">
-        <a class="ct-cta" href="#/landing">
+        ${SIGNUP_OPEN ? `<a class="ct-cta" href="#/landing">
           <div class="ct-cta__glow"></div>
           <div class="ct-cta__left">
             <div class="mono ct-cta__kicker">报名本期 · VOL.04</div>
@@ -1001,7 +1087,7 @@ function renderCandleTrack(issue) {
             <div class="serif ct-cta__meta">2026.06.27 · 陌生的朋友 · 88 元 / 位</div>
           </div>
           <div class="ct-cta__arrow">→</div>
-        </a>
+        </a>` : ''}
         <a class="ct-back" href="#/review">
           <div class="serif ct-back__t">返回往期列表</div>
           <div class="ct-back__chev">›</div>
@@ -1149,14 +1235,14 @@ function renderNightTalk(issue) {
           <div class="night-keywords">
             ${r.keywords.map(k => `<div class="mono night-kw">#${escapeHtml(k)}</div>`).join('')}
           </div>` : ''}
-        <a class="night-cta" href="#/landing">
+        ${SIGNUP_OPEN ? `<a class="night-cta" href="#/landing">
           <div class="night-cta__glow"></div>
           <div class="night-cta__left">
             <div class="mono night-cta__brand">DCT · 客厅学术沙龙</div>
             <div class="serif night-cta__title">报名本期</div>
           </div>
           <div class="night-cta__arrow">→</div>
-        </a>
+        </a>` : ''}
         <a class="night-back" href="#/review">
           <div class="serif night-back__t">返回往期列表</div>
           <div class="night-back__chev">›</div>
@@ -1331,7 +1417,8 @@ function renderVol03Cinema(issue) {
       <div style="font-family:${C.serif};font-style:italic;font-size:10.5px;color:${C.faint};margin-top:18px;letter-spacing:1px;">${h(r.closing.signature)}</div>
     </div>
 
-    <!-- 报名本期 CTA（指向 vol04 着陆页） -->
+    ${SIGNUP_OPEN ? `
+    <!-- 报名本期 CTA（有开放报名期次时才显示 · 指向当前着陆页）-->
     <div style="padding:0 22px 34px;">
       <a href="#/landing" style="text-decoration:none;background:linear-gradient(135deg, #16203c 0%, #0c1326 100%);padding:16px 18px;border-radius:6px;border:1px solid ${C.gold}44;color:${C.ink};display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 26px rgba(0,0,0,0.5);position:relative;overflow:hidden;">
         <div style="position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:65px;background:radial-gradient(circle, ${C.gold}33, transparent 70%);"></div>
@@ -1342,7 +1429,167 @@ function renderVol03Cinema(issue) {
         </div>
         <div style="width:38px;height:38px;border-radius:19px;background:${C.gold};color:#1a1206;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex-shrink:0;position:relative;">→</div>
       </a>
+    </div>` : ''}
+  </div>`;
+}
+
+// 第四期往期回顾 · 毕业拍卖会（绿 × 牛皮纸）— 拍品名录长卷 + 准许毕业红章
+function renderVol04Auction(issue) {
+  const r = issue.recap || {};
+  const h = escapeHtml;
+  const C = {
+    bg: '#f4ecd6', card: '#fffdf4',
+    ink: '#2c451c', green: '#4f7d33', greenDeep: '#3a5b20',
+    text: '#48542f', sub: '#5c6a3e', faint: '#8a8460',
+    gold: '#c79e1c', goldHi: '#edc233',
+    seal: '#b8413a', kraftLine: '#dcc79a',
+    serif: "'Noto Serif SC','Songti SC','STSong',serif",
+    sans: "'Noto Sans SC',-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif",
+    mono: "'JetBrains Mono','SF Mono',Menlo,Consolas,monospace"
+  };
+  const headS = `font-family:${C.serif};color:${C.ink};`;
+  const bodyS = `font-size:13.5px;color:${C.sub};line-height:2;`;
+  const label = (txt, color, center) => `<div style="font-family:${C.mono};font-size:10px;color:${color || C.green};letter-spacing:4px;margin-bottom:14px;${center ? 'text-align:center;' : ''}">${h(txt)}</div>`;
+  const mark = (t) => `<span style="background:rgba(237,194,51,0.55);color:${C.ink};padding:0 4px;border-radius:4px;font-weight:700;">${h(t)}</span>`;
+  const hlText = (text, hl) => {
+    if (!hl || text.indexOf(hl) < 0) return h(text);
+    const i = text.indexOf(hl);
+    return h(text.slice(0, i)) + mark(hl) + h(text.slice(i + hl.length));
+  };
+  const plate = (src, caption, pad) => `<div style="padding:${pad || '22px 22px 0'};">
+      <div style="background:${C.card};padding:8px;border-radius:6px;border:1px solid ${C.kraftLine};box-shadow:0 14px 30px rgba(120,95,40,0.16);">
+        <div style="border-radius:3px;overflow:hidden;"><img src="${src}" alt="" style="width:100%;height:auto;display:block;" /></div>
+      </div>
+      ${caption ? `<div style="font-family:${C.serif};font-style:italic;font-size:11px;color:${C.faint};margin-top:10px;text-align:center;letter-spacing:0.5px;">${h(caption)}</div>` : ''}
+    </div>`;
+
+  const lotsHtml = (r.lots.items || []).map((lot, i) => `
+      <div style="display:flex;gap:14px;padding:16px 18px;${i === 0 ? '' : `border-top:1px dashed ${C.kraftLine};`}align-items:flex-start;">
+        <div style="flex-shrink:0;font-family:${C.mono};font-size:10px;letter-spacing:1px;color:#fffdf4;background:${C.green};padding:3px 8px;border-radius:3px;transform:rotate(-2deg);margin-top:3px;box-shadow:0 2px 6px rgba(79,125,51,0.3);">${h(lot.no)}</div>
+        <div style="font-size:13px;color:${C.text};line-height:1.95;font-family:${C.serif};">${hlText(lot.body, lot.hl)}</div>
+      </div>`).join('');
+  const acceptLines = (r.accept.lines || []).map(l => h(l) + '<br/>').join('');
+  const leadHtml = (r.closing.lead || []).map((l, i) =>
+    (i === 2 ? `幸福而<span style="color:${C.green};">深刻</span>的夜晚。` : h(l)) + '<br/>'
+  ).join('');
+  const missionHtml = (r.closing.mission || []).map(l => h(l) + '<br/>').join('');
+  const galleryHtml = (r.gallery.items || []).map(it => `
+      <div>
+        <div style="background:${C.card};padding:8px;border-radius:6px;border:1px solid ${C.kraftLine};box-shadow:0 10px 24px rgba(120,95,40,0.14);">
+          <div style="border-radius:3px;overflow:hidden;"><img src="${it.img}" alt="" style="width:100%;height:auto;display:block;" /></div>
+        </div>
+        <div style="font-family:${C.serif};font-style:italic;font-size:11px;color:${C.faint};margin-top:8px;text-align:center;">${h(it.cap)}</div>
+      </div>`).join('');
+
+  return `<div style="background:linear-gradient(178deg, #f3e7c6 0%, ${C.bg} 26%, ${C.bg} 100%);min-height:100%;position:relative;font-family:${C.sans};color:${C.ink};">
+
+    <!-- HERO · 合影 -->
+    <div style="padding:14px 18px 0;">
+      <div style="background:${C.card};padding:10px;border-radius:8px;border:1px solid ${C.kraftLine};box-shadow:0 18px 40px rgba(120,95,40,0.2);position:relative;">
+        <div style="border-radius:4px;overflow:hidden;position:relative;">
+          <img src="${r.heroImg}" alt="${h(issue.title)}" style="width:100%;display:block;" />
+          <div style="position:absolute;top:10px;left:10px;padding:5px 12px;background:${C.greenDeep};color:#fffdf4;font-family:${C.mono};font-size:9.5px;letter-spacing:2px;border-radius:3px;box-shadow:0 3px 8px rgba(58,91,32,0.4);">${h(r.heroBadge)}</div>
+          <div style="position:absolute;top:10px;right:10px;padding:5px 10px;background:rgba(255,253,244,0.92);color:${C.greenDeep};font-family:${C.mono};font-size:9.5px;letter-spacing:2px;border-radius:3px;">VOL.0${issue.number} · ${h(issue.date)}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 4px 2px;">
+          <span style="font-family:${C.serif};font-style:italic;font-size:10.5px;color:${C.faint};">${h(r.heroCaption)}</span>
+          <span style="font-family:${C.mono};font-size:9px;letter-spacing:2px;color:${C.gold};">DCT · ARCHIVE</span>
+        </div>
+      </div>
     </div>
+
+    <!-- 引子 -->
+    <div style="padding:30px 26px 0;text-align:center;">
+      <div style="${headS}font-size:25px;font-weight:900;line-height:1.5;letter-spacing:0.5px;">${h(r.heroTitle[0])}<br/><span style="display:inline-block;background:${C.goldHi};color:${C.ink};padding:0 10px;border-radius:6px;transform:rotate(-1deg);box-shadow:0 4px 12px rgba(199,158,28,0.35);">${h(r.heroTitleHl)}</span></div>
+      <div style="font-family:${C.serif};font-style:italic;font-size:12.5px;color:${C.faint};margin-top:14px;line-height:1.7;">${h(r.heroSub)}</div>
+      <div style="margin:22px auto 0;width:40px;height:1.5px;background:${C.kraftLine};"></div>
+    </div>
+
+    <!-- § 00 开拍之前 -->
+    <div style="padding:30px 26px 0;">
+      ${label(r.intro.kicker)}
+      <div style="${bodyS}">${h(r.intro.body)}</div>
+    </div>
+
+    <!-- § 01 拍品名录 -->
+    <div style="padding:36px 26px 0;">
+      ${label(r.lots.kicker)}
+      <div style="${headS}font-size:21px;font-weight:800;line-height:1.5;letter-spacing:0.5px;">${h(r.lots.title)}</div>
+    </div>
+    <div style="padding:18px 22px 0;">
+      <div style="background:${C.card};border-radius:8px;border:1px solid ${C.kraftLine};box-shadow:0 12px 28px rgba(120,95,40,0.12);overflow:hidden;">
+        ${lotsHtml}
+        <div style="padding:12px 18px 14px;border-top:1px dashed ${C.kraftLine};text-align:center;font-family:${C.serif};font-style:italic;font-size:11.5px;color:${C.faint};letter-spacing:1px;">·&nbsp;&nbsp;·&nbsp;&nbsp;·&nbsp;&nbsp;${h(r.lots.tail)}&nbsp;&nbsp;·&nbsp;&nbsp;·&nbsp;&nbsp;·</div>
+      </div>
+    </div>
+    ${plate(r.speakersImg, r.speakersCaption)}
+
+    <!-- LIVE 《再见》 -->
+    <div style="padding:38px 26px 0;">
+      ${label(r.music.kicker, C.gold)}
+      <div style="${headS}font-size:21px;font-weight:800;line-height:1.5;letter-spacing:0.5px;">${h(r.music.title)}</div>
+    </div>
+    ${plate(r.music.img, r.music.caption, '16px 22px 0')}
+
+    <!-- § 02 刻舟求剑 · 新解 -->
+    <div style="padding:40px 26px 0;">
+      ${label(r.parable.kicker)}
+      <div style="${bodyS}">${h(r.parable.lead)}</div>
+    </div>
+    <div style="padding:20px 26px 0;text-align:center;">
+      <div style="font-family:${C.serif};font-size:96px;color:${C.gold};opacity:0.32;line-height:0.4;height:36px;user-select:none;">“</div>
+      <div style="font-family:${C.serif};font-size:20px;font-weight:800;color:${C.ink};line-height:1.95;letter-spacing:0.6px;white-space:pre-line;">${h(r.parable.quote)}</div>
+      <div style="margin:20px auto 0;width:58px;height:2px;background:linear-gradient(90deg, transparent, ${C.gold}, transparent);"></div>
+      <div style="${headS}font-size:15.5px;font-weight:700;line-height:1.9;margin-top:18px;padding:0 4px;">告别发生在${mark('每一天重复的循环')}里，<br/>发生在相似日子之间${mark('细小的差异')}里。</div>
+    </div>
+
+    <!-- § 03 我们学到的 -->
+    <div style="padding:42px 22px 0;">
+      <div style="background:linear-gradient(150deg, #efe4c4 0%, #e7d7ad 100%);border-radius:10px;border:1px solid ${C.kraftLine};padding:26px 24px 24px;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(120,95,40,0.14);">
+        <div style="position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:65px;background:radial-gradient(circle, rgba(237,194,51,0.4), transparent 70%);"></div>
+        ${label(r.accept.kicker)}
+        <div style="${headS}font-size:19px;font-weight:800;line-height:2;letter-spacing:0.5px;position:relative;">${acceptLines}</div>
+        <div style="margin-top:14px;padding-top:14px;border-top:0.5px solid ${C.kraftLine};font-family:${C.serif};font-size:15px;font-weight:700;color:${C.greenDeep};line-height:1.9;letter-spacing:0.4px;position:relative;">${h(r.accept.hl)}</div>
+      </div>
+    </div>
+    ${plate(r.venueImg, r.venueCaption)}
+
+    <!-- 现场留痕 -->
+    <div style="padding:36px 22px 0;">
+      ${label(r.gallery.kicker, C.gold, true)}
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        ${galleryHtml}
+      </div>
+    </div>
+
+    <!-- 收尾 · 准许毕业章 -->
+    <div style="padding:48px 26px 30px;text-align:center;">
+      <div style="margin:0 auto 26px;width:132px;height:132px;border-radius:66px;border:2.5px solid ${C.seal};color:${C.seal};display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);box-shadow:inset 0 0 0 5px rgba(184,65,58,0.12);">
+        <div style="font-family:${C.mono};font-size:8.5px;letter-spacing:2px;">${h(r.closing.stamp.en)}</div>
+        <div style="font-family:${C.serif};font-size:27px;font-weight:900;letter-spacing:3px;margin:4px 0;">${h(r.closing.stamp.zh)}</div>
+        <div style="font-family:${C.mono};font-size:8px;letter-spacing:1.5px;">${h(r.closing.stamp.meta)}</div>
+      </div>
+      <div style="${headS}font-size:17px;font-weight:700;line-height:2;letter-spacing:0.4px;">${leadHtml}</div>
+      <div style="margin:26px auto 0;max-width:280px;padding:20px 22px;background:${C.card};border:1px solid ${C.kraftLine};border-radius:8px;box-shadow:0 12px 26px rgba(120,95,40,0.12);">
+        <div style="${headS}font-size:18px;font-weight:800;line-height:1.9;letter-spacing:1px;">${missionHtml}</div>
+        <div style="font-family:${C.mono};font-size:9px;letter-spacing:2.5px;color:${C.gold};margin-top:10px;">DCT · VOL.04 · GRADUATION</div>
+      </div>
+      <div style="font-family:${C.serif};font-size:18px;font-weight:800;color:${C.green};margin-top:28px;letter-spacing:1px;">${h(r.closing.invite)}</div>
+      <div style="font-family:${C.serif};font-style:italic;font-size:10.5px;color:${C.faint};margin-top:16px;letter-spacing:1px;">${h(r.closing.signature)}</div>
+    </div>
+${SIGNUP_OPEN ? `
+    <!-- 报名本期 CTA（有开放报名期次时才显示 · 指向当前着陆页）-->
+    <div style="padding:0 22px 36px;">
+      <a href="#/landing" style="text-decoration:none;background:linear-gradient(135deg, #5f9140 0%, #3f6b25 100%);padding:16px 18px;border-radius:10px;color:#fffdf4;display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 26px rgba(63,107,37,0.34);position:relative;overflow:hidden;">
+        <div style="position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:65px;background:radial-gradient(circle, rgba(237,194,51,0.4), transparent 70%);"></div>
+        <div style="position:relative;">
+          <div style="font-family:${C.mono};font-size:9.5px;color:${C.goldHi};letter-spacing:2px;">报名本期 · JOIN US</div>
+          <div style="font-family:${C.serif};font-size:16.5px;font-weight:800;margin-top:4px;">报名 DCT 本期沙龙</div>
+          <div style="font-family:${C.serif};font-style:italic;font-size:10.5px;opacity:0.85;margin-top:3px;">名额有限 · 点此进入本期报名</div>
+        </div>
+        <div style="width:38px;height:38px;border-radius:19px;background:${C.goldHi};color:${C.greenDeep};display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex-shrink:0;position:relative;">→</div>
+      </a>
+    </div>` : ''}
   </div>`;
 }
 

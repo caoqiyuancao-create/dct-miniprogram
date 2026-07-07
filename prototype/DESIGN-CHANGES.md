@@ -96,6 +96,24 @@
 
 ---
 
+### CHG-20260707-01 · 📼 第四期「毕业」拍卖会 · 往期回顾上线 + 报名退役
+
+**类型**：🤝 混合改动（新增往期回顾详情版式 + 期次状态退役）
+**期次**：`vol04`（`data/issues.js`：`status: signup → finished`，暂无下一期）
+**触发方**：活动 2026.06.27 办完，进入往期回顾
+**对应原型**：`src/screen-review-vol04.jsx`（`Vol04AuctionDetail`）· `DCT第四期往期回顾.html` · `data/issues.js` vol04 `recap`
+
+**改动**：
+
+1. **数据（`data/issues.js` vol04）**：`status` 由 `signup` 改 `finished`；新增 `summary` + `photos[]`；新增 `recap`（`variant: 'vol04-auction'`）——hero 合影 / § 01 拍品名录 LOT 01–04 / LIVE《再见》/ § 02 刻舟求剑·新解 / § 03 我们学到的 / 现场留痕 / 收尾「准许毕业」红章。`brand.announcements` 换成「第四期已圆满结束·回顾已上线」+「下一期主题酝酿中」。
+2. **往期回顾详情版式（新）`Vol04AuctionDetail`**：绿×牛皮纸（沿用 vol04 landing 色板），全幅牛皮纸相框 + 黄色荧光高亮 + 圆形绛红「准许毕业」章。按 `recap.variant === 'vol04-auction'` 派发。
+3. **第四期报名退役**：主页绿卡由「报名开放中→landing」改为「已圆满结束→vol04 回顾」；`about` 底部「看看本期」改「看往期回顾」；各回顾详情底部「报名本期」CTA 统一由开关收起——下一期开放报名时打开开关即恢复。
+
+**给 Claude Code 的粘贴说明**：
+> 按 prototype/DESIGN-CHANGES.md 的 CHG-20260707-01 上第四期往期回顾：(1) `issues.js` vol04 `status` 改 `finished` + 加 `summary`/`photos`/`recap(variant:'vol04-auction')`，announcements 换「已结束·回顾上线」；(2) review-detail 加 `vol04-auction` 版式（绿×牛皮纸·准许毕业章，参 `screen-review-vol04.jsx`）；(3) 第四期报名退役——主页卡/入口不再主推，回顾页「报名本期」CTA 用开关（H5 端 `SIGNUP_OPEN`）收起。**H5 端（docs/app.js + index.html）已实现。**
+
+---
+
 ### CHG-20260618-01 · 🎓 第四期「毕业」拍卖会（暑期特辑）· 全期交付
 
 **类型**：🤝 混合改动（新期次数据 + 新着陆/报名视觉 + 表单必填校验逻辑）

@@ -21,8 +21,8 @@ window.DCT_DATA = {
     ],
     // 主页公告条（最近活动快讯）
     announcements: [
-      { type: 'signup', text: '第四期 · 暑期特辑·「毕业」拍卖会 · 报名开放中', date: '至 2026.06.26' },
-      { type: 'info',   text: '本期在棕南正街「陌生的朋友」咖啡厅 · 带一件旧物 / 一个故事来', date: '' },
+      { type: 'info', text: '第四期 ·「毕业」拍卖会 已圆满结束 · 回顾已上线', date: '2026.06.27' },
+      { type: 'info', text: '下一期主题酝酿中 · 欢迎在主页留言推荐话题', date: '' },
     ],
   },
 
@@ -31,7 +31,7 @@ window.DCT_DATA = {
     {
       id: 'vol04',
       number: 4,
-      status: 'signup',
+      status: 'finished',   // 2026.06.27 已办完 → 自动进入「往期回顾」
       special: '暑期特辑',
       kicker: 'DCT 暑期特辑',
       title: '「毕业」拍卖会',
@@ -148,6 +148,80 @@ window.DCT_DATA = {
         { name: '好喝的抹茶芭乐椰',  tag: '饮品 · 自选' },
       ],
       menuFootnote: '更多饮品可访问大众点评搜索「陌生的朋友」',
+      summary: '第四期 DCT 是关于毕业、告别、断舍离的特辑。大家带着自己的物品、故事、玩笑和遗憾来到「陌生的朋友」，过往凝结的时间，重新开始流动。',
+      photos: [
+        'assets/vol04-group.jpg',
+        'assets/vol04-speakers.jpg',
+        'assets/vol04-guitar.jpg',
+        'assets/vol04-venue.jpg',
+        'assets/vol04-moments.jpg',
+      ],
+      // ───────── 第四期往期回顾（专属版式 · 毕业拍卖会 · 绿×牛皮纸）─────────
+      recap: {
+        variant: 'vol04-auction',
+        heroImg: 'assets/vol04-group.jpg',
+        heroBadge: '毕业特辑 · 当日留痕',
+        heroCaption: 'DCT 第四期 · 陌生的朋友咖啡厅 · 2026.06.27',
+        heroTitle: ['过往凝结的时间，'],
+        heroTitleHl: '重新开始流动。',
+        heroSub: '这一期 DCT，是关于毕业、告别、断舍离的特辑。',
+        intro: {
+          kicker: '§ 00 · 开拍之前',
+          body: '大家带着自己的物品、故事、玩笑和遗憾来到这里——有的想拍卖掉，有的只想讲出来。落槌一响，过往凝结的时间，重新开始流动。',
+        },
+        // 当晚的告别 · 拍品名录
+        lots: {
+          kicker: '§ 01 · 当晚的告别 · 拍品名录',
+          title: '每一件拍品背后，都是一段告别。',
+          items: [
+            { no: 'LOT 01', body: '有人分享没有选到真正热爱的专业的遗憾，却仍然用曲线救国的方式，靠近自己想要的生活。', hl: '曲线救国' },
+            { no: 'LOT 02', body: '有人带着每一刻都仿佛无法承受的症状，却也在每一刻当中，不断追寻。', hl: '不断追寻' },
+            { no: 'LOT 03', body: '包包大人的拍品告诉我们：男人大概都是靠不住的，但幸好——故事还可以靠得住。', hl: '故事还可以靠得住' },
+            { no: 'LOT 04', body: '才华横溢的音乐人带来最新创作的《再见》，用音乐诉说时间的意义。', hl: '《再见》' },
+          ],
+          tail: '还有更多告别，落槌在了当晚。',
+        },
+        speakersImg: 'assets/vol04-speakers.jpg',
+        speakersCaption: '讲述 · 举牌 · 落槌——告别被好好讲完',
+        // 《再见》现场
+        music: {
+          kicker: 'LIVE ·《再见》',
+          title: '用音乐，诉说时间的意义。',
+          img: 'assets/vol04-guitar.jpg',
+          caption: '当晚的现场音乐 · 原创新歌《再见》首唱',
+        },
+        // 刻舟求剑 · 新解
+        parable: {
+          kicker: '§ 02 · 刻舟求剑 · 新解',
+          lead: '我们重新赋予「刻舟求剑」新的意义——',
+          quote: '告别从来不是想象中\n那种干净利落的转身，\n也没有奇迹般的新生。',
+          body: '告别发生在每一天重复的循环里，发生在相似日子之间细小的差异里。',
+        },
+        // 接受与接纳
+        accept: {
+          kicker: '§ 03 · 我们学到的',
+          lines: ['我们接受缺失，', '接受有限的自我，', '接受无限的时间；'],
+          hl: '也学习接纳真实的他人，接纳不断的开始。',
+        },
+        venueImg: 'assets/vol04-venue.jpg',
+        venueCaption: '陌生的朋友 · 满座的夜晚',
+        // 现场留痕
+        gallery: {
+          kicker: '现场留痕',
+          items: [
+            { img: 'assets/vol04-hosts.jpg', cap: '主创与讲者 · 成交证明与拍品交接' },
+            { img: 'assets/vol04-moments.jpg', cap: '狗狗、鲜花与一管骰子 · 夜里的小注脚' },
+          ],
+        },
+        // 收尾
+        closing: {
+          stamp: { en: 'GRADUATED', zh: '准许毕业', meta: 'VOL.04 · 2026.06.27' },
+          lead: ['感谢大家的到来与在场，', '让 DCT 又拥有了一个', '幸福而深刻的夜晚。'],
+          mission: ['你启你的程，', '它行它的路。'],
+          invite: '认真地胡思乱想，欢迎来 DCT 坐坐～',
+          signature: 'DCT · 第四期 · 毕业特辑 ·「毕业」拍卖会',
+        },
+      },
     },
     {
       id: 'vol03',
